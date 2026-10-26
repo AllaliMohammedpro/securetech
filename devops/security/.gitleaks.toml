@@ -1,0 +1,54 @@
+# ==============================================================================
+# SECURETECH — Gitleaks Configuration (.gitleaks.toml)
+# Détection préventive de fuite de secrets, clés Firebase, JWT et credentials
+# ==============================================================================
+
+title = "SecureTech Secret Detection Policy"
+
+[extend]
+useDefault = true
+
+# Règle : Détection de fichiers de compte de service Google Cloud / Firebase
+[[rules]]
+id = "gcp-firebase-service-account"
+description = "Détection d'un fichier JSON de compte de service Firebase / GCP"
+regex = '''(?i)"type"\s*:\s*"service_account"'''
+keywords = ["service_account", "private_key_id"]
+severity = "critical"
+
+# Règle : Détection de clé privée RSA / PEM
+[[rules]]
+id = "rsa-private-key"
+description = "Détection d'une clé privée RSA / PEM"
+regex = '''-----BEGIN (?:RSA |EC )?PRIVATE KEY-----'''
+keywords = ["BEGIN RSA PRIVATE KEY", "BEGIN PRIVATE KEY", "BEGIN EC PRIVATE KEY"]
+severity = "critical"
+
+# Règle : Détection de secret JWT codé en dur
+[[rules]]
+id = "hardcoded-jwt-secret"
+description = "Détection d'un secret JWT ou signature codé en dur"
+regex = '''(?i)(?:jwt[_-]?secret|jwt[_-]?key|jwt[_-]?token)\s*[:=]\s*["'][A-Za-z0-9+/=_-]{32,}["']'''
+keywords = ["jwt_secret", "jwt-secret", "jwtSecret"]
+severity = "high"
+
+# Règle : Détection de mot de passe administrateur en clair
+[[rules]]
+id = "admin-plaintext-password"
+description = "Détection d'un mot de passe admin codé en dur"
+regex = '''(?i)(?:admin[_-]?password|root[_-]?password)\s*[:=]\s*["'][^"'\s]{8,}["']'''
+keywords = ["admin_password", "adminPassword"]
+severity = "high"
+
+# Exceptions autorisées (fichiers d'exemple et documentation)
+[allowlist]
+description = "Fichiers de template autorisés ne contenant pas de vrais secrets"
+files = [
+  '''^\.env\.example$''',
+  '''^README\.md$''',
+  '''^docs/.*'''
+]
+regexes = [
+  '''c2VjdXJldGVjaC1zdXBlci1zZWNyZXQta2V5LXdpdGgtYXQtbGVhc3QtNTEyLWJpdHMtb2YtZW50cm9weS1mb3Itc2VjdXJpdHktZXhjZWxsZW5jZQ==''',
+  '''ChangeMe123!SecureTechAdmin#2026'''
+]

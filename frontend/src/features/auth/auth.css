@@ -1,0 +1,550 @@
+/* ==========================================================================
+   VIBRANT GRADIENT AUTH DESIGN (EDUCORE / SECURETECH)
+   Faithful recreation of the vibrant purple/magenta gradient design
+   ========================================================================== */
+
+.educore-auth-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(118deg, #3730a3 0%, #4f46e5 16%, #7c3aed 38%, #a855f7 62%, #c026d3 82%, #d946ef 100%);
+  color: #ffffff;
+  font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Background image overlay with soft blend */
+.educore-auth-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url('../../assets/electronics-auth-bg.jpg');
+  background-size: cover;
+  background-position: center 40%;
+  opacity: 0.18;
+  mix-blend-mode: luminosity;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle corner glows for high-end depth */
+.educore-auth-glow-tl {
+  position: absolute;
+  top: -10%;
+  left: -5%;
+  width: 50vw;
+  height: 50vh;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.45) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.educore-auth-glow-br {
+  position: absolute;
+  bottom: -15%;
+  right: -10%;
+  width: 55vw;
+  height: 55vh;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.4) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Top Navigation Bar */
+.educore-auth-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.5rem 5rem 1rem 5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.educore-auth-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: opacity 0.2s ease;
+}
+
+.educore-auth-logo:hover {
+  opacity: 0.9;
+}
+
+.educore-auth-logo-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.educore-auth-slogan {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.95);
+  letter-spacing: 0.02em;
+}
+
+/* Main Two-Column Content Grid */
+.educore-auth-main {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 1rem 5rem 3.5rem 5rem;
+  box-sizing: border-box;
+}
+
+.educore-auth-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 5rem;
+  width: 100%;
+}
+
+/* Left Hero Section */
+.educore-hero-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 620px;
+}
+
+.educore-hero-title {
+  font-size: 3.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 2rem;
+  letter-spacing: -0.015em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+
+.educore-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.educore-hero-paragraph {
+  font-size: 1.12rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+  font-weight: 400;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Right Form Section */
+.educore-form-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 440px;
+  justify-self: end;
+}
+
+.educore-form-title {
+  font-size: 2.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 2rem 0;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Alert Error Banner */
+.educore-alert-error {
+  background: rgba(255, 255, 255, 0.95);
+  border-left: 4px solid #ef4444;
+  color: #b91c1c;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  animation: fadeIn 0.25s ease;
+}
+
+.educore-alert-success {
+  background: rgba(255, 255, 255, 0.95);
+  border-left: 4px solid #10b981;
+  color: #047857;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  animation: fadeIn 0.25s ease;
+}
+
+/* Input Card (White rounded card style matching reference) */
+.educore-input-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px 16px 10px 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid transparent;
+}
+
+.educore-input-card:focus-within {
+  border-color: #6366f1;
+  box-shadow: 0 6px 24px rgba(99, 102, 241, 0.25);
+  transform: translateY(-1px);
+}
+
+.educore-input-card.compact {
+  padding: 8px 14px 8px 14px;
+  margin-bottom: 12px;
+}
+
+.educore-field-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #94a3b8;
+  margin-bottom: 3px;
+  line-height: 1;
+}
+
+.educore-input-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.educore-text-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #1e293b;
+  font-family: inherit;
+  padding: 0;
+  margin: 0;
+}
+
+.educore-text-input::placeholder {
+  color: #cbd5e1;
+  font-weight: 400;
+}
+
+.educore-eye-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 4px;
+  transition: color 0.15s ease;
+  margin-left: 8px;
+}
+
+.educore-eye-toggle:hover {
+  color: #1e293b;
+}
+
+/* Options Row (Remember Me + Forgot Password) */
+.educore-options-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  margin-bottom: 22px;
+}
+
+.educore-checkbox-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.educore-custom-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s ease;
+  margin: 0;
+  display: grid;
+  place-content: center;
+}
+
+.educore-custom-checkbox:checked {
+  background: #18194b;
+  border-color: #ffffff;
+}
+
+.educore-custom-checkbox:checked::before {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.educore-forgot-link {
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.15s ease, text-decoration 0.15s ease;
+}
+
+.educore-forgot-link:hover {
+  text-decoration: underline;
+  opacity: 0.95;
+}
+
+/* Deep Navy Midnight Blue Submit Button */
+.educore-submit-button {
+  width: 100%;
+  height: 50px;
+  background: #16184f;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 16px rgba(18, 20, 68, 0.4);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+}
+
+.educore-submit-button:hover:not(:disabled) {
+  background: #0f103b;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(10, 11, 44, 0.55);
+}
+
+.educore-submit-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.educore-submit-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Switch Page Text (Don't have an account? / Already have an account?) */
+.educore-switch-mode {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.educore-switch-anchor {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+  margin-left: 6px;
+  transition: opacity 0.15s ease;
+}
+
+.educore-switch-anchor:hover {
+  opacity: 0.85;
+}
+
+/* Security Badge under card */
+.educore-security-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Two-column grid inside form for First Name / Last Name */
+.educore-input-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Password Strength Indicator */
+.educore-strength-box {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-top: -6px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.educore-strength-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 6px 0 8px 0;
+}
+
+.educore-strength-fill {
+  height: 100%;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.educore-strength-rules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  font-size: 0.7rem;
+}
+
+.educore-rule-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.educore-rule-item.valid {
+  color: #4ade80;
+  font-weight: 500;
+}
+
+/* Spinner */
+.educore-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: educore-spin 0.7s linear infinite;
+}
+
+@keyframes educore-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1100px) {
+  .educore-auth-header {
+    padding: 2rem 2.5rem 1rem 2.5rem;
+  }
+  .educore-auth-main {
+    padding: 1rem 2.5rem 2.5rem 2.5rem;
+  }
+  .educore-auth-grid {
+    gap: 3rem;
+  }
+  .educore-hero-title {
+    font-size: 2.75rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .educore-auth-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .educore-hero-section {
+    max-width: 100%;
+    text-align: center;
+    align-items: center;
+  }
+  .educore-hero-desc {
+    max-width: 100%;
+  }
+  .educore-form-section {
+    max-width: 480px;
+    margin: 0 auto;
+    justify-self: center;
+  }
+  .educore-form-title {
+    text-align: center;
+  }
+  .educore-auth-slogan {
+    display: none;
+  }
+}
+
+@media (max-width: 580px) {
+  .educore-auth-header {
+    padding: 1.5rem 1.25rem 0.5rem 1.25rem;
+  }
+  .educore-auth-main {
+    padding: 1rem 1.25rem 2rem 1.25rem;
+  }
+  .educore-hero-title {
+    font-size: 2.2rem;
+  }
+  .educore-hero-paragraph {
+    font-size: 0.98rem;
+  }
+  .educore-form-title {
+    font-size: 2.3rem;
+  }
+  .educore-input-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}

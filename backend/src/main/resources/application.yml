@@ -1,0 +1,79 @@
+spring:
+  application:
+    name: securetech-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:abdoachehrour@gmail.com}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        debug: true
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          ssl:
+            protocols: TLSv1.2 TLSv1.3
+          connectiontimeout: 7000
+          timeout: 7000
+          writetimeout: 7000
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /
+  error:
+    whitelabel:
+      enabled: false
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+
+# Paramètres de sécurité applicative
+securetech:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:c2VjdXJldGVjaC1zdXBlci1zZWNyZXQta2V5LXdpdGgtYXQtbGVhc3QtNTEyLWJpdHMtb2YtZW50cm9weS1mb3Itc2VjdXJpdHktZXhjZWxsZW5jZQ==}
+      expiration-minutes: ${JWT_EXPIRATION_MINUTES:15}
+      refresh-expiration-days: ${REFRESH_TOKEN_EXPIRATION_DAYS:7}
+      issuer: securetech-auth-service
+      audience: securetech-web-clients
+    bcrypt:
+      cost: ${BCRYPT_COST:12}
+    rate-limit:
+      login-capacity: ${RATE_LIMIT_LOGIN_CAPACITY:5}
+      login-duration-minutes: ${RATE_LIMIT_LOGIN_DURATION_MINUTES:15}
+    cors:
+      allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+    initial-admin:
+      email: ${INITIAL_ADMIN_EMAIL:admin@securetech.local}
+      password: ${INITIAL_ADMIN_PASSWORD:ChangeMe123!SecureTechAdmin#2026}
+      first-name: ${INITIAL_ADMIN_FIRSTNAME:Super}
+      last-name: ${INITIAL_ADMIN_LASTNAME:Admin}
+  mail:
+    from: ${MAIL_FROM:abdoachehrour@gmail.com}
+    verification-base-url: ${EMAIL_VERIFICATION_BASE_URL:http://localhost:5173/verify-email}
+    token-validity-hours: ${EMAIL_TOKEN_VALIDITY_HOURS:24}
+    require-for-login: ${REQUIRE_EMAIL_VERIFICATION_FOR_LOGIN:true}
+
+# Firebase & Firestore Configuration
+firebase:
+  project-id: ${FIREBASE_PROJECT_ID:securitetech}
+  emulator-host: ${FIRESTORE_EMULATOR_HOST:}
+  credentials-path: ${GOOGLE_APPLICATION_CREDENTIALS:}
+
+# Actuator Hardened (health and info only)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
