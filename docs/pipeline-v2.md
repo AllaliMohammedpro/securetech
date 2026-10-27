@@ -131,6 +131,33 @@ quotidien est utilisé pour réduire les téléchargements. Le premier scan peut
 
 Référence : [configuration du plugin officiel](https://dependency-check.github.io/DependencyCheck/dependency-check-maven/check-mojo.html).
 
+## Mise à jour du socle après le premier scan
+
+L'exécution du commit `6d3149e` a validé les builds, tests, Gitleaks et SonarQube,
+puis Dependency-Check a signalé des CVE notées au moins 9 dans Spring Framework
+6.2.19 et Tomcat 10.1.55. Le Security Gate a bien refusé cette exécution :
+[preuve du blocage](https://github.com/AllaliMohammedpro/securetech/actions/runs/40549259311).
+
+Une CVE de bibliothèque n'est pas une preuve d'exploitation de notre endpoint
+minimal. Plusieurs avis décrivent des configurations particulières ; le seuil
+de cette pipeline bloque néanmoins les versions de dépendances signalées.
+
+La V2 passe donc de Spring Boot 3.5.16 à 4.1.2, dont la gestion des dépendances
+utilise Spring Framework 7.0.10 et Tomcat 11.0.27. Java reste à 17. Les starters
+deviennent `spring-boot-starter-webmvc` et `spring-boot-starter-webmvc-test`, avec
+l'import `AutoConfigureMockMvc` correspondant. Aucun seuil de sécurité n'est
+affaibli et aucune suppression de CVE n'est ajoutée.
+
+Références : [avis Spring et versions corrigées](https://spring.io/security/cve-2026-47884/),
+[correctifs Tomcat](https://tomcat.apache.org/security-10.html),
+[compatibilité Java de Spring Boot](https://docs.spring.io/spring-boot/system-requirements.html),
+[migration des starters](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide).
+
+Le job installe aussi les paquets npm avant Dependency-Check pour que l'inventaire
+des modules soit complet. La base NVD est mise en cache après une analyse
+terminée, y compris lorsqu'une CVE fait échouer le scan ; une erreur de mise à
+jour sans rapport d'analyse ne remplit pas ce cache.
+
 ## Rapports et preuves
 
 Dans l'exécution GitHub Actions, ouvrir la section **Artifacts** :

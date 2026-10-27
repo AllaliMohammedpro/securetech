@@ -7,7 +7,7 @@ backend Spring Boot, un frontend React et une future application mobile Flutter.
 
 ## Contenu actuel
 
-- `backend/` : socle Spring Boot, endpoint `GET /api/status` et test JUnit.
+- `backend/` : socle Spring Boot 4.1.2, endpoint `GET /api/status` et test JUnit.
 - `frontend/` : page React minimale et test de rendu.
 - `mobile/` : structure réservée au développement Flutter.
 - `.github/workflows/ci-v2.yml` : workflow GitHub Actions de la V2.
@@ -26,6 +26,11 @@ encore implémentés. Le socle permet de vérifier la CI avant leur intégration
 Maven est téléchargé automatiquement par Maven Wrapper au premier lancement.
 Une connexion Internet est nécessaire pour télécharger les dépendances initiales.
 Aucun secret ni service PostgreSQL n'est nécessaire pour ce socle.
+
+La V2 met à jour le socle Spring Boot 3.5.16 de la V1 vers 4.1.2 pour traiter les
+alertes de dépendances détectées par la CI. Java reste en version 17. Après la
+fusion dans `develop`, l'équipe doit utiliser le `pom.xml` de cette version ;
+le starter Web MVC et son starter de test suivent la structure de Spring Boot 4.
 
 ## Vérifier le backend
 

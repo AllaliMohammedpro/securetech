@@ -208,19 +208,25 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version-file: frontend/.nvmrc
-          package-manager-cache: false
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Installer les paquets nécessaires à l'inventaire npm
+        working-directory: frontend
+        run: npm ci
 
       - name: Identifier le cache quotidien NVD
         id: cache-date
         run: echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
 
       - name: Restaurer la base de vulnérabilités
-        uses: actions/cache@v6
+        id: dependency-cache
+        uses: actions/cache/restore@v6
         with:
           path: .tools/dependency-check-data
-          key: ${{ runner.os }}-dc-${{ hashFiles('backend/pom.xml') }}-${{ steps.cache-date.outputs.date }}
+          key: ${{ runner.os }}-dc-13.0.0-${{ steps.cache-date.outputs.date }}
           restore-keys: |
-            ${{ runner.os }}-dc-${{ hashFiles('backend/pom.xml') }}-
+            ${{ runner.os }}-dc-13.0.0-
 
       - name: Analyser les dépendances Maven et npm
         working-directory: backend
@@ -234,6 +240,13 @@ jobs:
           path: backend/target/dependency-check-report.*
           retention-days: 7
           if-no-files-found: warn
+
+      - name: Conserver la base après une analyse terminée, même si une CVE bloque
+        if: ${{ always() && steps.dependency-cache.outputs.cache-hit != 'true' && hashFiles('backend/target/dependency-check-report.json') != '' }}
+        uses: actions/cache/save@v6
+        with:
+          path: .tools/dependency-check-data
+          key: ${{ steps.dependency-cache.outputs.cache-primary-key }}
 
   security-gate:
     name: Security Gate V2
