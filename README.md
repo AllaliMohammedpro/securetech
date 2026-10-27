@@ -85,7 +85,7 @@ Push / Pull Request
   -> Frontend : compilation puis tests
   -> Gitleaks : détection de secrets
   -> SonarQube : analyse statique et Quality Gate
-     + Dependency-Check : dépendances Maven/npm et CVE
+  -> Dependency-Check : dépendances Maven/npm et CVE
   -> Security Gate V2 : succès obligatoire de tous les contrôles
 ```
 

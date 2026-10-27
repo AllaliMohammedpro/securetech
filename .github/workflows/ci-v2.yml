@@ -1,4 +1,4 @@
-name: CI V2 - Build tests et securite
+name: CI V2 - Build, tests et sécurité
 
 on:
   push:
@@ -172,7 +172,8 @@ jobs:
           if (( $(sysctl -n fs.file-max) < 131072 )); then
             sudo sysctl -w fs.file-max=131072
           fi
-          ulimit -n 131072
+          sudo prlimit --pid "$$" --nofile=131072:131072
+          ulimit -n
           python3 devops/security/sonarqube_ci.py
 
       - name: Conserver les résultats SonarQube
@@ -186,7 +187,7 @@ jobs:
 
   dependency-check:
     name: Dependency-Check - Dependances et CVE
-    needs: gitleaks
+    needs: sonarqube
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

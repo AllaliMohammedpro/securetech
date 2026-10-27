@@ -19,15 +19,15 @@ Frontend : npm ci + build + tests Vitest + couverture LCOV
     |
 Gitleaks : historique Git de la branche
     |
-    +--> SonarQube : Java + React + couverture + Quality Gate
+SonarQube : Java + React + couverture + Quality Gate
     |
-    +--> Dependency-Check : dépendances Maven et npm + CVE
+Dependency-Check : dépendances Maven et npm + CVE
     |
 Security Gate V2 : tous les contrôles doivent réussir
 ```
 
-Les deux analyses SonarQube et Dependency-Check peuvent s'exécuter en parallèle
-après le succès de Gitleaks. Un échec en amont empêche les contrôles dépendants
+Les analyses suivent l'ordre Gitleaks, SonarQube puis Dependency-Check.
+Un échec en amont empêche les contrôles dépendants
 de démarrer. Le contrôle final s'exécute même dans ce cas et refuse un résultat
 en échec, annulé, manquant ou non exécuté. Il n'y a pas de `continue-on-error`.
 
