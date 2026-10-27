@@ -34,6 +34,9 @@ replay_pid*
 **/dist/
 **/coverage/
 .tools/
+/reports/
+/.scannerwork/
+**/__pycache__/
 
 # IDE and operating system files
 .idea/
