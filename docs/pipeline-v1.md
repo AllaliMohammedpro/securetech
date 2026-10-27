@@ -1,5 +1,8 @@
 # Pipeline V1 — Compilation et tests
 
+> Document historique de la V1. Le workflow actif est maintenant
+> `.github/workflows/ci-v2.yml`, décrit dans [le guide V2](pipeline-v2.md).
+
 ## Objectif et périmètre
 
 Vérifier automatiquement que le backend Spring Boot et le frontend React se

@@ -1,0 +1,22 @@
+{
+  "gitleaks-linux": {
+    "version": "8.30.1",
+    "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz",
+    "sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+  },
+  "gitleaks-windows": {
+    "version": "8.30.1",
+    "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip",
+    "sha256": "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e"
+  },
+  "sonarqube": {
+    "version": "26.10.0.133078",
+    "url": "https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-26.10.0.133078.zip",
+    "sha256": "a23716457a73e44fff57c51d8999d97e59f4deee24cefb333918fe6c1ddb62c1"
+  },
+  "sonar-scanner": {
+    "version": "8.3.0.16463",
+    "url": "https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-8.3.0.16463.zip",
+    "sha256": "d82326758561af2b3fba8bf9404d33ffc6a90edb8f47f8df976741beff4e34de"
+  }
+}
