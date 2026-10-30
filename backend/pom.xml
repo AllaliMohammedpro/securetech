@@ -146,6 +146,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <failIfNoTests>true</failIfNoTests>
+                    <argLine>@{argLine} -Xmx512m -Dfile.encoding=UTF-8</argLine>
                 </configuration>
             </plugin>
         </plugins>
