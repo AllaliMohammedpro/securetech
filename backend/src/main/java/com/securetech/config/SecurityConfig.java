@@ -114,7 +114,7 @@ public class SecurityConfig {
                         ).permitAll()
 
                         // Endpoint public de vérification de statut de l'API
-                        .requestMatchers("/api/public/**").permitAll()
+                        .requestMatchers("/api/status", "/api/public/**").permitAll()
 
                         // TOUT LE RESTE EST STRICTEMENT AUTHENTIFIE (DENY-BY-DEFAULT)
                         .anyRequest().authenticated()

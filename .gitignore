@@ -1,5 +1,5 @@
 # ==============================================================================
-# SECURETECH — .gitignore (AppSec Hardened)
+# SECURETECH — .gitignore (AppSec & DevSecOps Hardened)
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -30,6 +30,7 @@ ui-debug.log*
 # Java / Spring Boot / Maven
 # ------------------------------------------------------------------------------
 target/
+**/target/
 *.class
 *.jar
 *.war
@@ -47,8 +48,10 @@ replay_pid*
 # Node / Frontend / Vite
 # ------------------------------------------------------------------------------
 node_modules/
+**/node_modules/
 frontend/node_modules/
 dist/
+**/dist/
 frontend/dist/
 dist-ssr/
 *.local
@@ -58,6 +61,25 @@ yarn-error.log*
 pnpm-debug.log*
 .eslintcache
 .stylelintcache
+
+# ------------------------------------------------------------------------------
+# Security Tools & DevSecOps Artifacts
+# ------------------------------------------------------------------------------
+.tools/
+/reports/
+reports/
+/.scannerwork/
+.scannerwork/
+**/__pycache__/
+
+# ------------------------------------------------------------------------------
+# Test Reports & Coverage
+# ------------------------------------------------------------------------------
+jacoco.exec
+site/jacoco/
+*.coverage
+coverage/
+**/coverage/
 
 # ------------------------------------------------------------------------------
 # IDEs & System Files
@@ -75,11 +97,3 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 Desktop.ini
-
-# ------------------------------------------------------------------------------
-# Test Reports & Coverage
-# ------------------------------------------------------------------------------
-jacoco.exec
-site/jacoco/
-*.coverage
-coverage/

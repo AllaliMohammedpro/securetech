@@ -1,14 +1,22 @@
 # SecureTech — Architecture et Structure du Dépôt
 
+Le dépôt contient l'architecture partagée, le socle applicatif AppSec, ainsi que la pipeline CI/CD DevSecOps V2.
+
 ## 1. Arborescence du Projet
 
 ```text
 securetech/
+├── .github/
+│   └── workflows/
+│       └── ci-v2.yml                  # Pipeline GitHub Actions V2 (Build, Tests, Gitleaks, SonarQube, Dependency-Check)
 ├── backend/
-│   ├── pom.xml
+│   ├── mvnw / mvnw.cmd                # Maven Wrapper
+│   ├── pom.xml                        # Descripteur Maven (Spring Boot 4.1.2, Security, JaCoCo, OWASP Dependency-Check)
 │   └── src/
 │       ├── main/
 │       │   ├── java/com/securetech/
+│       │   │   ├── SecureTechApplication.java # Point d'entrée principal Spring Boot
+│       │   │   ├── StatusController.java      # Endpoint health /api/status pour la CI
 │       │   │   ├── auth/              # [Personne 1] Authentification, JWT, Refresh, Login
 │       │   │   ├── users/             # [Personne 1] Gestion des profils et utilisateurs
 │       │   │   ├── products/          # [Personne 2] Gestion du catalogue produits
@@ -28,13 +36,14 @@ securetech/
 │       │       └── logback-spring.xml
 │       └── test/                      # Tests unitaires, sécurité et intégration
 ├── frontend/
-│   ├── package.json
+│   ├── .nvmrc                         # Version Node.js recommandée (Node 24)
+│   ├── package.json                   # Dépendances React, Vite, Vitest, Tailwind/Lucide
 │   ├── vite.config.js
 │   ├── index.html
 │   ├── public/
 │   └── src/
 │       ├── features/
-│       │   ├── auth/                  # [Personne 1] Login, Register, Refresh
+│       │   ├── auth/                  # [Personne 1] Login, Register, Refresh, VerifyEmail
 │       │   ├── users/                 # [Personne 1] Profil, Admin Users
 │       │   ├── products/              # [Personne 2] Fiches produits, liste
 │       │   ├── categories/            # [Personne 2] Filtres catégories
@@ -59,10 +68,13 @@ securetech/
 │   ├── threat-model/                  # Modélisation des menaces STRIDE et DFD
 │   ├── api/                           # Spécification OpenAPI et documentation REST
 │   ├── security/                      # Matrice de traçabilité et checklist Secure Coding
-│   └── reports/                       # Rapports d'analyse et métriques de couverture
+│   ├── reports/                       # Rapports d'analyse et métriques de couverture
+│   ├── pipeline-v1.md                 # Documentation pipeline CI/CD V1
+│   └── pipeline-v2.md                 # Documentation pipeline CI/CD V2
 ├── devops/
-│   ├── security/                      # Politiques Gitleaks et règles de scan
+│   ├── security/                      # Scripts SAST, Gitleaks, SonarQube et Security Gate
 │   └── scripts/                       # Scripts d'installation des hooks et utilitaires
+├── sonar-project.properties           # Configuration SonarQube Scanner
 ├── .env.example                       # Gabarit de configuration d'environnement
 ├── .gitignore                         # Règles strictes d'exclusion de secrets et builds
 └── STRUCTURE.md                       # Ce document

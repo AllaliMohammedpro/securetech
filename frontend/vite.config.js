@@ -6,8 +6,6 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
-    // Proxy local vers Spring Boot backend
-    // Aligne l'origine du frontend et de l'API pour faciliter les cookies HttpOnly SameSite=Strict
     proxy: {
       '/api': {
         target: 'http://localhost:8080',
@@ -17,7 +15,15 @@ export default defineConfig({
       '/actuator': {
         target: 'http://localhost:8080',
         changeOrigin: true,
-      }
-    }
-  }
+      },
+    },
+  },
+  test: {
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'lcov'],
+      include: ['src/**/*.{js,jsx}'],
+      exclude: ['src/**/*.test.{js,jsx}', 'src/main.jsx'],
+    },
+  },
 });
