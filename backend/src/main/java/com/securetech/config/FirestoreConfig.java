@@ -1,5 +1,6 @@
 package com.securetech.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.auth.oauth2.AccessToken;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.firestore.Firestore;
@@ -79,5 +80,10 @@ public class FirestoreConfig {
         log.info("[AppSec] Connexion Firestore via Google Application Default Credentials (ADC)");
         optionsBuilder.setCredentials(GoogleCredentials.getApplicationDefault());
         return optionsBuilder.build().getService();
+    }
+
+    @Bean
+    public ObjectMapper objectMapper() {
+        return new ObjectMapper();
     }
 }
