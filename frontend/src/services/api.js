@@ -88,14 +88,12 @@ api.interceptors.response.use(
       }
     }
 
-    // Normalisation de l'objet d'erreur pour les composants UI
-    const apiError = {
-      status: error.response?.status || 500,
-      error: error.response?.data?.error || 'Erreur de communication',
-      message: errorMessage,
-      correlationId: correlationId || (error.response ? 'NON_FOURNI' : 'RESEAU_INDISPONIBLE'),
-      validationErrors: error.response?.data?.validationErrors || null,
-    };
+    // Normalisation de l'objet d'erreur pour les composants UI (instance d'Error standard pour SAST)
+    const apiError = new Error(errorMessage);
+    apiError.status = error.response?.status || 500;
+    apiError.error = error.response?.data?.error || 'Erreur de communication';
+    apiError.correlationId = correlationId || (error.response ? 'NON_FOURNI' : 'RESEAU_INDISPONIBLE');
+    apiError.validationErrors = error.response?.data?.validationErrors || null;
 
     return Promise.reject(apiError);
   }

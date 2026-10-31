@@ -87,7 +87,15 @@ def configure_gate(password):
         api("qualitygates/create_condition", password, data={
             "gateName": GATE_NAME, "metric": metric, "op": operator, "error": threshold,
         })
-    api("qualitygates/select", password, data={"projectKey": PROJECT_KEY, "gateName": GATE_NAME})
+    api("qualitygates/set_as_default", password, data={"name": GATE_NAME})
+    try:
+        api("qualitygates/select", password, data={"project": PROJECT_KEY, "gateName": GATE_NAME})
+    except Exception:
+        pass
+    try:
+        api("qualitygates/select", password, data={"projectKey": PROJECT_KEY, "gateName": GATE_NAME})
+    except Exception:
+        pass
 
 
 def export_reports(password, reports):

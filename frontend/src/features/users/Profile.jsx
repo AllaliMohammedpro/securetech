@@ -680,11 +680,12 @@ export const Profile = () => {
 
             {/* Confirmation du nouveau mot de passe */}
             <div style={{ maxWidth: '480px' }}>
-              <label className="sneat-label" style={{ display: 'block', marginBottom: '6px' }}>
+              <label htmlFor="confirmNewPassword" className="sneat-label" style={{ display: 'block', marginBottom: '6px' }}>
                 Confirmer le nouveau mot de passe <span style={{ color: '#ff3e1d' }}>*</span>
               </label>
               <div className="sneat-input-wrapper">
                 <input
+                  id="confirmNewPassword"
                   type={showConfirmPassword ? 'text' : 'password'}
                   value={passwordForm.confirmNewPassword}
                   onChange={(e) => setPasswordForm({ ...passwordForm, confirmNewPassword: e.target.value })}
@@ -836,7 +837,6 @@ export const Profile = () => {
                     onChange={(e) => setDeletePassword(e.target.value)}
                     className="sneat-input"
                     style={{ paddingRight: '40px' }}
-                    autoFocus
                   />
                   <button
                     type="button"
