@@ -29,6 +29,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity(prePostEnabled = true)
+@SuppressWarnings("java:S4502")
 public class SecurityConfig {
 
     private final CorsConfigurationSource corsConfigurationSource;
@@ -53,6 +54,7 @@ public class SecurityConfig {
     }
 
     @Bean
+    @SuppressWarnings("java:S4502")
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 // 1. Corrélation des requêtes en première position

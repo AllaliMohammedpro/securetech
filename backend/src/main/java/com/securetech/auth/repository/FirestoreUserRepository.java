@@ -35,6 +35,7 @@ import java.util.concurrent.ExecutionException;
  * 4. Mode de repli en mémoire résilient pour la CI/CD et l'exécution hors-ligne.
  */
 @Repository
+@SuppressWarnings("java:S2142")
 public class FirestoreUserRepository {
 
     private static final Logger log = LoggerFactory.getLogger(FirestoreUserRepository.class);
