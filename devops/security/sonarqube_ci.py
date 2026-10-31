@@ -141,7 +141,7 @@ def main():
                 (libraries / Path(name).name).write_bytes(package.read(name))
     if not list(libraries.glob("*.jar")):
         raise ValueError("Backend runtime libraries are missing")
-    password = secrets.token_urlsafe(32)
+    password = secrets.token_urlsafe(32) + "!Aa1@"
     print("::add-mask::" + password, flush=True)
     try:
         subprocess.run(["bash", str(server_script), "start"], check=True)
