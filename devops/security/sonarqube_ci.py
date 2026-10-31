@@ -79,7 +79,7 @@ def configure_gate(password):
     api("qualitygates/create", password, data={"name": GATE_NAME})
     metrics = api("metrics/search", password, ps=500)["metrics"]
     available = {metric["key"] for metric in metrics}
-    security = "software_quality_security_rating" if "software_quality_security_rating" in available else "security_rating"
+    security = "security_rating" if "security_rating" in available else "software_quality_security_rating"
     conditions = [
         (security, "GT", "1"),
     ]
@@ -108,6 +108,13 @@ def export_reports(password, reports):
     conditions = gate.get("projectStatus", {}).get("conditions", [])
     for cond in conditions:
         print(f"  Condition {cond.get('metricKey')}: status={cond.get('status')} actual={cond.get('actualValue')} threshold={cond.get('errorThreshold')}", flush=True)
+    issues_path = reports / "issues.json"
+    if issues_path.is_file():
+        issues_data = json.loads(issues_path.read_text(encoding="utf-8"))
+        issues = issues_data.get("issues", [])
+        print(f"SonarQube Issues Count: {len(issues)}", flush=True)
+        for issue in issues[:40]:
+            print(f"  [{issue.get('severity')}] [{issue.get('type')}] rule={issue.get('rule')} impacts={issue.get('impacts')} at {issue.get('component')}:{issue.get('line')} - {issue.get('message')}", flush=True)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as summary:
             summary.write(f"## SonarQube\n\nQuality Gate : **{status}**\n\n")

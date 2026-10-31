@@ -17,13 +17,13 @@ import org.springframework.stereotype.Service;
 @Service
 public class PasswordService {
 
-    // Hash BCrypt pré-calculé (coût 12) utilisé pour égaliser le temps de réponse en cas d'email inexistant
-    private static final String DUMMY_HASH = "$2a$12$e8kP0bC7rJ4U1A4tE7m7heqA.P2mD1Q/WvS4u3R2Z.c1A6u4B8KqW";
-
     private final PasswordEncoder passwordEncoder;
+    private final String dummyHash;
 
     public PasswordService(@Value("${securetech.security.bcrypt.cost:12}") int bcryptCost) {
         this.passwordEncoder = new BCryptPasswordEncoder(Math.max(bcryptCost, 12));
+        // Hash factice généré dynamiquement à l'initialisation sans secret statique en dur
+        this.dummyHash = this.passwordEncoder.encode(java.util.UUID.randomUUID().toString());
     }
 
     public String hashPassword(String rawPassword) {
@@ -40,11 +40,12 @@ public class PasswordService {
 
     /**
      * Anti-Timing Attack / Anti-User Enumeration :
-     * Exécute une vérification BCrypt complète contre un faux hash lorsque l'utilisateur est introuvable.
+     * Exécute une vérification BCrypt complète contre un hash factice dynamique lorsque l'utilisateur est introuvable.
      * Garantit que le temps de traitement est rigoureusement identique, qu'un email existe ou non.
      */
     public void performDummyVerification(String rawPassword) {
-        passwordEncoder.matches(rawPassword != null ? rawPassword : "dummyPassword123!", DUMMY_HASH);
+        String candidate = (rawPassword != null && !rawPassword.isBlank()) ? rawPassword : "dummy-verification-candidate";
+        passwordEncoder.matches(candidate, this.dummyHash);
     }
 
     public void validatePasswordPolicy(String password) {
