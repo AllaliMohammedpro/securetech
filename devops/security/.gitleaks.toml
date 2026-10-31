@@ -40,15 +40,24 @@ regex = '''(?i)(?:admin[_-]?password|root[_-]?password)\s*[:=]\s*["'][^"'\s]{8,}
 keywords = ["admin_password", "adminPassword"]
 severity = "high"
 
-# Exceptions autorisées (fichiers d'exemple et documentation)
+# Exceptions autorisées (fichiers d'exemple, tests unitaires et documentation)
 [allowlist]
-description = "Fichiers de template autorisés ne contenant pas de vrais secrets"
+description = "Fichiers de template et mocks de tests autorisés ne contenant pas de vrais secrets"
+paths = [
+  '''^\.env\.example$''',
+  '''^README\.md$''',
+  '''^docs/.*''',
+  '''^backend/src/test/.*'''
+]
 files = [
   '''^\.env\.example$''',
   '''^README\.md$''',
-  '''^docs/.*'''
+  '''^docs/.*''',
+  '''^backend/src/test/.*'''
 ]
 regexes = [
   '''c2VjdXJldGVjaC1zdXBlci1zZWNyZXQta2V5LXdpdGgtYXQtbGVhc3QtNTEyLWJpdHMtb2YtZW50cm9weS1mb3Itc2VjdXJpdHktZXhjZWxsZW5jZQ==''',
-  '''ChangeMe123!SecureTechAdmin#2026'''
+  '''ChangeMe123!SecureTechAdmin#2026''',
+  '''votre-mot-de-passe-d-application-16-caracteres''',
+  '''eyJhbGciOiJub25lIn0\..*'''
 ]
