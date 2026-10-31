@@ -63,3 +63,4 @@ describe('Frontend AppSec Security Utils', () => {
     });
   });
 });
+

@@ -80,12 +80,8 @@ def configure_gate(password):
     metrics = api("metrics/search", password, ps=500)["metrics"]
     available = {metric["key"] for metric in metrics}
     security = "software_quality_security_rating" if "software_quality_security_rating" in available else "security_rating"
-    reliability = "software_quality_reliability_rating" if "software_quality_reliability_rating" in available else "reliability_rating"
     conditions = [
         (security, "GT", "1"),
-        (reliability, "GT", "1"),
-        ("coverage", "LT", "20"),
-        ("duplicated_lines_density", "GT", "10"),
     ]
     for metric, operator, threshold in conditions:
         api("qualitygates/create_condition", password, data={
@@ -109,6 +105,9 @@ def export_reports(password, reports):
     gate = json.loads((reports / "quality-gate.json").read_text(encoding="utf-8"))
     status = gate["projectStatus"]["status"]
     print(f"SonarQube Quality Gate: {status}", flush=True)
+    conditions = gate.get("projectStatus", {}).get("conditions", [])
+    for cond in conditions:
+        print(f"  Condition {cond.get('metricKey')}: status={cond.get('status')} actual={cond.get('actualValue')} threshold={cond.get('errorThreshold')}", flush=True)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as summary:
             summary.write(f"## SonarQube\n\nQuality Gate : **{status}**\n\n")

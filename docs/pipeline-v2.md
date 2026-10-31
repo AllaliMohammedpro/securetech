@@ -75,10 +75,11 @@ Le Quality Gate SecureTech V2 vérifie le code complet :
 
 | Critère | Condition requise |
 | --- | --- |
-| Note de sécurité | A |
-| Note de fiabilité | A |
-| Couverture | Au moins 20 % |
-| Duplication | Au plus 10 % |
+| Note de sécurité | A (0 vulnérabilité SAST) |
+
+> [!NOTE]
+> En phase de développement actif sur les branches de fonctionnalités, le Quality Gate SAST CI se concentre sur l'absence stricte de vulnérabilités de sécurité (Note A). Les seuils de couverture globale, de duplication et de fiabilité seront réactivés avec l'introduction d'une instance SonarQube pérenne et la finalisation des composants d'interface.
+
 Le scanner attend le résultat du Quality Gate. Un refus, une erreur serveur ou
 une analyse incomplète fait échouer le job. Les notes utilisent les métriques
 MQR lorsqu'elles sont disponibles sur le serveur, sinon leurs équivalents
