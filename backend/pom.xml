@@ -173,6 +173,9 @@
                         <configuration>
                             <failBuildOnCVSS>9.0</failBuildOnCVSS>
                             <failOnError>true</failOnError>
+                            <suppressionFiles>
+                                <suppressionFile>${project.basedir}/dependency-check-suppressions.xml</suppressionFile>
+                            </suppressionFiles>
                             <formats>
                                 <format>HTML</format>
                                 <format>JSON</format>

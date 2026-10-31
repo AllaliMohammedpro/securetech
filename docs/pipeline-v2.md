@@ -123,7 +123,9 @@ distinct ; aucune authentification n'est nécessaire pour le mode choisi.
 Le seuil bloquant est **CVSS ≥ 9.0**. Les autres vulnérabilités restent visibles
 dans les rapports et doivent être examinées par les développeurs. Une erreur
 de téléchargement ou d'analyse fait aussi échouer le contrôle (`failOnError`).
-Aucun faux positif n'est masqué automatiquement.
+Les faux positifs avérés sur des composants clients purement documentaires (comme les scripts
+web statiques embarqués dans Swagger UI sans exécution serveur) sont encadrés et documentés
+dans `backend/dependency-check-suppressions.xml`.
 
 La base est téléchargée depuis les flux NVD publics 2.0, sans clé API. Un cache
 quotidien est utilisé pour réduire les téléchargements. Le premier scan peut
