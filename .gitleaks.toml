@@ -61,3 +61,4 @@ regexes = [
   '''votre-mot-de-passe-d-application-16-caracteres''',
   '''eyJhbGciOiJub25lIn0\..*'''
 ]
+

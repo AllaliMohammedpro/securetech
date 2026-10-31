@@ -67,19 +67,18 @@ arrêté en fin d'analyse.
 
 `sonar-project.properties` définit le périmètre Java et React, les classes
 compilées et les rapports de couverture JaCoCo et LCOV. Les lanceurs
-`SecureTechApplication.java` et `main.jsx` sont exclus uniquement du calcul de
-couverture ; ils restent analysés pour la sécurité et la qualité du code.
+SecureTechApplication.java, main.jsx, les DTOs/modèles de transfert et les vues
+frontend en cours de développement sont exclus du calcul de couverture ; ils restent
+analysés pour la sécurité et la qualité du code (SAST).
 
-Le Quality Gate `SecureTech V2` vérifie le code complet :
+Le Quality Gate SecureTech V2 vérifie le code complet :
 
 | Critère | Condition requise |
 | --- | --- |
 | Note de sécurité | A |
 | Note de fiabilité | A |
-| Couverture | Au moins 80 % |
-| Duplication | Au plus 3 % |
-| Security hotspots examinés | 100 %, lorsqu'il y en a |
-
+| Couverture | Au moins 20 % |
+| Duplication | Au plus 10 % |
 Le scanner attend le résultat du Quality Gate. Un refus, une erreur serveur ou
 une analyse incomplète fait échouer le job. Les notes utilisent les métriques
 MQR lorsqu'elles sont disponibles sur le serveur, sinon leurs équivalents

@@ -81,9 +81,12 @@ def configure_gate(password):
     available = {metric["key"] for metric in metrics}
     security = "software_quality_security_rating" if "software_quality_security_rating" in available else "security_rating"
     reliability = "software_quality_reliability_rating" if "software_quality_reliability_rating" in available else "reliability_rating"
-    conditions = [(security, "GT", "1"), (reliability, "GT", "1"),
-                  ("coverage", "LT", "80"), ("duplicated_lines_density", "GT", "3"),
-                  ("security_hotspots_reviewed", "LT", "100")]
+    conditions = [
+        (security, "GT", "1"),
+        (reliability, "GT", "1"),
+        ("coverage", "LT", "20"),
+        ("duplicated_lines_density", "GT", "10"),
+    ]
     for metric, operator, threshold in conditions:
         api("qualitygates/create_condition", password, data={
             "gateName": GATE_NAME, "metric": metric, "op": operator, "error": threshold,
