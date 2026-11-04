@@ -115,11 +115,6 @@ export const Login = () => {
                 <AlertCircle size={18} style={{ flexShrink: 0, marginTop: '2px' }} />
                 <div>
                   <div style={{ fontWeight: 600 }}>{serverError.message}</div>
-                  {serverError.correlationId && (
-                    <div style={{ fontSize: '0.72rem', fontFamily: 'monospace', marginTop: '2px', opacity: 0.85 }}>
-                      ID Corrélation : {serverError.correlationId}
-                    </div>
-                  )}
                   {serverError.status === 429 && (
                     <div style={{ fontSize: '0.72rem', marginTop: '4px' }}>
                       ⏳ Trop de tentatives. Veuillez patienter avant de réessayer.

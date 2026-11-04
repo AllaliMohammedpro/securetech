@@ -178,11 +178,6 @@ export const UsersManagement = () => {
           <AlertCircle size={18} style={{ flexShrink: 0, marginTop: '2px' }} />
           <div>
             <div style={{ fontWeight: 600 }}>{error.message}</div>
-            {error.correlationId && (
-              <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', marginTop: '4px', opacity: 0.8 }}>
-                ID Corrélation : {error.correlationId}
-              </div>
-            )}
           </div>
         </div>
       )}
