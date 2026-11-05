@@ -1,16 +1,15 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ShieldCheck, Eye, EyeOff, AlertCircle, CheckCircle, Check, X, Mail, ArrowRight } from 'lucide-react';
+import { Eye, EyeOff, AlertCircle, CheckCircle, Check, ArrowRight } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { checkPasswordPolicy, isValidEmail } from '../../utils/security';
 import './auth.css';
 
 /**
- * Page d'Inscription — SecureTech Electronics Store
- * Dégradé vibrant haute fidélité adapté au commerce d'électronique et gadgets haute performance :
- * - Robustesse OWASP ASVS v4.0 (12 à 64 car., min/maj, chiffre, spécial)
- * - Validation instantanée et jauge discrète
- * - Stockage token zéro fuite (In-Memory)
+ * Page d'Inscription — Style Officiel Adidas.
+ * - Structure épurée à fort contraste noir et blanc.
+ * - Typographie majuscule percutante (AdihausDIN / Helvetica / Inter).
+ * - Robustesse OWASP ASVS v4.0 (12 à 64 car., min/maj, chiffre, spécial).
  */
 export const Register = () => {
   const navigate = useNavigate();
@@ -50,15 +49,15 @@ export const Register = () => {
     switch (score) {
       case 0:
       case 1:
-        return { label: 'Très faible', color: '#f87171', percent: 20 };
+        return { label: 'Très faible', color: '#e32b2b', percent: 20 };
       case 2:
-        return { label: 'Faible', color: '#fbbf24', percent: 40 };
+        return { label: 'Faible', color: '#f59e0b', percent: 40 };
       case 3:
-        return { label: 'Moyen', color: '#38bdf8', percent: 60 };
+        return { label: 'Moyen', color: '#3b82f6', percent: 60 };
       case 4:
-        return { label: 'Bon', color: '#818cf8', percent: 80 };
+        return { label: 'Bon', color: '#6366f1', percent: 80 };
       case 5:
-        return { label: 'Robuste (OWASP)', color: '#4ade80', percent: 100 };
+        return { label: 'Robuste (OWASP)', color: '#10b981', percent: 100 };
       default:
         return { label: '', color: 'transparent', percent: 0 };
     }
@@ -99,7 +98,7 @@ export const Register = () => {
     }
 
     if (!termsAgreed) {
-      setServerError({ message: 'Veuillez accepter les conditions générales de vente et de confidentialité.' });
+      setServerError({ message: 'Veuillez accepter les conditions générales du Club SecureTech.' });
       return;
     }
 
@@ -120,313 +119,259 @@ export const Register = () => {
   };
 
   return (
-    <div className="educore-auth-page">
-      {/* Background electronics showcase overlay & ambient glow */}
-      <div className="educore-auth-bg-overlay" />
-      <div className="educore-auth-glow-tl" />
-      <div className="educore-auth-glow-br" />
+    <div className="adidas-auth-page">
+      {/* 1. Ticker Promo Noir Supérieur */}
+      <div className="adidas-auth-ticker">
+        <span>LIVRAISON GRATUITE SUR TOUTES LES COMMANDES &bull; RETOURS SOUS 30 JOURS</span>
+      </div>
 
-      {/* Top Header */}
-      <header className="educore-auth-header">
-        <Link to="/" className="educore-auth-logo" title="Accueil SecureTech Electronics">
+      {/* 2. En-tête Monochrome */}
+      <header className="adidas-auth-header">
+        <Link to="/" className="adidas-auth-logo" title="Accueil SecureTech">
           <span>SECURETECH</span>
         </Link>
-        <span className="educore-auth-slogan">Discover. Connect. Upgrade.</span>
+        <span className="adidas-auth-slogan">Électronique &bull; Performance &bull; Sécurité</span>
       </header>
 
-      {/* Main Split-Screen Content */}
-      <main className="educore-auth-main">
-        <div className="educore-auth-grid">
-          {/* Left Column: Hero Information */}
-          <section className="educore-hero-section">
-            <h1 className="educore-hero-title">
-              Welcome To SecureTech
+      {/* 3. Contenu Principal */}
+      <main className="adidas-auth-main">
+        <div className="adidas-auth-grid">
+          
+          {/* Colonne Gauche : Formulaire de Création de Compte */}
+          <section className="adidas-form-section">
+            <h1 className="adidas-form-title">
+              CRÉER UN COMPTE
             </h1>
-            <div className="educore-hero-text">
-              <p className="educore-hero-paragraph">
-                Your Premier Destination For Cutting-Edge Electronics, Smart Devices & High-Performance Hardware.
-              </p>
-              <p className="educore-hero-paragraph">
-                Explore Flagship Tech, Upgrade Your Digital Setup, And Track Your Orders In Real Time.
-              </p>
-              <p className="educore-hero-paragraph">
-                Certified Authentic Products. Express Delivery. Power Up With Every Click.
-              </p>
-            </div>
-          </section>
+            <p className="adidas-form-subtitle">
+              Rejoignez le Club SecureTech pour bénéficier de la livraison gratuite et d'avantages exclusifs sur vos commandes de matériel électronique.
+            </p>
 
-          {/* Right Column: Register Card */}
-          <section className="educore-form-section">
-            <h2 className="educore-form-title">Sign Up</h2>
-
-            {/* Error Feedback */}
-            {serverError && (
-              <div className="educore-alert-error" role="alert">
-                <AlertCircle size={18} style={{ flexShrink: 0, marginTop: '2px' }} />
-                <div>
-                  <div style={{ fontWeight: 600 }}>{serverError.message}</div>
-                </div>
-              </div>
-            )}
-
-            {/* Écran d'invitation à la vérification d'email */}
+            {/* Notification Succès Inscription */}
             {success ? (
-              <div style={{
-                background: 'rgba(255, 255, 255, 0.98)',
-                padding: '32px 24px',
-                borderRadius: '12px',
-                textAlign: 'center',
-                boxShadow: '0 8px 30px rgba(0,0,0,0.15)',
-                color: '#1e293b'
-              }}>
-                <div style={{
-                  width: '64px',
-                  height: '64px',
-                  borderRadius: '50%',
-                  background: '#dbeafe',
-                  color: '#2563eb',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 18px auto'
-                }}>
-                  <Mail size={36} />
+              <div className="adidas-alert-success" role="status" style={{ flexDirection: 'column', gap: '14px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <CheckCircle size={24} style={{ color: '#10b981' }} />
+                  <div style={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.95rem' }}>
+                    Compte créé avec succès !
+                  </div>
                 </div>
-                <h3 style={{ margin: '0 0 10px 0', fontSize: '1.35rem', fontWeight: 700, color: '#0f172a' }}>
-                  Vérifiez votre boîte de réception !
-                </h3>
-                <p style={{ margin: '0 0 12px 0', color: '#475569', fontSize: '0.95rem', lineHeight: '1.6' }}>
-                  Un lien d'activation sécurisé a été expédié à <strong>{formData.email}</strong> depuis notre adresse :<br />
-                  <span style={{ color: '#4f46e5', fontWeight: 600 }}>abdoachehrour@gmail.com</span>
+                <p style={{ margin: 0, fontSize: '0.875rem', lineHeight: '1.5', color: '#1f2937' }}>
+                  Un email de confirmation contenant votre lien d'activation a été expédié à l'adresse <strong>{formData.email}</strong> (depuis <em>abdoachehrour@gmail.com</em>).
                 </p>
-                <p style={{ margin: '0 0 24px 0', color: '#64748b', fontSize: '0.85rem' }}>
-                  Veuillez cliquer sur ce lien pour finaliser l'activation de votre compte client avant de vous connecter.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => navigate('/login')}
-                  className="educore-submit-button"
+                <Link
+                  to="/login"
+                  className="adidas-submit-btn"
+                  style={{ textDecoration: 'none', marginTop: '8px' }}
                 >
-                  <span>Aller à la page de connexion</span>
+                  <span>Accéder à la connexion</span>
                   <ArrowRight size={18} />
-                </button>
+                </Link>
               </div>
             ) : (
-
-            <form onSubmit={handleSubmit} noValidate>
-              {/* First Name & Last Name (2 columns) */}
-              <div className="educore-input-grid-2">
-                <div className="educore-input-card compact">
-                  <label className="educore-field-label" htmlFor="firstName">
-                    First Name
-                  </label>
-                  <div className="educore-input-row">
-                    <input
-                      id="firstName"
-                      type="text"
-                      name="firstName"
-                      value={formData.firstName}
-                      onChange={handleChange}
-                      placeholder="Alex"
-                      required
-                      autoComplete="given-name"
-                      className="educore-text-input"
-                    />
+              <>
+                {/* Alerte Erreur */}
+                {serverError && (
+                  <div className="adidas-alert-error" role="alert">
+                    <AlertCircle size={20} style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <div style={{ fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                      {serverError.message}
+                    </div>
                   </div>
-                </div>
-
-                <div className="educore-input-card compact">
-                  <label className="educore-field-label" htmlFor="lastName">
-                    Last Name
-                  </label>
-                  <div className="educore-input-row">
-                    <input
-                      id="lastName"
-                      type="text"
-                      name="lastName"
-                      value={formData.lastName}
-                      onChange={handleChange}
-                      placeholder="Tech"
-                      required
-                      autoComplete="family-name"
-                      className="educore-text-input"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Email */}
-              <div className="educore-input-card compact">
-                <label className="educore-field-label" htmlFor="register-email">
-                  Email
-                </label>
-                <div className="educore-input-row">
-                  <input
-                    id="register-email"
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="alex.tech@gmail.com"
-                    required
-                    autoComplete="email"
-                    className="educore-text-input"
-                  />
-                </div>
-              </div>
-
-              {/* Password */}
-              <div className="educore-input-card compact">
-                <label className="educore-field-label" htmlFor="register-password">
-                  Password
-                </label>
-                <div className="educore-input-row">
-                  <input
-                    id="register-password"
-                    type={showPassword ? 'text' : 'password'}
-                    name="password"
-                    value={formData.password}
-                    onChange={handleChange}
-                    placeholder="••••••••••••"
-                    required
-                    maxLength={64}
-                    autoComplete="new-password"
-                    className="educore-text-input"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
-                    className="educore-eye-toggle"
-                  >
-                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                  </button>
-                </div>
-              </div>
-
-              {/* Password strength bar */}
-              {formData.password && (
-                <div className="educore-strength-box">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.85)' }}>Robustesse du mot de passe :</span>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 600, color: strengthMeta.color }}>
-                      {strengthMeta.label}
-                    </span>
-                  </div>
-                  <div className="educore-strength-track">
-                    <div
-                      className="educore-strength-fill"
-                      style={{
-                        width: `${strengthMeta.percent}%`,
-                        backgroundColor: strengthMeta.color,
-                      }}
-                    />
-                  </div>
-                  <div className="educore-strength-rules">
-                    <span className={`educore-rule-item ${formData.password.length >= 12 ? 'valid' : ''}`}>
-                      {formData.password.length >= 12 ? <Check size={11} /> : <X size={11} />} 12-64 car.
-                    </span>
-                    <span className={`educore-rule-item ${(/[A-Z]/.test(formData.password) && /[a-z]/.test(formData.password)) ? 'valid' : ''}`}>
-                      {(/[A-Z]/.test(formData.password) && /[a-z]/.test(formData.password)) ? <Check size={11} /> : <X size={11} />} Maj & Min
-                    </span>
-                    <span className={`educore-rule-item ${/[0-9]/.test(formData.password) ? 'valid' : ''}`}>
-                      {/[0-9]/.test(formData.password) ? <Check size={11} /> : <X size={11} />} Un chiffre
-                    </span>
-                    <span className={`educore-rule-item ${/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(formData.password) ? 'valid' : ''}`}>
-                      {/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(formData.password) ? <Check size={11} /> : <X size={11} />} Symbole
-                    </span>
-                  </div>
-                </div>
-              )}
-
-              {/* Confirm Password */}
-              <div className="educore-input-card compact">
-                <label className="educore-field-label" htmlFor="confirmPassword">
-                  Confirm Password
-                </label>
-                <div className="educore-input-row">
-                  <input
-                    id="confirmPassword"
-                    type={showConfirmPassword ? 'text' : 'password'}
-                    name="confirmPassword"
-                    value={formData.confirmPassword}
-                    onChange={handleChange}
-                    placeholder="••••••••••••"
-                    required
-                    maxLength={64}
-                    autoComplete="new-password"
-                    className="educore-text-input"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    aria-label={showConfirmPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
-                    className="educore-eye-toggle"
-                  >
-                    {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                  </button>
-                </div>
-              </div>
-
-              {/* Terms Checkbox */}
-              <div style={{ marginTop: '10px', marginBottom: '18px' }}>
-                <label className="educore-checkbox-container">
-                  <input
-                    type="checkbox"
-                    checked={termsAgreed}
-                    onChange={(e) => setTermsAgreed(e.target.checked)}
-                    required
-                    className="educore-custom-checkbox"
-                  />
-                  <span style={{ fontSize: '0.82rem' }}>
-                    I agree to{' '}
-                    <span
-                      style={{ textDecoration: 'underline', cursor: 'pointer' }}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        alert('Conditions générales de vente SecureTech : Produits certifiés authentiques, politique de confidentialité conforme RGPD.');
-                      }}
-                    >
-                      terms of service & privacy policy
-                    </span>
-                  </span>
-                </label>
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                disabled={loading || (formData.password && !passwordStatus.isValid) || !termsAgreed}
-                className="educore-submit-button"
-              >
-                {loading ? (
-                  <>
-                    <div className="educore-spinner" />
-                    <span>Creating account...</span>
-                  </>
-                ) : (
-                  'Sign Up'
                 )}
-              </button>
-            </form>
+
+                <form onSubmit={handleSubmit} noValidate>
+                  {/* Prénom & Nom */}
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
+                    <div className="adidas-input-group">
+                      <label className="adidas-label" htmlFor="firstName">
+                        PRÉNOM *
+                      </label>
+                      <input
+                        id="firstName"
+                        name="firstName"
+                        type="text"
+                        value={formData.firstName}
+                        onChange={handleChange}
+                        placeholder="Karim"
+                        required
+                        className="adidas-input"
+                      />
+                    </div>
+                    <div className="adidas-input-group">
+                      <label className="adidas-label" htmlFor="lastName">
+                        NOM *
+                      </label>
+                      <input
+                        id="lastName"
+                        name="lastName"
+                        type="text"
+                        value={formData.lastName}
+                        onChange={handleChange}
+                        placeholder="Alami"
+                        required
+                        className="adidas-input"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Email */}
+                  <div className="adidas-input-group">
+                    <label className="adidas-label" htmlFor="email">
+                      ADRESSE EMAIL *
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="karim.alami@gmail.com"
+                      required
+                      autoComplete="email"
+                      className="adidas-input"
+                    />
+                  </div>
+
+                  {/* Mot de passe */}
+                  <div className="adidas-input-group">
+                    <label className="adidas-label" htmlFor="password">
+                      MOT DE PASSE (MIN. 12 CARACTÈRES) *
+                    </label>
+                    <div className="adidas-input-row">
+                      <input
+                        id="password"
+                        name="password"
+                        type={showPassword ? 'text' : 'password'}
+                        value={formData.password}
+                        onChange={handleChange}
+                        placeholder="••••••••••••"
+                        required
+                        maxLength={64}
+                        autoComplete="new-password"
+                        className="adidas-input"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                        className="adidas-eye-btn"
+                      >
+                        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                      </button>
+                    </div>
+
+                    {/* Jauge de Robustesse du Mot de passe */}
+                    {formData.password && (
+                      <div>
+                        <div className="adidas-strength-track">
+                          <div
+                            className="adidas-strength-fill"
+                            style={{
+                              width: `${strengthMeta.percent}%`,
+                              backgroundColor: strengthMeta.color,
+                            }}
+                          />
+                        </div>
+                        <div className="adidas-strength-text" style={{ color: strengthMeta.color }}>
+                          Force : {strengthMeta.label}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Confirmation Mot de passe */}
+                  <div className="adidas-input-group">
+                    <label className="adidas-label" htmlFor="confirmPassword">
+                      CONFIRMER LE MOT DE PASSE *
+                    </label>
+                    <div className="adidas-input-row">
+                      <input
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        type={showConfirmPassword ? 'text' : 'password'}
+                        value={formData.confirmPassword}
+                        onChange={handleChange}
+                        placeholder="••••••••••••"
+                        required
+                        maxLength={64}
+                        autoComplete="new-password"
+                        className="adidas-input"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                        aria-label={showConfirmPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                        className="adidas-eye-btn"
+                      >
+                        {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Acceptation des conditions */}
+                  <label className="adidas-checkbox-container">
+                    <input
+                      type="checkbox"
+                      checked={termsAgreed}
+                      onChange={(e) => setTermsAgreed(e.target.checked)}
+                      className="adidas-checkbox"
+                    />
+                    <span>
+                      J'accepte les conditions générales du Club SecureTech et la politique de confidentialité.
+                    </span>
+                  </label>
+
+                  {/* Bouton Créer un compte */}
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="adidas-submit-btn"
+                  >
+                    <span>{loading ? 'Création en cours...' : "S'inscrire"}</span>
+                    <ArrowRight size={18} />
+                  </button>
+                </form>
+              </>
             )}
-
-            {/* Switch to Login */}
-            <div className="educore-switch-mode">
-              <span>Already have an account?</span>
-              <Link to="/login" className="educore-switch-anchor">
-                Login
-              </Link>
-            </div>
-
-            {/* Security Footnote */}
-            <div className="educore-security-footnote">
-              <ShieldCheck size={15} color="#ffffff" style={{ opacity: 0.9 }} />
-              <span>100% Genuine Electronics • Secure Checkout • Buyer Protection</span>
-            </div>
           </section>
+
+          {/* Colonne Droite : Vous avez déjà un compte ? */}
+          <section className="adidas-club-box">
+            <h2 className="adidas-club-title">
+              VOUS AVEZ DÉJÀ UN COMPTE SECURETECH ?
+            </h2>
+            <p className="adidas-club-text">
+              Connectez-vous pour retrouver vos paniers enregistrés, vos commandes en cours et vos avantages adhérents :
+            </p>
+
+            <ul className="adidas-club-checklist">
+              <li className="adidas-club-item">
+                <Check className="adidas-club-check" size={18} />
+                <div>Accès immédiat à votre tableau de bord personnel.</div>
+              </li>
+              <li className="adidas-club-item">
+                <Check className="adidas-club-check" size={18} />
+                <div>Suivi d'expédition en direct de vos smartphones et PC.</div>
+              </li>
+              <li className="adidas-club-item">
+                <Check className="adidas-club-check" size={18} />
+                <div>Factures certifiées et certificats de garantie 2 ans.</div>
+              </li>
+            </ul>
+
+            <Link to="/login" className="adidas-secondary-btn">
+              <span>Se connecter</span>
+              <ArrowRight size={18} />
+            </Link>
+          </section>
+
         </div>
       </main>
+
+      {/* 4. Pied de page Monochrome */}
+      <footer className="adidas-auth-footer">
+        &copy; 2026 SecureTech Electronics. Tous droits réservés. Conforme aux standards OWASP ASVS v4.0.
+      </footer>
     </div>
   );
 };

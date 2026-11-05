@@ -4,8 +4,8 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 
 /**
- * Layout principal avec Navbar et Footer.
- * Style Sneat UI Dashboard : fond clair #f5f5f9 et texte #566a7f.
+ * Layout principal Adidas — Fond blanc épuré #ffffff et typographie percutante.
+ * Intègre le bandeau ticker promo officiel Adidas au sommet de la page.
  */
 export const MainLayout = () => {
   return (
@@ -13,15 +13,27 @@ export const MainLayout = () => {
       display: 'flex',
       flexDirection: 'column',
       minHeight: '100vh',
-      backgroundColor: '#f5f5f9',
-      color: '#566a7f',
+      backgroundColor: '#ffffff',
+      color: '#000000',
     }}>
+      {/* 1. Bandeau Ticker Promo Officiel Adidas (Top Announcement Bar) */}
+      <div className="adidas-ticker-bar">
+        <span>LIVRAISON GRATUITE SUR TOUTES LES COMMANDES</span>
+        <span style={{ opacity: 0.45 }}>|</span>
+        <span>GARANTIE CONSTRUCTEUR 2 ANS</span>
+        <span style={{ opacity: 0.45 }}>|</span>
+        <span>RETOURS SOUS 30 JOURS</span>
+      </div>
+
+      {/* 2. Barre de Navigation Officielle Adidas */}
       <Navbar />
-      <main style={{ flex: 1, padding: '28px 0' }}>
-        <div className="container" style={{ maxWidth: '1240px', padding: '0 20px' }}>
-          <Outlet />
-        </div>
+
+      {/* 3. Contenu Principal de la Page */}
+      <main style={{ flex: 1, padding: 0 }}>
+        <Outlet />
       </main>
+
+      {/* 4. Pied de Page Officiel Adidas */}
       <Footer />
     </div>
   );

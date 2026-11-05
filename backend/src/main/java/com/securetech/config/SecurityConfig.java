@@ -118,6 +118,9 @@ public class SecurityConfig {
                         // Endpoint public de vérification de statut de l'API
                         .requestMatchers("/api/status", "/api/public/**").permitAll()
 
+                        // Endpoints publics pour le catalogue de produits électroniques (Consultation ouverte)
+                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/products", "/api/products/**").permitAll()
+
                         // TOUT LE RESTE EST STRICTEMENT AUTHENTIFIE (DENY-BY-DEFAULT)
                         .anyRequest().authenticated()
                 )

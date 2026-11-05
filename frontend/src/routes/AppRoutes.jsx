@@ -2,6 +2,7 @@ import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import MainLayout from '../components/layout/MainLayout';
 import Home from '../pages/Home';
+import Dashboard from '../pages/Dashboard';
 import Forbidden from '../pages/Forbidden';
 import NotFound from '../pages/NotFound';
 import ProtectedRoute from './ProtectedRoute';
@@ -24,6 +25,7 @@ export const AppRoutes = () => {
       <Route element={<MainLayout />}>
         {/* Routes Publiques */}
         <Route path="/" element={<Home />} />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/forbidden" element={<Forbidden />} />
 
         {/* Routes Protégées (Authentification requise) */}

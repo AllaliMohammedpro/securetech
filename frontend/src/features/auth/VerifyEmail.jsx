@@ -1,13 +1,11 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
-import { ShieldCheck, CheckCircle, AlertCircle, Mail, ArrowRight } from 'lucide-react';
+import { ShieldCheck, CheckCircle, AlertCircle, ArrowRight, Check } from 'lucide-react';
 import api from '../../services/api';
 import './auth.css';
 
 /**
- * Page de Vérification d'Email — SecureTech Electronics
- * Valide le jeton envoyé par email (expéditeur : abdoachehrour@gmail.com).
- * Propose également le renvoi du lien en cas d'expiration.
+ * Page de Vérification d'Email — Style Officiel Adidas.
  */
 export const VerifyEmail = () => {
   const [searchParams] = useSearchParams();
@@ -19,10 +17,8 @@ export const VerifyEmail = () => {
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState(token ? null : 'Aucun jeton de vérification fourni.');
   
-  // Verrou anti-double requête (essentiel pour React StrictMode et doubles clics)
   const hasRequested = useRef(false);
 
-  // États pour le renvoi d'email
   const [resendEmail, setResendEmail] = useState('');
   const [resending, setResending] = useState(false);
   const [resendSuccess, setResendSuccess] = useState(false);
@@ -48,7 +44,6 @@ export const VerifyEmail = () => {
         );
       } catch (err) {
         const msg = err.message || '';
-        // Si le lien a déjà été utilisé / compte déjà validé, afficher le statut positif
         if (msg.toLowerCase().includes('déjà été utilisé') || msg.toLowerCase().includes('déjà confirmé') || msg.toLowerCase().includes('déjà actif')) {
           setVerified(true);
           setSuccessMessage("Votre adresse email a déjà été confirmée ! Votre compte SecureTech Electronics est actif et prêt.");
@@ -73,104 +68,73 @@ export const VerifyEmail = () => {
       await api.post('/auth/resend-verification', { email: resendEmail.trim().toLowerCase() });
       setResendSuccess(true);
     } catch (err) {
-      setResendSuccess(true); // Toujours confirmer pour anti-énumération
+      setResendSuccess(true);
     } finally {
       setResending(false);
     }
   };
 
   return (
-    <div className="educore-auth-page">
-      {/* Background electronics showcase overlay & ambient glow */}
-      <div className="educore-auth-bg-overlay" />
-      <div className="educore-auth-glow-tl" />
-      <div className="educore-auth-glow-br" />
+    <div className="adidas-auth-page">
+      {/* 1. Ticker Promo Noir */}
+      <div className="adidas-auth-ticker">
+        <span>LIVRAISON GRATUITE SUR TOUTES LES COMMANDES &bull; RETOURS SOUS 30 JOURS</span>
+      </div>
 
-      {/* Top Header */}
-      <header className="educore-auth-header">
-        <Link to="/" className="educore-auth-logo" title="Accueil SecureTech Electronics">
+      {/* 2. En-tête Monochrome */}
+      <header className="adidas-auth-header">
+        <Link to="/" className="adidas-auth-logo" title="Accueil SecureTech">
           <span>SECURETECH</span>
         </Link>
-        <span className="educore-auth-slogan">Discover. Connect. Upgrade.</span>
+        <span className="adidas-auth-slogan">Activation & Sécurité</span>
       </header>
 
-      {/* Main Split-Screen Content */}
-      <main className="educore-auth-main">
-        <div className="educore-auth-grid">
-          {/* Left Column: Hero Information */}
-          <section className="educore-hero-section">
-            <h1 className="educore-hero-title">
-              Activation du Compte
+      {/* 3. Contenu Principal */}
+      <main className="adidas-auth-main">
+        <div className="adidas-auth-grid">
+          
+          <section className="adidas-form-section">
+            <h1 className="adidas-form-title">
+              ACTIVATION DU COMPTE
             </h1>
-            <div className="educore-hero-text">
-              <p className="educore-hero-paragraph">
-                Pour garantir la sécurité de vos transactions et l'authenticité de votre profil, la vérification par email est obligatoire.
-              </p>
-              <p className="educore-hero-paragraph">
-                Tous les liens d'activation sont expédiés depuis notre adresse officielle : <strong>abdoachehrour@gmail.com</strong>.
-              </p>
-              <p className="educore-hero-paragraph">
-                Une fois votre email confirmé, profitez d'un accès immédiat à notre catalogue d'électronique et à vos commandes.
-              </p>
-            </div>
-          </section>
+            <p className="adidas-form-subtitle">
+              Pour des raisons de cybersécurité et de conformité aux normes bancaires, la vérification de votre adresse email est requise.
+            </p>
 
-          {/* Right Column: Status Card */}
-          <section className="educore-form-section">
-            <h2 className="educore-form-title">Vérification</h2>
-
-            {/* État 1 : Chargement */}
             {loading && (
-              <div style={{
-                background: 'rgba(255, 255, 255, 0.95)',
-                padding: '32px 24px',
-                borderRadius: '12px',
-                textAlign: 'center',
-                boxShadow: '0 8px 30px rgba(0,0,0,0.15)',
-                color: '#1e293b'
-              }}>
-                <div className="educore-spinner" style={{ margin: '0 auto 16px auto', width: '32px', height: '32px', borderColor: '#6366f1', borderTopColor: '#16184f' }} />
-                <h3 style={{ margin: '0 0 8px 0', fontSize: '1.2rem', fontWeight: 600 }}>Validation en cours...</h3>
-                <p style={{ margin: 0, color: '#64748b', fontSize: '0.9rem' }}>
-                  Nous vérifions votre jeton de sécurité avec le serveur.
+              <div style={{ padding: '40px 0', textAlign: 'center' }}>
+                <div style={{
+                  width: '32px',
+                  height: '32px',
+                  border: '3px solid #ebedee',
+                  borderTopColor: '#000000',
+                  borderRadius: '50%',
+                  animation: 'spin 0.8s linear infinite',
+                  margin: '0 auto 16px auto'
+                }} />
+                <p style={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: '1px', fontSize: '0.85rem' }}>
+                  Vérification du jeton en cours...
                 </p>
+                <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
               </div>
             )}
 
-            {/* État 2 : Succès */}
             {!loading && verified && (
-              <div style={{
-                background: 'rgba(255, 255, 255, 0.98)',
-                padding: '32px 26px',
-                borderRadius: '12px',
-                textAlign: 'center',
-                boxShadow: '0 8px 30px rgba(0,0,0,0.15)',
-                color: '#1e293b'
-              }}>
-                <div style={{
-                  width: '64px',
-                  height: '64px',
-                  borderRadius: '50%',
-                  background: '#dcfce7',
-                  color: '#16a34a',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  margin: '0 auto 18px auto'
-                }}>
-                  <CheckCircle size={36} />
+              <div className="adidas-alert-success" style={{ flexDirection: 'column', gap: '14px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <CheckCircle size={22} style={{ color: '#10b981' }} />
+                  <div style={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: '1px' }}>
+                    Compte validé avec succès
+                  </div>
                 </div>
-                <h3 style={{ margin: '0 0 10px 0', fontSize: '1.35rem', fontWeight: 700, color: '#0f172a' }}>
-                  Compte Vérifié
-                </h3>
-                <p style={{ margin: '0 0 24px 0', color: '#475569', fontSize: '0.95rem', lineHeight: '1.6' }}>
-                  {successMessage || "Votre compte SecureTech Electronics est désormais actif. Vous pouvez vous connecter pour accéder à votre espace client."}
+                <p style={{ margin: 0, fontSize: '0.875rem', lineHeight: '1.5' }}>
+                  {successMessage}
                 </p>
                 <button
                   type="button"
                   onClick={() => navigate('/login')}
-                  className="educore-submit-button"
-                  style={{ textDecoration: 'none' }}
+                  className="adidas-submit-btn"
+                  style={{ marginTop: '8px' }}
                 >
                   <span>Accéder à la connexion</span>
                   <ArrowRight size={18} />
@@ -178,83 +142,92 @@ export const VerifyEmail = () => {
               </div>
             )}
 
-            {/* État 3 : Erreur ou Token absent */}
             {!loading && !verified && (
-              <div style={{
-                background: 'rgba(255, 255, 255, 0.98)',
-                padding: '28px 24px',
-                borderRadius: '12px',
-                boxShadow: '0 8px 30px rgba(0,0,0,0.15)',
-                color: '#1e293b'
-              }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '14px', color: '#dc2626' }}>
-                  <AlertCircle size={28} />
-                  <h3 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 700, color: '#991b1b' }}>
-                    Lien invalide ou expiré
-                  </h3>
+              <div>
+                <div className="adidas-alert-error">
+                  <AlertCircle size={22} style={{ flexShrink: 0 }} />
+                  <div>
+                    <div style={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                      Lien invalide ou expiré
+                    </div>
+                    <div style={{ fontSize: '0.8rem', marginTop: '4px' }}>
+                      {errorMessage || "Le jeton fourni ne correspond à aucune session valide ou a déjà été consommé."}
+                    </div>
+                  </div>
                 </div>
 
-                <p style={{ margin: '0 0 20px 0', color: '#475569', fontSize: '0.92rem', lineHeight: '1.5' }}>
-                  {errorMessage || "Le jeton fourni ne correspond à aucune session valide ou a déjà été consommé."}
-                </p>
-
                 {resendSuccess ? (
-                  <div style={{
-                    background: '#f0fdf4',
-                    border: '1px solid #bbf7d0',
-                    color: '#166534',
-                    padding: '12px 14px',
-                    borderRadius: '8px',
-                    fontSize: '0.88rem',
-                    marginBottom: '16px'
-                  }}>
-                    Si un compte non vérifié est associé à cette adresse, un nouvel email de vérification a été transmis depuis <strong>abdoachehrour@gmail.com</strong>.
+                  <div className="adidas-alert-success">
+                    <CheckCircle size={20} />
+                    <span>Un nouvel email a été transmis depuis <strong>abdoachehrour@gmail.com</strong> si l'adresse existe.</span>
                   </div>
                 ) : (
-                  <form onSubmit={handleResend} style={{ marginTop: '16px' }}>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: '#475569', marginBottom: '6px' }}>
-                      Renvoyer un nouveau lien de vérification :
-                    </label>
-                    <div className="educore-input-card compact" style={{ border: '1px solid #cbd5e1', marginBottom: '12px' }}>
-                      <div className="educore-input-row">
-                        <Mail size={16} color="#94a3b8" style={{ marginRight: '8px' }} />
-                        <input
-                          type="email"
-                          value={resendEmail}
-                          onChange={(e) => setResendEmail(e.target.value)}
-                          placeholder="Votre adresse email"
-                          required
-                          className="educore-text-input"
-                        />
-                      </div>
+                  <form onSubmit={handleResend} style={{ marginTop: '20px' }}>
+                    <div className="adidas-input-group">
+                      <label className="adidas-label" htmlFor="resendEmail">
+                        Renvoyer un nouveau lien de vérification :
+                      </label>
+                      <input
+                        id="resendEmail"
+                        type="email"
+                        value={resendEmail}
+                        onChange={(e) => setResendEmail(e.target.value)}
+                        placeholder="votre.email@gmail.com"
+                        required
+                        className="adidas-input"
+                      />
                     </div>
                     <button
                       type="submit"
                       disabled={resending}
-                      className="educore-submit-button"
-                      style={{ height: '44px', fontSize: '0.95rem' }}
+                      className="adidas-submit-btn"
                     >
-                      {resending ? 'Envoi en cours...' : 'Renvoyer le lien'}
+                      <span>{resending ? 'Envoi...' : 'Renvoyer le lien'}</span>
+                      <ArrowRight size={18} />
                     </button>
                   </form>
                 )}
 
-                <div style={{ marginTop: '18px', textAlign: 'center', borderTop: '1px solid #f1f5f9', paddingTop: '14px' }}>
-                  <Link to="/login" style={{ color: '#4f46e5', fontSize: '0.88rem', fontWeight: 600, textDecoration: 'none' }}>
-                    &larr; Retour à la page de connexion
+                <div style={{ marginTop: '24px' }}>
+                  <Link to="/login" className="adidas-secondary-btn">
+                    <span>Retour à la connexion</span>
+                    <ArrowRight size={18} />
                   </Link>
                 </div>
               </div>
             )}
-
-            {/* Electronics Store Security Footnote */}
-            <div className="educore-security-footnote">
-              <ShieldCheck size={15} color="#ffffff" style={{ opacity: 0.9 }} />
-              <span>100% Genuine Electronics • Secure Checkout • Buyer Protection</span>
-            </div>
           </section>
+
+          <section className="adidas-club-box">
+            <h2 className="adidas-club-title">
+              PROTECTION & ENGAGEMENTS SECURETECH
+            </h2>
+            <p className="adidas-club-text">
+              Plateforme e-commerce durcie conforme OWASP ASVS v4.0 :
+            </p>
+
+            <ul className="adidas-club-checklist">
+              <li className="adidas-club-item">
+                <Check className="adidas-club-check" size={18} />
+                <div><strong>Expéditeur officiel vérifié</strong> : emails émis uniquement depuis <em>abdoachehrour@gmail.com</em>.</div>
+              </li>
+              <li className="adidas-club-item">
+                <Check className="adidas-club-check" size={18} />
+                <div><strong>Zéro-Trust</strong> : authentification sans état avec cookies HttpOnly SameSite=Strict.</div>
+              </li>
+              <li className="adidas-club-item">
+                <Check className="adidas-club-check" size={18} />
+                <div><strong>Garantie 2 ans</strong> : couverture intégrale sur tous les smartphones, laptops et imprimantes.</div>
+              </li>
+            </ul>
+          </section>
+
         </div>
       </main>
+
+      <footer className="adidas-auth-footer">
+        &copy; 2026 SecureTech Electronics. Tous droits réservés.
+      </footer>
     </div>
   );
 };
