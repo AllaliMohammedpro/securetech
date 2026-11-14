@@ -1,4 +1,4 @@
-name: CI V2 - Build, tests et sécurité
+name: CI V3 - Build, sécurité et conteneurs
 
 on:
   push:
@@ -93,6 +93,14 @@ jobs:
           path: frontend/coverage/
           retention-days: 7
           if-no-files-found: warn
+
+      - name: Conserver le frontend construit
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-dist
+          path: frontend/dist/
+          retention-days: 7
+          if-no-files-found: error
 
   gitleaks:
     name: Gitleaks - Secrets
@@ -267,3 +275,123 @@ jobs:
         env:
           JOB_RESULTS: ${{ toJSON(needs) }}
         run: python3 devops/security/security_gate.py
+
+  containers:
+    name: V3 - Docker, Trivy et staging
+    needs: security-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BACKEND_IMAGE: securetech-backend:${{ github.sha }}
+      FRONTEND_IMAGE: securetech-frontend:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: backend-build
+          path: backend/target/
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: frontend-dist
+          path: frontend/dist/
+
+      - name: Construire et exporter les deux images
+        run: |
+          for app in backend frontend; do
+            docker build --pull --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+              --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "securetech-$app:$GITHUB_SHA" "$app"
+          done
+          mkdir -p images reports/trivy
+          docker save -o images/backend.tar "$BACKEND_IMAGE"
+          docker save -o images/frontend.tar "$FRONTEND_IMAGE"
+
+      - name: Refuser les vulnérabilités critiques dans les images
+        run: |
+          status=0
+          for app in backend frontend; do
+            docker run --rm \
+              -v "$PWD/images:/images:ro" -v "$PWD/reports/trivy:/reports" \
+              -v securetech-trivy-cache:/root/.cache/trivy \
+              ghcr.io/aquasecurity/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb \
+              image --input "/images/$app.tar" --no-progress \
+              --scanners vuln --severity HIGH,CRITICAL --exit-code 0 \
+              --format json --output "/reports/$app.json" || status=1
+            if ! jq -e '(.Results | type == "array" and length > 0) and ([.Results[].Vulnerabilities[]? | select(.Severity == "CRITICAL")] | length == 0)' "reports/trivy/$app.json"; then
+              echo "::error::Image $app : vulnérabilité critique ou rapport illisible."
+              status=1
+            fi
+          done
+          exit "$status"
+
+      - name: Conserver les rapports Trivy
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: trivy-reports
+          path: reports/trivy/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Démarrer le staging et vérifier les réponses
+        run: |
+          STAGING_JWT_SECRET=$(openssl rand -base64 64 | tr -d '\n')
+          echo "::add-mask::$STAGING_JWT_SECRET"
+          export STAGING_JWT_SECRET
+          cleanup() {
+            docker compose -f compose.staging.yml logs --no-color > staging.log 2>&1 || true
+            docker compose -f compose.staging.yml down --volumes --remove-orphans
+          }
+          trap cleanup EXIT
+          docker compose -f compose.staging.yml up -d --pull never
+          bash devops/scripts/check-staging.sh
+
+      - name: Conserver les logs du staging
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: staging-logs
+          path: staging.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Transmettre les images validées au job de publication
+        if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+        uses: actions/upload-artifact@v7
+        with:
+          name: validated-images
+          path: images/
+          retention-days: 1
+          if-no-files-found: error
+
+  publish-images:
+    name: V3 - Publication GHCR
+    needs: containers
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: validated-images
+          path: images/
+
+      - name: Publier les images scannées sous le SHA du commit
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          repository=${GITHUB_REPOSITORY,,}
+          for app in backend frontend; do
+            docker load --input "images/$app.tar"
+            remote="ghcr.io/$repository/$app:$GITHUB_SHA"
+            docker tag "securetech-$app:$GITHUB_SHA" "$remote"
+            docker push "$remote"
+          done

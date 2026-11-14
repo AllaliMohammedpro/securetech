@@ -117,4 +117,5 @@ npm run test:coverage
 - **Matrice des Exigences de Sécurité** : [`docs/security/security-requirements-matrix.md`](docs/security/security-requirements-matrix.md)
 - **Checklist Secure Coding** : [`docs/security/secure-coding-checklist.md`](docs/security/secure-coding-checklist.md)
 - **Documentation Pipeline V1** : [`docs/pipeline-v1.md`](docs/pipeline-v1.md)
-- **Documentation Pipeline V2** : [`docs/pipeline-v2.md`](docs/pipeline-v2.md)
+- **Documentation Pipeline V3** : [Docker, Trivy, staging temporaire et publication GHCR](docs/pipeline-v3.md)
+- **Documentation des contrôles V2 conservés** : [`docs/pipeline-v2.md`](docs/pipeline-v2.md)
