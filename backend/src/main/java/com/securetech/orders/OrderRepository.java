@@ -47,6 +47,17 @@ public class OrderRepository {
         catch (ExecutionException ex) { throw new AppException("Impossible de lire les commandes.", HttpStatus.SERVICE_UNAVAILABLE); }
     }
 
+    public List<Map<String, Object>> findAll() {
+        try {
+            List<Map<String, Object>> result = new ArrayList<>();
+            for (QueryDocumentSnapshot doc : firestore.collection("orders").limit(200).get().get().getDocuments()) {
+                Map<String, Object> data = new HashMap<>(doc.getData()); data.put("id", doc.getId()); result.add(data);
+            }
+            return result;
+        } catch (InterruptedException ex) { Thread.currentThread().interrupt(); throw new AppException("Lecture des commandes interrompue.", HttpStatus.INTERNAL_SERVER_ERROR); }
+        catch (ExecutionException ex) { throw new AppException("Impossible de lire les commandes.", HttpStatus.SERVICE_UNAVAILABLE); }
+    }
+
     public void updateStatus(String id, String status) {
         try { firestore.collection("orders").document(id).update(Map.of("status", status, "updatedAt", Timestamp.now())).get(); }
         catch (InterruptedException ex) { Thread.currentThread().interrupt(); throw new AppException("Mise à jour de commande interrompue.", HttpStatus.INTERNAL_SERVER_ERROR); }

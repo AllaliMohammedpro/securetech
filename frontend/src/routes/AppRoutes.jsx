@@ -12,6 +12,9 @@ import Register from '../features/auth/Register';
 import VerifyEmail from '../features/auth/VerifyEmail';
 import Profile from '../features/users/Profile';
 import UsersManagement from '../features/admin/UsersManagement';
+import CartPage from '../features/cart/CartPage';
+import CheckoutPage from '../features/orders/CheckoutPage';
+import OrdersPage from '../features/orders/OrdersPage';
 
 export const AppRoutes = () => {
   return (
@@ -27,6 +30,7 @@ export const AppRoutes = () => {
         <Route path="/" element={<Home />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/forbidden" element={<Forbidden />} />
+        <Route path="/cart" element={<CartPage />} />
 
         {/* Routes Protégées (Authentification requise) */}
         <Route
@@ -37,6 +41,9 @@ export const AppRoutes = () => {
             </ProtectedRoute>
           }
         />
+        <Route path="/checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
+        <Route path="/orders" element={<ProtectedRoute><OrdersPage /></ProtectedRoute>} />
+        <Route path="/orders/:id" element={<ProtectedRoute><OrdersPage /></ProtectedRoute>} />
 
         {/* Routes Protégées (Rôle ADMIN strict) */}
         <Route

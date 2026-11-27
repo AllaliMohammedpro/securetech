@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { User, LogOut, Lock, LayoutDashboard, Menu, X, ShoppingBag } from 'lucide-react';
+import { LogOut, LayoutDashboard, Menu, X, ShoppingBag, ClipboardList } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 
@@ -105,7 +105,9 @@ export const Navbar = () => {
         <div style={{ display: 'none', alignItems: 'center', gap: '16px' }} className="desktop-nav">
           
           {/* Bouton Panier avec Badge Numérique */}
-          <div
+          <Link
+            to="/cart"
+            aria-label={`Ouvrir le panier (${cartCount} articles)`}
             style={{
               position: 'relative',
               display: 'flex',
@@ -142,10 +144,13 @@ export const Navbar = () => {
                 {cartCount}
               </span>
             )}
-          </div>
+          </Link>
 
           {isAuthenticated ? (
             <>
+              <Link to="/orders" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#111', fontSize: '.72rem', fontWeight: 800, letterSpacing: '.8px', textDecoration: 'none' }}>
+                <ClipboardList size={16} /> MES COMMANDES
+              </Link>
               {isAdmin && (
                 <Link
                   to="/admin/users"
@@ -255,7 +260,9 @@ export const Navbar = () => {
 
         {/* Section Mobile : Panier + Menu Hamburger */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }} className="mobile-toggle">
-          <div
+          <Link
+            to="/cart"
+            aria-label={`Ouvrir le panier (${cartCount} articles)`}
             style={{
               position: 'relative',
               display: 'flex',
@@ -286,7 +293,7 @@ export const Navbar = () => {
                 {cartCount}
               </span>
             )}
-          </div>
+          </Link>
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -340,6 +347,20 @@ export const Navbar = () => {
 
           {isAuthenticated ? (
             <>
+              <Link
+                to="/cart"
+                onClick={() => setMobileMenuOpen(false)}
+                style={{ fontSize: '.95rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#000', textDecoration: 'none' }}
+              >
+                Mon panier ({cartCount})
+              </Link>
+              <Link
+                to="/orders"
+                onClick={() => setMobileMenuOpen(false)}
+                style={{ fontSize: '.95rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#000', textDecoration: 'none' }}
+              >
+                Mes commandes
+              </Link>
               {isAdmin && (
                 <Link
                   to="/admin/users"

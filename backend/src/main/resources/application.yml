@@ -35,6 +35,9 @@ server:
 
 # Paramètres de sécurité applicative
 securetech:
+  payments:
+    simulation:
+      signing-secret: ${PAYMENT_SIMULATION_SECRET:securetech-local-simulation-secret-change-before-deployment-2026}
   security:
     jwt:
       secret: ${JWT_SECRET:c2VjdXJldGVjaC1zdXBlci1zZWNyZXQta2V5LXdpdGgtYXQtbGVhc3QtNTEyLWJpdHMtb2YtZW50cm9weS1mb3Itc2VjdXJpdHktZXhjZWxsZW5jZQ==}

@@ -30,7 +30,9 @@ public class OrderController {
     @PostMapping @ResponseStatus(HttpStatus.CREATED)
     public OrderResponse create(@Valid @RequestBody CreateOrderRequest request) { return service.create(currentUser.getId(), request); }
     @GetMapping public List<OrderResponse> list() { return service.list(currentUser.getId()); }
-    @GetMapping("/{id}") public OrderResponse get(@PathVariable String id) { return service.getForUser(currentUser.getId(), id); }
+    @GetMapping("/admin") @PreAuthorize("hasRole('ADMIN')")
+    public List<OrderResponse> listAllForAdmin() { return service.listAll(); }
+    @GetMapping("/{id}") public OrderResponse get(@PathVariable String id) { return service.getForUser(currentUser.getId(), id, currentUser.isAdmin()); }
     @DeleteMapping("/{id}") public OrderResponse cancel(@PathVariable String id) { return service.cancel(currentUser.getId(), id); }
 
     @PatchMapping("/{id}/status") @PreAuthorize("hasRole('ADMIN')")

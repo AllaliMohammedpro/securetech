@@ -30,6 +30,11 @@ public class ReviewService {
         return new ReviewListResponse(productId, reviews.size(), Math.round(average * 100.0) / 100.0, reviews);
     }
 
+    public ReviewResponse getForUser(String userId, String productId) {
+        Map<String,Object> review = repository.findIfExists(reviewId(userId, productId));
+        return review == null ? null : view(review);
+    }
+
     public ReviewResponse create(String userId, String productId, CreateReviewRequest request) {
         if (!orders.hasDeliveredPurchase(userId, productId))
             throw new AppException("Un avis est réservé aux acheteurs ayant reçu ce produit.", HttpStatus.FORBIDDEN);

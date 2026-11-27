@@ -1,6 +1,7 @@
 import React from 'react';
 import { X, ShoppingBag, ArrowRight, ShieldCheck, Truck, RotateCcw } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import ProductReviews from '../reviews/ProductReviews';
 
 export const ProductSpecsModal = ({ product, onClose }) => {
   const { addToCart } = useCart();
@@ -9,8 +10,7 @@ export const ProductSpecsModal = ({ product, onClose }) => {
 
   const formatMAD = (amount) => {
     if (!amount) return 'MAD 0.00';
-    const val = amount < 4000 ? amount * 10 : amount;
-    return 'MAD ' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return 'MAD ' + Number(amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   };
 
   const discount = product.discountPercentage || 
@@ -126,6 +126,8 @@ export const ProductSpecsModal = ({ product, onClose }) => {
               </tbody>
             </table>
           </div>
+
+          <ProductReviews productId={product.id} />
         </div>
 
         {/* Footer with Adidas Black Block Button */}

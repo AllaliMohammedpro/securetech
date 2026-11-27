@@ -70,15 +70,20 @@ public class OrderService {
     }
 
     public List<OrderResponse> list(String userId) { return orders.findByUser(userId).stream().map(this::view).toList(); }
+    public List<OrderResponse> listAll() { return orders.findAll().stream().map(this::view).toList(); }
 
     public OrderResponse getForUser(String userId, String id) {
+        return getForUser(userId, id, false);
+    }
+
+    public OrderResponse getForUser(String userId, String id, boolean isAdmin) {
         Map<String, Object> order = orders.find(id);
-        ensureOwnerOrAdmin(userId, order);
+        ensureOwnerOrAdmin(userId, order, isAdmin);
         return view(order);
     }
 
     public OrderResponse cancel(String userId, String id) {
-        Map<String, Object> order = orders.find(id); ensureOwnerOrAdmin(userId, order);
+        Map<String, Object> order = orders.find(id); ensureOwnerOrAdmin(userId, order, false);
         if (!"AWAITING_PAYMENT".equals(order.get("status"))) throw new AppException("Cette commande ne peut plus être annulée.", HttpStatus.CONFLICT);
         orders.updateStatus(id, "CANCELLED"); return getForUser(userId, id);
     }
@@ -114,8 +119,8 @@ public class OrderService {
         catch (ExecutionException ex) { throw new AppException("Catalogue momentanément indisponible.", HttpStatus.SERVICE_UNAVAILABLE); }
     }
 
-    private void ensureOwnerOrAdmin(String userId, Map<String, Object> order) {
-        if (!userId.equals(order.get("userId"))) throw new AppException("Commande introuvable.", HttpStatus.NOT_FOUND);
+    private void ensureOwnerOrAdmin(String userId, Map<String, Object> order, boolean isAdmin) {
+        if (!isAdmin && !userId.equals(order.get("userId"))) throw new AppException("Commande introuvable.", HttpStatus.NOT_FOUND);
     }
     private boolean allowedTransition(String current, String next) {
         return switch (current) {

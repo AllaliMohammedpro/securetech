@@ -6,11 +6,10 @@ export const ProductCard = ({ product, onQuickView }) => {
   const { addToCart } = useCart();
   const [isWishlisted, setIsWishlisted] = useState(false);
 
-  // Formatage du prix au format Adidas MA (ex: MAD 864.00)
+  // Les prix du catalogue sont déjà exprimés dans la devise retournée par l'API.
   const formatMAD = (amount) => {
     if (!amount) return 'MAD 0.00';
-    const val = amount < 4000 ? amount * 10 : amount;
-    return 'MAD ' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return 'MAD ' + Number(amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   };
 
   const discount = product.discountPercentage || 

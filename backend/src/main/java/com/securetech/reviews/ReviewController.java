@@ -22,6 +22,11 @@ public class ReviewController {
     private final CurrentUser currentUser;
     public ReviewController(ReviewService service, CurrentUser currentUser) { this.service = service; this.currentUser = currentUser; }
     @GetMapping("/{productId}") public ReviewListResponse list(@PathVariable String productId) { return service.list(productId); }
+    @GetMapping("/{productId}/mine")
+    public org.springframework.http.ResponseEntity<ReviewResponse> mine(@PathVariable String productId) {
+        ReviewResponse review = service.getForUser(currentUser.getId(), productId);
+        return review == null ? org.springframework.http.ResponseEntity.noContent().build() : org.springframework.http.ResponseEntity.ok(review);
+    }
     @PostMapping("/{productId}") @ResponseStatus(HttpStatus.CREATED)
     public ReviewResponse create(@PathVariable String productId, @Valid @RequestBody CreateReviewRequest request) {
         return service.create(currentUser.getId(), productId, request);
