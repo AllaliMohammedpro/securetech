@@ -13,7 +13,7 @@ V2 : build + tests + Gitleaks + SonarQube + Dependency-Check + gate
 ## Images et contrôle
 
 - Le backend utilise Temurin Java 17 et tourne avec un UID non privilégié. Le frontend est servi par Nginx non privilégié, avec `/api/` redirigé vers le backend et repli sur `index.html` pour les routes React. Le build applique les mises à jour Alpine avant de revenir à l'utilisateur Nginx : le premier scan a détecté `CVE-2026-111497` dans `brotli-libs`.
-- Les Dockerfiles utilisent les sorties du build déjà réalisées dans le même run. Les `.dockerignore` limitent le contexte aux fichiers nécessaires, sans `.env` ni identifiants Firebase.
+- Les Dockerfiles utilisent les sorties du build déjà réalisées dans le même run. Le frontend part d'Alpine 3.24, installe la version Nginx corrigée depuis les dépôts de sécurité Alpine et tourne avec l'utilisateur non privilégié `nginx`. Les `.dockerignore` limitent le contexte aux fichiers nécessaires, sans `.env` ni identifiants Firebase.
 - Trivy analyse les archives Docker. Le rapport JSON contient les alertes `HIGH` et `CRITICAL`. Toute alerte `CRITICAL`, erreur de scan ou rapport absent/invalide bloque le job. Les alertes `HIGH` restent à examiner. Aucun filtre n'écarte les vulnérabilités sans correctif.
 - Les archives scannées ne sont ni reconstruites ni remplacées avant publication. Sur une branche de travail et dans une PR, le job GHCR est volontairement ignoré. Après une fusion dans `develop`, un nouveau run vérifie le commit de cette branche puis publie `ghcr.io/<propriétaire>/<dépôt>/backend:<sha>` et `…/frontend:<sha>` avec le jeton GitHub du job. La visibilité et l'accès dépendent des paramètres GHCR du dépôt.
 
