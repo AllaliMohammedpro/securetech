@@ -2,8 +2,12 @@ import api from './api';
 
 const paymentsApi = {
   async create(orderId, method = 'SIMULATED') {
+    const idempotencyKey = globalThis.crypto?.randomUUID?.();
+    if (!idempotencyKey) {
+      throw new Error('La génération sécurisée de la clé de paiement est indisponible.');
+    }
     const { data } = await api.post('/payments', { orderId, method }, {
-      headers: { 'Idempotency-Key': globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}` },
+      headers: { 'Idempotency-Key': idempotencyKey },
     });
     return data;
   },

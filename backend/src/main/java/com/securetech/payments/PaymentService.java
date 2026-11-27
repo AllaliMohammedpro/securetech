@@ -34,6 +34,7 @@ public class PaymentService {
         Map<String,Object> active = repository.findActiveForOrder(request.orderId());
         if (active != null) return view(active);
         PaymentGateway gateway = gatewayProvider.getIfAvailable();
+        if (gateway == null) throw new AppException("Aucun fournisseur de paiement n'est configuré.", HttpStatus.SERVICE_UNAVAILABLE);
         String safeKey = idempotencyKey == null || idempotencyKey.isBlank() ? java.util.UUID.randomUUID().toString() : idempotencyKey.trim();
         if (safeKey.length() > 128) throw new AppException("La clé d'idempotence est trop longue.", HttpStatus.BAD_REQUEST);
         String paymentId = digest(userId + ":" + safeKey);
