@@ -1,24 +1,99 @@
-# Compiled class file
+# ==============================================================================
+# SECURETECH — .gitignore (AppSec & DevSecOps Hardened)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Secrets, Environment Files & Credentials (STRICT - NEVER COMMIT)
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pkcs12
+*.p12
+*.pfx
+
+# Firebase & Google Cloud Service Accounts
+*firebase*credentials*.json
+*serviceAccount*.json
+*service-account*.json
+*.service-account.json
+firebase-adminsdk*.json
+securitetech-*.json
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# ------------------------------------------------------------------------------
+# Java / Spring Boot / Maven
+# ------------------------------------------------------------------------------
+target/
+**/target/
 *.class
-
-# Log file
-*.log
-
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
 *.jar
 *.war
-*.nar
 *.ear
+*.nar
 *.zip
 *.tar.gz
 *.rar
-
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+.mvn/wrapper/maven-wrapper.jar
+.flattened-pom.xml
+
+# ------------------------------------------------------------------------------
+# Node / Frontend / Vite
+# ------------------------------------------------------------------------------
+node_modules/
+**/node_modules/
+frontend/node_modules/
+dist/
+**/dist/
+frontend/dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+.stylelintcache
+
+# ------------------------------------------------------------------------------
+# Security Tools & DevSecOps Artifacts
+# ------------------------------------------------------------------------------
+.tools/
+/reports/
+reports/
+/.scannerwork/
+.scannerwork/
+**/__pycache__/
+
+# ------------------------------------------------------------------------------
+# Test Reports & Coverage
+# ------------------------------------------------------------------------------
+jacoco.exec
+site/jacoco/
+*.coverage
+coverage/
+**/coverage/
+
+# ------------------------------------------------------------------------------
+# IDEs & System Files
+# ------------------------------------------------------------------------------
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.settings/
+.project
+.classpath
+.DS_Store
+Thumbs.db
+Desktop.ini

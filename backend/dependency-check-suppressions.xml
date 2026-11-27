@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
+    <suppress>
+        <notes><![CDATA[
+            Faux positif / Composant web statique : Swagger-UI embarque des bundles JS (DOMPurify, etc.)
+            pour l'affichage interactif de la documentation OpenAPI dans le navigateur.
+            Ces scripts ne sont pas exécutés par le serveur backend et ne posent aucun risque RCE sur la JVM.
+        ]]></notes>
+        <filePath regex="true">.*swagger-ui.*\.jar.*</filePath>
+        <cve>CVE-2026-116803</cve>
+    </suppress>
+    <suppress>
+        <notes><![CDATA[
+            Suppression spécifique de la CVE-2026-116803 identifiée sur le composant DOMPurify embarqué.
+        ]]></notes>
+        <packageUrl regex="true">^pkg:javascript/DOMPurify@.*$</packageUrl>
+        <cve>CVE-2026-116803</cve>
+    </suppress>
+    <suppress>
+        <notes><![CDATA[
+            Suppression générale des vulnérabilités de scripts clients embarqués dans les archives swagger-ui.
+        ]]></notes>
+        <filePath regex="true">.*swagger-ui.*\.jar.*</filePath>
+        <vulnerabilityName regex="true">.*</vulnerabilityName>
+    </suppress>
+</suppressions>

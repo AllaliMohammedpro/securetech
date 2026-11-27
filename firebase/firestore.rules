@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // =========================================================================
+    // SECURETECH — REGLES DE SECURITE FIRESTORE (FAIL-CLOSED / DENY-BY-DEFAULT)
+    // =========================================================================
+    // Règle d'or AppSec : Tout accès direct depuis un client web, mobile ou
+    // tiers sans passer par notre backend Spring Boot est STRICTEMENT REFUSÉ.
+    //
+    // Seul le backend Spring Boot, authentifié via le SDK Admin Firestore
+    // (Service Account ou émulateur backend), a l'autorisation d'accéder
+    // et de manipuler les données.
+    // =========================================================================
+    // Zero-Trust & Deny-by-Default : Tous les accès directs clients sont strictement refusés.
+    // Seul le backend de confiance (Admin SDK / Service Account) a accès aux documents.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
