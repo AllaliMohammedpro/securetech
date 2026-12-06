@@ -1,6 +1,6 @@
 # SecureTech — Plateforme E-Commerce avec Sécurité Exemplaire (AppSec & DevSecOps)
 
-Boutique en ligne sécurisée de produits électroniques conçue dans le cadre du module **« Sécurité des applications et des services » (FST Marrakech, IRISI 3)**.
+Boutique en ligne sécurisée de produits électroniques conçue dans le cadre du module **« Sécurité des applications et des services »**.
 
 Le système met en œuvre une démarche rigoureuse d'ingénierie de sécurité logicielle : architecture Zéro-Trust, Deny-by-Default, absence totale de secrets dans le code, défense en profondeur, protection contre le Top 10 OWASP / API Security, persistance Firestore sécurisée, et une **pipeline CI/CD DevSecOps V2** avec barrières de sécurité automatisées.
 
