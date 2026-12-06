@@ -13,7 +13,7 @@ Le système met en œuvre une démarche rigoureuse d'ingénierie de sécurité l
 | **Java JDK** | `17` ou plus | `java -version` |
 | **Node.js** | `20` ou plus (`24` recommandé) | `node -v` |
 | **npm** | `10` ou plus | `npm -v` |
-| **Firebase CLI** *(mode émulateur seulement)* | `13` ou plus | `firebase --version` |
+| **Firebase CLI**  | `13` ou plus | `firebase --version` |
 
 Maven n'est pas à installer : le projet contient son propre Maven (`mvnw`).
 
