@@ -1,0 +1,206 @@
+[
+ {
+  "id": "451b6c3f-4f98-4ca3-a01e-89a26016c700",
+  "fields": {
+   "createdAt": {
+    "integerValue": "1795556802542"
+   },
+   "name": {
+    "stringValue": "Appareils photo"
+   },
+   "id": {
+    "stringValue": "451b6c3f-4f98-4ca3-a01e-89a26016c700"
+   },
+   "nameLower": {
+    "stringValue": "appareils photo"
+   }
+  }
+ },
+ {
+  "id": "61b252df-1735-43ab-897f-2adcfd539074",
+  "fields": {
+   "createdAt": {
+    "integerValue": "1795556802506"
+   },
+   "name": {
+    "stringValue": "Accessoires"
+   },
+   "id": {
+    "stringValue": "61b252df-1735-43ab-897f-2adcfd539074"
+   },
+   "nameLower": {
+    "stringValue": "accessoires"
+   }
+  }
+ },
+ {
+  "id": "77108663-e7d2-4460-aeff-729fb38abf1a",
+  "fields": {
+   "createdAt": {
+    "integerValue": "1795556802421"
+   },
+   "name": {
+    "stringValue": "Montres connectées"
+   },
+   "id": {
+    "stringValue": "77108663-e7d2-4460-aeff-729fb38abf1a"
+   },
+   "nameLower": {
+    "stringValue": "montres connectées"
+   }
+  }
+ },
+ {
+  "id": "8069d784-2219-41bf-a341-517cae5551f5",
+  "fields": {
+   "createdAt": {
+    "integerValue": "1795554410319"
+   },
+   "name": {
+    "stringValue": "Imprimantes"
+   },
+   "id": {
+    "stringValue": "8069d784-2219-41bf-a341-517cae5551f5"
+   },
+   "nameLower": {
+    "stringValue": "imprimantes"
+   }
+  }
+ },
+ {
+  "id": "9b92a20d-0d20-4199-b620-5d0986e68ef0",
+  "fields": {
+   "createdAt": {
+    "integerValue": "1795556802478"
+   },
+   "name": {
+    "stringValue": "Écrans"
+   },
+   "id": {
+    "stringValue": "9b92a20d-0d20-4199-b620-5d0986e68ef0"
+   },
+   "nameLower": {
+    "stringValue": "écrans"
+   }
+  }
+ },
+ {
+  "id": "a55c5a3d-b7f4-4309-98d4-6cf381d7d6db",
+  "fields": {
+   "createdAt": {
+    "integerValue": "1795556802676"
+   },
+   "name": {
+    "stringValue": "Consoles"
+   },
+   "id": {
+    "stringValue": "a55c5a3d-b7f4-4309-98d4-6cf381d7d6db"
+   },
+   "nameLower": {
+    "stringValue": "consoles"
+   }
+  }
+ },
+ {
+  "id": "c523c289-6f6e-461a-86f9-a6fdacdaf491",
+  "fields": {
+   "createdAt": {
+    "integerValue": "1795554409204"
+   },
+   "name": {
+    "stringValue": "Ordinateurs"
+   },
+   "id": {
+    "stringValue": "c523c289-6f6e-461a-86f9-a6fdacdaf491"
+   },
+   "nameLower": {
+    "stringValue": "ordinateurs"
+   }
+  }
+ },
+ {
+  "id": "c8e9793d-ef64-44c4-84dc-dd16d0fad6ab",
+  "fields": {
+   "createdAt": {
+    "integerValue": "1795556802377"
+   },
+   "name": {
+    "stringValue": "Tablettes"
+   },
+   "id": {
+    "stringValue": "c8e9793d-ef64-44c4-84dc-dd16d0fad6ab"
+   },
+   "nameLower": {
+    "stringValue": "tablettes"
+   }
+  }
+ },
+ {
+  "id": "ccde4c5a-403f-4b5e-bdf9-75799c6a3d2f",
+  "fields": {
+   "createdAt": {
+    "integerValue": "1795554408576"
+   },
+   "name": {
+    "stringValue": "Smartphones"
+   },
+   "id": {
+    "stringValue": "ccde4c5a-403f-4b5e-bdf9-75799c6a3d2f"
+   },
+   "nameLower": {
+    "stringValue": "smartphones"
+   }
+  }
+ },
+ {
+  "id": "f5eaf875-6850-447f-9bc1-9244ece6c650",
+  "fields": {
+   "createdAt": {
+    "integerValue": "1795556802645"
+   },
+   "name": {
+    "stringValue": "Scanners"
+   },
+   "id": {
+    "stringValue": "f5eaf875-6850-447f-9bc1-9244ece6c650"
+   },
+   "nameLower": {
+    "stringValue": "scanners"
+   }
+  }
+ },
+ {
+  "id": "f6e31c41-0ff2-45b1-894a-296ccb0e4576",
+  "fields": {
+   "createdAt": {
+    "integerValue": "1795554411396"
+   },
+   "name": {
+    "stringValue": "Audio"
+   },
+   "id": {
+    "stringValue": "f6e31c41-0ff2-45b1-894a-296ccb0e4576"
+   },
+   "nameLower": {
+    "stringValue": "audio"
+   }
+  }
+ },
+ {
+  "id": "faad502a-fcb0-4b44-8138-e1c934bd57d3",
+  "fields": {
+   "createdAt": {
+    "integerValue": "1795556802589"
+   },
+   "name": {
+    "stringValue": "Vidéoprojecteurs"
+   },
+   "id": {
+    "stringValue": "faad502a-fcb0-4b44-8138-e1c934bd57d3"
+   },
+   "nameLower": {
+    "stringValue": "vidéoprojecteurs"
+   }
+  }
+ }
+]

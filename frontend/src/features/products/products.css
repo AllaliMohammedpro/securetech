@@ -1,0 +1,831 @@
+/* ==========================================================================
+   SECURETECH — ADIDAS WEBSITE DESIGN SYSTEM
+   Faithful recreation of adidas.com clean, high-contrast, bold athletic aesthetic:
+   - Flat geometric layouts & sharp 0px border-radius
+   - Monochrome base: #000000, #ffffff, #ebedee, #767677
+   - Sale accent red: #e32b2b
+   - Bold uppercase typography (AdihausDIN / Helvetica / Inter inspired)
+   - Full-bleed edge-to-edge visual sections (les images prennent TOUTE la section)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Top Promo Ticker Bar (Classic Adidas Black Bar)
+   -------------------------------------------------------------------------- */
+.adidas-ticker-bar {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .adidas-ticker-bar {
+    font-size: 0.6875rem;
+    gap: 10px;
+    padding: 8px 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Adidas Hero Banner (Pleine Largeur / Edge-to-Edge 100%)
+   L'image d'arrière-plan haute définition prend TOUTE la section de l'écran.
+   -------------------------------------------------------------------------- */
+.adidas-hero {
+  position: relative;
+  width: 100%;
+  background-color: #000000;
+  color: #ffffff;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1024px) {
+  .adidas-hero {
+    min-height: 620px;
+  }
+}
+
+.adidas-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.55) 48%, rgba(0, 0, 0, 0.85) 100%),
+                    url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=2200&q=85');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0.7;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.adidas-hero:hover .adidas-hero-bg {
+  transform: scale(1.03);
+}
+
+.adidas-hero-stripes {
+  position: absolute;
+  top: 0;
+  right: 6%;
+  height: 100%;
+  display: flex;
+  gap: 16px;
+  transform: skewX(-20deg);
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.adidas-hero-stripe {
+  width: 28px;
+  height: 100%;
+  background: #ffffff;
+}
+
+.adidas-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  box-sizing: border-box;
+}
+
+.adidas-hero-content {
+  max-width: 720px;
+}
+
+@media (max-width: 768px) {
+  .adidas-hero-inner {
+    padding: 50px 20px;
+  }
+}
+
+.adidas-hero-kicker {
+  display: inline-block;
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  margin-bottom: 20px;
+}
+
+.adidas-hero-title {
+  font-size: clamp(2.2rem, 5.2vw, 3.8rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  margin: 0 0 18px 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #ffffff;
+}
+
+.adidas-hero-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #d1d5db;
+  margin-bottom: 32px;
+  max-width: 560px;
+}
+
+.adidas-hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Sharp Adidas Action Buttons */
+.adidas-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border: 1px solid #ffffff;
+  border-radius: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.adidas-btn-primary:hover {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.adidas-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background-color: transparent;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border: 1px solid #ffffff;
+  border-radius: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.adidas-btn-secondary:hover {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* --------------------------------------------------------------------------
+   Univers Phares / Spotlight Section (Les images prennent toute la zone)
+   -------------------------------------------------------------------------- */
+.adidas-spotlight-section {
+  width: 100%;
+  background-color: #ffffff;
+  padding: 44px 0 20px 0;
+  border-bottom: 1px solid #ebedee;
+}
+
+.adidas-spotlight-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.adidas-spotlight-header {
+  margin-bottom: 24px;
+}
+
+.adidas-spotlight-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #000000;
+  margin: 0 0 6px 0;
+}
+
+.adidas-spotlight-subtitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #767677;
+}
+
+.adidas-spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .adidas-spotlight-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.adidas-spotlight-card {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #000000;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.adidas-spotlight-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0.88;
+}
+
+.adidas-spotlight-card:hover .adidas-spotlight-img {
+  transform: scale(1.06);
+  opacity: 0.95;
+}
+
+.adidas-spotlight-overlay {
+  position: relative;
+  z-index: 2;
+  padding: 24px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.75) 50%, #000000 100%);
+  color: #ffffff;
+}
+
+.adidas-spotlight-tag {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: #000000;
+  display: inline-block;
+  padding: 3px 8px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.adidas-spotlight-card-title {
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+}
+
+.adidas-spotlight-desc {
+  font-size: 0.8125rem;
+  color: #d1d5db;
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+}
+
+.adidas-spotlight-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  border-bottom: 2px solid #ffffff;
+  padding-bottom: 2px;
+  transition: gap 0.2s ease;
+}
+
+.adidas-spotlight-card:hover .adidas-spotlight-link {
+  gap: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   Category Navigation Bar (Adidas Text Strip with Black Underline)
+   -------------------------------------------------------------------------- */
+.adidas-cat-bar {
+  display: flex;
+  gap: 32px;
+  overflow-x: auto;
+  border-bottom: 1px solid #ebedee;
+  margin-bottom: 24px;
+  padding-bottom: 0;
+  scrollbar-width: none;
+}
+
+.adidas-cat-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.adidas-cat-tab {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #767677;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 12px 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adidas-cat-tab:hover {
+  color: #000000;
+}
+
+.adidas-cat-tab.active {
+  color: #000000;
+  border-bottom-color: #000000;
+}
+
+.adidas-cat-count {
+  font-size: 0.72rem;
+  color: #767677;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Filter & Search Controls (Adidas Minimalist)
+   -------------------------------------------------------------------------- */
+.adidas-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.adidas-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 280px;
+}
+
+.adidas-search-input {
+  width: 100%;
+  padding: 13px 16px 13px 44px;
+  background-color: #f5f5f5;
+  border: 1px solid #ebedee;
+  border-radius: 0;
+  font-size: 0.875rem;
+  color: #000000;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+  box-sizing: border-box;
+}
+
+.adidas-search-input:focus {
+  background-color: #ffffff;
+  border-color: #000000;
+}
+
+.adidas-search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #000000;
+  pointer-events: none;
+}
+
+.adidas-sort-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adidas-sort-select {
+  padding: 12px 16px;
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  border-radius: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #000000;
+  outline: none;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Product Grid (Exact Recreation of Adidas Website)
+   -------------------------------------------------------------------------- */
+.adidas-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+@media (max-width: 1024px) {
+  .adidas-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .adidas-products-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Adidas Product Card
+   L'image prend TOUTE la zone de la carte (padding: 0, width: 100%, height: 100%)
+   -------------------------------------------------------------------------- */
+.adidas-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: #ffffff;
+  border-radius: 0;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+/* Image Container with #ebedee Light Gray Background */
+.adidas-card-img-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #ebedee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.adidas-card-img-box > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.adidas-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
+}
+
+.adidas-card:hover .adidas-card-img {
+  transform: scale(1.06);
+}
+
+/* Bottom-Left Discount Badge (-40%, -30% like in screenshot) */
+.adidas-badge-discount {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border: 1px solid #e5e7eb;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+  z-index: 2;
+}
+
+/* Produit en rupture de stock : toujours visible, mais clairement signalé */
+.adidas-badge-soldout {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  z-index: 3;
+}
+.adidas-card-soldout .adidas-card-img { opacity: 0.45; filter: grayscale(1); }
+
+/* Wishlist Heart Icon Top Right */
+.adidas-wishlist-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.75);
+  border: none;
+  cursor: pointer;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  z-index: 2;
+  backdrop-filter: blur(4px);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.adidas-wishlist-btn:hover {
+  transform: scale(1.15);
+  background: #ffffff;
+}
+
+/* Quick Add Overlay on Hover */
+.adidas-hover-action {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border: none;
+  z-index: 3;
+}
+
+.adidas-card:hover .adidas-hover-action {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Product Info Section Below Image (Matches Screenshot) */
+.adidas-card-info {
+  padding: 12px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+/* Title: Uppercase, bold, black */
+.adidas-card-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #000000;
+  letter-spacing: 0.5px;
+  line-height: 1.35;
+  margin: 0 0 4px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Price Row: Red sale price, gray strikethrough original price */
+.adidas-card-pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.8125rem;
+  margin-bottom: 2px;
+  font-weight: 700;
+}
+
+.adidas-price-sale {
+  color: #e32b2b; /* Exact Adidas Sale Red */
+  font-weight: 700;
+}
+
+.adidas-price-regular {
+  color: #000000;
+  font-weight: 700;
+}
+
+.adidas-price-original {
+  color: #767677;
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+/* Subtitle: Muted gray, small */
+.adidas-card-subtitle {
+  font-size: 0.75rem;
+  color: #767677;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+/* Card Action Links */
+.adidas-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.adidas-card-btn-spec {
+  background: transparent;
+  border: 1px solid #ebedee;
+  color: #000000;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.adidas-card-btn-spec:hover {
+  border-color: #000000;
+}
+
+/* --------------------------------------------------------------------------
+   Trust / Value Propositions (Adidas 4-Column Strip)
+   -------------------------------------------------------------------------- */
+.adidas-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 36px 0;
+  border-top: 1px solid #ebedee;
+  border-bottom: 1px solid #ebedee;
+  margin-bottom: 48px;
+}
+
+@media (max-width: 900px) {
+  .adidas-trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .adidas-trust-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.adidas-trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.adidas-trust-icon {
+  color: #000000;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.adidas-trust-heading {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #000000;
+  margin: 0 0 4px 0;
+}
+
+.adidas-trust-desc {
+  font-size: 0.75rem;
+  color: #767677;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Adidas Quick Specs Modal (Monochrome Clean Sheet)
+   -------------------------------------------------------------------------- */
+.adidas-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.adidas-modal-box {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 680px;
+  border-radius: 0;
+  overflow: hidden;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.adidas-modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid #ebedee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.adidas-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.adidas-specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.adidas-specs-table tr {
+  border-bottom: 1px solid #ebedee;
+}
+
+.adidas-specs-table td {
+  padding: 10px 0;
+  font-size: 0.8125rem;
+}
+
+.adidas-specs-table td:first-child {
+  font-weight: 700;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  width: 35%;
+}
+
+.adidas-specs-table td:last-child {
+  color: #555555;
+}
+
+/* --------------------------------------------------------------------------
+   Adidas Toast Notification
+   -------------------------------------------------------------------------- */
+.adidas-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: #000000;
+  color: #ffffff;
+  padding: 16px 20px;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 1100;
+  border-left: 4px solid #ffffff;
+  max-width: 380px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}

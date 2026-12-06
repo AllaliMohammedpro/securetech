@@ -1,0 +1,606 @@
+\documentclass{rapportENSIAS}
+\renewcommand\thesection{\arabic{section}}
+
+% ENCODAGE
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% PACKAGES GRAPHIQUES ET TABLEAUX
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{subcaption}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{xltabular}
+\usepackage{enumitem}
+
+% COULEURS
+\definecolor{cmrpired}{HTML}{8B0000}
+\definecolor{bg}{rgb}{0.95,0.95,0.95}
+\definecolor{codebg}{HTML}{F5F5F5}
+
+% MISE EN PAGE
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2cm,bottom=3.5cm,footskip=1.8cm}
+\usepackage{setspace}
+\usepackage{float}
+
+% EN-TÊTES ET PIEDS DE PAGE
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\color{cmrpired}\small FST Marrakech -- IRISI 3}
+\lhead{\color{cmrpired}\small Cahier des charges -- Projet 1}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{cmrpired}\leaders\hrule height \headrulewidth\hfill}}
+
+% TITRES
+\usepackage{titlesec}
+\usepackage{tocloft}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{cmrpired}}{\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{cmrpired}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{cmrpired}}{\thesubsubsection}{1em}{}
+
+% CAPTIONS
+\usepackage{caption}
+\captionsetup{labelfont={color=cmrpired,bf}}
+
+% HYPERLINKS
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=cmrpired,
+  urlcolor=cmrpired,
+  citecolor=cmrpired,
+  pdftitle={Cahier des charges -- Application e-commerce de produits electroniques (pipeline DevSecOps)}
+}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+% TABLEAUX
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\hd}{\rowcolor{cmrpired!15}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+% -----------------------------------------------------------------------
+% COMMANDE POUR INSERER UNE CAPTURE
+% \capture{fichier}{largeur (fraction de \linewidth)}{légende}{label}
+% -----------------------------------------------------------------------
+\newcommand{\capture}[4]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{#1}%
+      {\includegraphics[width=#2\linewidth]{#1}}%
+      {\fbox{\parbox{0.8\linewidth}{\centering\small Capture à insérer : \texttt{\detokenize{#1}}}}}
+    \caption{#3}
+    \label{#4}
+  \end{figure}}
+
+\begin{document}
+
+% -----------------------------------------------------------------------
+\titre{\textbf{Projet 1 : Application e-commerce de produits électroniques}}
+
+\sujet{Cahier des charges}
+
+\enseignant{Pr. Yassine \textsc{SADQI}}
+\eleves{Abdessamad \textsc{ACHEHROUR} \\
+         Ibtissam \textsc{ALAOUI} \\
+         Mohammed \textsc{ALLALI} \\
+         Mohammed \textsc{BELEFQIH} \\
+         BAKOUAN \textsc{EBENEZER} \\}
+
+\date{Année universitaire : 2026/2027}
+
+\fairemarges
+\fairepagedegarde
+
+% -----------------------------------------------------------------------
+\newpage
+\tableofcontents
+\newpage
+\markboth{}{}
+
+% =======================================================================
+\section{Introduction}
+
+\subsection{Contexte}
+Le module « Sécurité des applications et des services » (cycle ingénieur IRISI 3, FST Marrakech) exige la conception et la mise en \oe uvre d'une application intégrant la sécurité tout au long du cycle de développement. Le Projet 1 impose l'écosystème \textbf{Spring / Spring Boot} et une \textbf{pipeline DevSecOps augmentée par IA}. L'application support est une boutique en ligne de produits électroniques (smartphones, ordinateurs, accessoires, etc.).
+
+Conformément au sujet, la priorité est donnée à la \textbf{qualité de la démarche de cybersécurité}, à \textbf{l'automatisation des contrôles} et à la \textbf{démonstration de l'efficacité de la pipeline}, plutôt qu'au nombre de fonctionnalités.
+
+\subsection{Objectifs}
+{\small
+\begin{xltabular}{\textwidth}{|L{1cm}|Y|}
+\hline
+\hd\textbf{\#} & \textbf{Objectif} \\ \hline
+\endhead
+O1 & Développer une application e-commerce complète (front web, application mobile, API REST, back-end Spring Boot). \\ \hline
+O2 & Mettre en \oe uvre obligatoirement les \textbf{11 pratiques DevSecOps Tier 1} (Prates \& Pereira, \textit{Int. J. Inf. Secur.}, 2025, 24:11) dans une pipeline automatisée. \\ \hline
+O3 & Sécuriser l'application selon l'OWASP Top 10:2025, l'OWASP Mobile Top 10, l'OWASP API Security Top 10 et, si une fonctionnalité IA est retenue, l'OWASP Top 10 for LLM Applications. \\ \hline
+O4 & Démontrer chaque contrôle : pratique $\rightarrow$ outil $\rightarrow$ intégration pipeline $\rightarrow$ détection $\rightarrow$ résultat $\rightarrow$ action corrective. \\ \hline
+O5 & Mettre en \oe uvre, en option, des pratiques Tier 2 (bonus). \\ \hline
+O6 & Encadrer l'usage de l'IA générative (code généré vérifié, testé et sécurisé). \\ \hline
+\end{xltabular}}
+
+\subsection{Périmètre}
+\textbf{Inclus :} comptes et administration, catalogue/recherche/avis, panier/commandes/stock (paiement \textbf{simulé}), front web, application mobile, API, pipeline CI/CD sécurisée, threat model, rapport et démonstration.
+
+\textbf{Exclus :} paiement réel et toute donnée bancaire réelle, livraison logistique réelle, marketplace multi-vendeurs.
+
+% =====================================================
+\section{Acteurs et rôles applicatifs}
+{\small
+\begin{xltabular}{\textwidth}{|L{2.2cm}|L{3.5cm}|Y|}
+\hline
+\hd\textbf{Acteur} & \textbf{Description} & \textbf{Droits principaux} \\ \hline
+\endhead
+Visiteur & Non authentifié & Consulter le catalogue, rechercher, s'inscrire, se connecter \\ \hline
+CLIENT (\texttt{ROLE\_CLIENT}) & Utilisateur authentifié & Gérer son profil, avis, panier, commandes, historique personnel \\ \hline
+ADMIN (\texttt{ROLE\_ADMIN}) & Administrateur & Gérer utilisateurs, produits, commandes, stock \\ \hline
+\end{xltabular}}
+
+% =====================================================
+\section{Architecture technique}
+Les choix ci-dessous correspondent à l'implémentation du dépôt.
+
+{\small
+\begin{xltabular}{\textwidth}{|L{4.2cm}|Y|}
+\hline
+\hd\textbf{Composant} & \textbf{Technologie} \\ \hline
+\endhead
+Back-end & Java 17, Spring Boot 4.1.x, Spring Security (JWT sans état), Bean Validation, Spring Boot Actuator \\ \hline
+Base de données & \textbf{Google Cloud Firestore} (NoSQL, SDK Java). Émulateur Firestore en développement et en test. Règles de sécurité Firestore en \textit{deny-by-default} : seul le back-end (SDK Admin) accède aux données \\ \hline
+API & REST, documentée avec Swagger / OpenAPI (springdoc), désactivée en production \\ \hline
+Authentification & JWT (access token court) et refresh token avec rotation ; mots de passe hachés avec BCrypt ; limitation de débit (Bucket4j) \\ \hline
+Front-end Web & React 19, Vite, Axios, React Router \\ \hline
+Application mobile & \textbf{React Native} \\ \hline
+Conteneurisation & Docker, Docker Compose \\ \hline
+Code source / CI & GitHub + GitHub Actions \\ \hline
+Qualité et sécurité en CI & SonarQube (SAST), OWASP Dependency-Check (SCA), Gitleaks (secrets), JaCoCo (couverture) \\ \hline
+Tests & JUnit 5, Mockito, Spring Security Test, MockMvc, émulateur Firestore, REST Assured, Vitest (front) \\ \hline
+\end{xltabular}}
+
+% =====================================================
+\section{Modules fonctionnels}
+Le projet est découpé en quatre modules :
+
+{\small
+\begin{xltabular}{\textwidth}{|L{1.5cm}|L{4.5cm}|Y|}
+\hline
+\hd\textbf{Module} & \textbf{Périmètre} & \textbf{Tâche transversale} \\ \hline
+\endhead
+1 & Comptes, accès et administration & Squelette commun : back-end, front, connexion à la base, gestion des erreurs, Swagger (à livrer en premier, les autres modules en dépendent) \\ \hline
+2 & Catalogue, recherche et avis & Option : assistant IA de recommandation \\ \hline
+3 & Panier, commandes et stock & -- \\ \hline
+4 & Pipeline DevSecOps, application mobile, threat model & Automatisation des contrôles et preuves d'implémentation \\ \hline
+\end{xltabular}}
+\newpage
+% =====================================================
+\section{Spécifications fonctionnelles}
+
+% ---------- Module 1 ----------
+\subsection{Module 1 -- Comptes, accès et administration}
+
+\textbf{Back-end}
+
+{\small
+\begin{xltabular}{\textwidth}{|L{1.2cm}|Y|L{1.5cm}|}
+\hline
+\hd\textbf{ID} & \textbf{Exigence} & \textbf{Priorité} \\ \hline
+\endhead
+F1.1 & Inscription d'un utilisateur (email unique, mot de passe conforme à la politique) & Must \\ \hline
+F1.2 & Connexion avec émission d'un \textbf{JWT} (access token) & Must \\ \hline
+F1.3 & Rôles \textbf{CLIENT} et \textbf{ADMIN} & Must \\ \hline
+F1.4 & Consultation et modification du profil & Must \\ \hline
+F1.5 & Changement de mot de passe (ancien mot de passe exigé) & Must \\ \hline
+F1.6 & API d'administration : lister, consulter, activer/désactiver, supprimer des utilisateurs, changer un rôle (protection du dernier administrateur) & Must \\ \hline
+F1.7 & Squelette commun : back-end, connexion Firestore, gestion globale des erreurs, Swagger/OpenAPI & Must \\ \hline
+F1.8 & Refresh token et déconnexion avec invalidation & Should \\ \hline
+F1.9 & Vérification de l'adresse email à l'inscription (envoi simulé en développement) & Should \\ \hline
+F1.10 & Réinitialisation de mot de passe par email (simulé) & Could \\ \hline
+\end{xltabular}}
+
+\textbf{Front (web et mobile)}
+
+{\small
+\begin{xltabular}{\textwidth}{|L{1.2cm}|Y|L{1.5cm}|}
+\hline
+\hd\textbf{ID} & \textbf{Exigence} & \textbf{Priorité} \\ \hline
+\endhead
+F1.11 & Pages inscription, connexion, profil & Must \\ \hline
+F1.12 & Espace admin de gestion des utilisateurs & Must \\ \hline
+F1.13 & Routes protégées selon le rôle ; gestion du token côté client & Must \\ \hline
+\end{xltabular}}
+
+\textbf{Sécurité à traiter}
+
+{\small
+\begin{xltabular}{\textwidth}{|L{1.2cm}|Y|L{2.2cm}|}
+\hline
+\hd\textbf{ID} & \textbf{Exigence} & \textbf{Référence} \\ \hline
+\endhead
+S1.1 & Hachage des mots de passe avec \textbf{BCrypt} (facteur de coût $\geq 12$) & A04, M10 \\ \hline
+S1.2 & Durée de vie courte des tokens (access $\leq$ 15--30 min), signature robuste, vérification de \texttt{exp}, \texttt{iss}, \texttt{aud}, algorithme imposé & A07, API2 \\ \hline
+S1.3 & \textbf{Limitation des tentatives de connexion} (rate limiting, verrouillage temporaire) & A07, API4 \\ \hline
+S1.4 & Contrôle d'accès par rôle \textbf{côté serveur} (\texttt{@PreAuthorize}, règles de \texttt{SecurityFilterChain}) & A01, API5 \\ \hline
+S1.5 & Configuration Spring Security : endpoints publics explicitement listés, deny-by-default, CSRF désactivé car API sans état (JWT, aucune session) & A02 \\ \hline
+S1.6 & \textbf{CORS restrictif} (origines autorisées explicites, pas de \texttt{*}) & A02, API8 \\ \hline
+S1.7 & Politique de mot de passe, messages d'erreur génériques (pas d'énumération de comptes) & A07 \\ \hline
+S1.8 & Journalisation des événements d'authentification (succès, échecs, actions admin) avec identifiant de corrélation, sans données sensibles & A09 \\ \hline
+S1.9 & En-têtes de sécurité HTTP (HSTS, CSP, X-Content-Type-Options, X-Frame-Options) & A02 \\ \hline
+S1.10 & Mobile : stockage du token dans le stockage sécurisé (Keychain / Keystore) & M9, M1 \\ \hline
+S1.11 & Règles de sécurité Firestore en \textit{deny-by-default} : aucun accès direct des clients web ou mobile à la base & A01, A02 \\ \hline
+\end{xltabular}}
+
+% ---------- Module 2 ----------
+\subsection{Module 2 -- Catalogue, recherche et avis}
+
+\textbf{Back-end}
+
+{\small
+\begin{xltabular}{\textwidth}{|L{1.2cm}|Y|L{1.5cm}|}
+\hline
+\hd\textbf{ID} & \textbf{Exigence} & \textbf{Priorité} \\ \hline
+\endhead
+F2.1 & Liste paginée (pagination par curseur) des produits et détail d'un produit & Must \\ \hline
+F2.2 & Recherche par préfixe du nom (Firestore n'offre pas de recherche plein texte) et filtres (catégorie, marque, fourchette de prix) & Must \\ \hline
+F2.3 & Avis clients (note de 1 à 5 + commentaire) liés à un produit, un avis par client et par produit & Must \\ \hline
+F2.4 & CRUD produits \textbf{réservé à l'ADMIN} & Must \\ \hline
+F2.5 & Gestion des catégories et marques & Should \\ \hline
+F2.6 & Images produits (URL \texttt{https} validée ; upload contrôlé en option) & Could \\ \hline
+\end{xltabular}}
+
+\textbf{Front (web et mobile)}
+
+{\small
+\begin{xltabular}{\textwidth}{|L{1.2cm}|Y|L{1.5cm}|}
+\hline
+\hd\textbf{ID} & \textbf{Exigence} & \textbf{Priorité} \\ \hline
+\endhead
+F2.7 & Accueil, catalogue, recherche, filtres, fiche produit & Must \\ \hline
+F2.8 & Formulaire d'avis (utilisateur connecté) & Must \\ \hline
+F2.9 & Espace admin de gestion des produits & Must \\ \hline
+\end{xltabular}}
+
+\textbf{Sécurité à traiter}
+
+{\small
+\begin{xltabular}{\textwidth}{|L{1.2cm}|Y|L{2.2cm}|}
+\hline
+\hd\textbf{ID} & \textbf{Exigence} & \textbf{Référence} \\ \hline
+\endhead
+S2.1 & \textbf{Requêtes typées} de l'API Firestore (\texttt{whereEqualTo}, \texttt{whereGreaterThanOrEqualTo}\dots) : aucune requête construite par concaténation de chaînes, sur la recherche et les filtres & A05, M4 \\ \hline
+S2.2 & \textbf{Nettoyage des textes saisis} (produits, avis) à l'entrée contre le XSS stocké et \textbf{échappement à l'affichage} (aucun HTML brut côté front) & A05 \\ \hline
+S2.3 & Validation stricte des entrées (Bean Validation : tailles, bornes, listes blanches pour les filtres, URL d'image en \texttt{https}) & A05, API3 \\ \hline
+S2.4 & Pagination bornée (taille maximale de page) pour éviter l'abus de ressources & API4 \\ \hline
+S2.5 & DTO dédiés pour empêcher le mass assignment (un client ne peut pas modifier des champs réservés) & API3 \\ \hline
+S2.6 & Opérations d'écriture produits strictement réservées à l'ADMIN (test négatif automatisé) & A01, API5 \\ \hline
+S2.7 & Identifiants de ressources contrôlés (format UUID) avant tout accès à la base & A01, A05 \\ \hline
+S2.8 & Si upload d'images : contrôle du type, de la taille, renommage, stockage hors racine web & A05, A06 \\ \hline
+\end{xltabular}}
+
+\textbf{Option IA -- Assistant de recommandation de produits} (rattaché au module 2)
+
+{\small
+\begin{xltabular}{\textwidth}{|L{1.2cm}|Y|}
+\hline
+\hd\textbf{ID} & \textbf{Exigence} \\ \hline
+\endhead
+F2.10 & Chatbot / recommandation s'appuyant sur le catalogue (LLM, éventuellement RAG sur le catalogue) \\ \hline
+\end{xltabular}}
+
+Risques \textbf{OWASP Top 10 for LLM Applications} à traiter si l'option est retenue :
+
+{\small
+\begin{xltabular}{\textwidth}{|L{4.2cm}|Y|}
+\hline
+\hd\textbf{Risque} & \textbf{Mesure attendue} \\ \hline
+\endhead
+LLM01 Prompt Injection & Séparation instructions/données, filtrage des entrées, tests d'injection automatisés \\ \hline
+LLM02 Sensitive Information Disclosure & Le LLM n'accède jamais aux données personnelles, commandes ou secrets ; seules les données publiques du catalogue sont exposées \\ \hline
+LLM05 Improper Output Handling & Sortie du LLM traitée comme non fiable (échappement, pas d'exécution) \\ \hline
+LLM06 Excessive Agency & Aucun droit d'action (pas d'écriture, pas de commande) accordé au modèle \\ \hline
+LLM07 System Prompt Leakage & Aucun secret dans le prompt système \\ \hline
+LLM10 Unbounded Consumption & Quotas et limitation de débit par utilisateur \\ \hline
+\end{xltabular}}
+
+% ---------- Module 3 ----------
+\subsection{Module 3 -- Panier, commandes et stock}
+
+\textbf{Back-end}
+
+{\small
+\begin{xltabular}{\textwidth}{|L{1.2cm}|Y|L{1.5cm}|}
+\hline
+\hd\textbf{ID} & \textbf{Exigence} & \textbf{Priorité} \\ \hline
+\endhead
+F3.1 & Panier : ajouter, modifier la quantité, supprimer, vider & Must \\ \hline
+F3.2 & Validation de commande avec \textbf{paiement simulé} & Must \\ \hline
+F3.3 & Historique des commandes par utilisateur & Must \\ \hline
+F3.4 & Gestion du stock (décrément à la validation, contrôle de disponibilité) & Must \\ \hline
+F3.5 & Côté admin : liste des commandes, changement de statut (EN\_ATTENTE, PAYÉE, EXPÉDIÉE, LIVRÉE, ANNULÉE) & Must \\ \hline
+F3.6 & Annulation de commande et réintégration du stock & Should \\ \hline
+F3.7 & Notification email simulée de confirmation & Could \\ \hline
+\end{xltabular}}
+
+\textbf{Front (web et mobile)}
+
+{\small
+\begin{xltabular}{\textwidth}{|L{1.2cm}|Y|L{1.5cm}|}
+\hline
+\hd\textbf{ID} & \textbf{Exigence} & \textbf{Priorité} \\ \hline
+\endhead
+F3.8 & Panier, validation de commande, page de confirmation & Must \\ \hline
+F3.9 & Historique des commandes & Must \\ \hline
+F3.10 & Espace admin de suivi des commandes & Must \\ \hline
+\end{xltabular}}
+
+\textbf{Sécurité à traiter}
+
+{\small
+\begin{xltabular}{\textwidth}{|L{1.2cm}|Y|L{2.2cm}|}
+\hline
+\hd\textbf{ID} & \textbf{Exigence} & \textbf{Référence} \\ \hline
+\endhead
+S3.1 & Un client ne voit que \textbf{ses propres commandes} (contrôle d'accès au niveau objet, vérification du propriétaire sur chaque ressource) & A01, API1 \\ \hline
+S3.2 & \textbf{Prix et total recalculés côté serveur} (prix en centimes entiers), jamais pris de la requête client & A06, API6 \\ \hline
+S3.3 & Contrôle du stock : quantités strictement positives et bornées, pas de stock négatif ; gestion de la concurrence par \textbf{transaction Firestore} et verrouillage optimiste (champ \texttt{version}) & A06, API6 \\ \hline
+S3.4 & \textbf{Limitation des abus d'API} (rate limiting sur panier et validation de commande) & API4, API6 \\ \hline
+S3.5 & \textbf{Aucune donnée bancaire réelle} : paiement simulé, aucune carte stockée ni journalisée & A04, M6 \\ \hline
+S3.6 & Transitions de statut contrôlées côté serveur (machine à états, rôle ADMIN requis) & A06, API5 \\ \hline
+S3.7 & Idempotence de la validation de commande (éviter les doubles commandes) & A06 \\ \hline
+S3.8 & Gestion sûre des erreurs : pas de stack trace ni d'information interne dans les réponses & A10, A02 \\ \hline
+\end{xltabular}}
+
+% ---------- Mobile ----------
+\subsection{Application mobile (React Native)}
+\label{sec:mobile}
+
+{\small
+\begin{xltabular}{\textwidth}{|L{1.2cm}|Y|}
+\hline
+\hd\textbf{ID} & \textbf{Exigence} \\ \hline
+\endhead
+F4.1 & Application \textbf{React Native} consommant la même API : connexion, catalogue, recherche, panier, commandes, profil \\ \hline
+F4.2 & Les écrans admin peuvent rester web uniquement (à valider avec l'enseignant) \\ \hline
+\end{xltabular}}
+
+Sécurité mobile (OWASP Mobile Top 10) :
+\begin{itemize}
+    \item M1 gestion des identifiants
+    \item M2 chaîne d'approvisionnement (dépendances)
+    \item M3 authentification/autorisation
+    \item M4 validation des entrées/sorties
+    \item M5 communication sécurisée (TLS, éventuellement certificate pinning)
+    \item M6 vie privée
+    \item M7 protection du binaire (obfuscation, build release)
+    \item M8 configuration
+    \item M9 stockage sécurisé
+    \item M10 cryptographie
+\end{itemize}
+
+% =====================================================
+\section{Exigences de sécurité transverses}
+
+\subsection{OWASP Top 10:2025 (application web)}
+{\small
+\begin{xltabular}{\textwidth}{|L{4.6cm}|Y|}
+\hline
+\hd\textbf{Catégorie} & \textbf{Mesures prévues dans le projet} \\ \hline
+\endhead
+A01 Broken Access Control & Rôles côté serveur, contrôle propriétaire des objets, règles Firestore deny-by-default, tests négatifs automatisés \\ \hline
+A02 Security Misconfiguration & CORS restrictif, en-têtes HTTP, profils Spring par environnement, désactivation de Swagger/Actuator en production, images Docker durcies \\ \hline
+A03 Software Supply Chain Failures & SCA (OWASP Dependency-Check / Trivy), SBOM (CycloneDX), versions épinglées, vérification des dépendances proposées par l'IA \\ \hline
+A04 Cryptographic Failures & BCrypt, TLS, secrets hors dépôt, aucune donnée sensible en clair \\ \hline
+A05 Injection & Requêtes typées Firestore, validation, sanitisation XSS \\ \hline
+A06 Insecure Design & Threat modeling, règles métier côté serveur (prix, stock) \\ \hline
+A07 Authentication Failures & JWT court, refresh token avec rotation, limitation des tentatives, politique de mot de passe \\ \hline
+A08 Software or Data Integrity Failures & Pipeline protégée, images signées/vérifiées, branches protégées \\ \hline
+A09 Security Logging \& Alerting Failures & Journaux de sécurité, journal d'audit Firestore, supervision, alertes \\ \hline
+A10 Mishandling of Exceptional Conditions & Gestionnaire global d'erreurs, échec fermé (fail-closed), pas de fuite d'informations \\ \hline
+\end{xltabular}}
+
+\subsection{OWASP API Security Top 10}
+Attention particulière : authentification, autorisation, contrôle d'accès, validation des entrées, exposition des données et protection contre les abus.
+
+{\small
+\begin{xltabular}{\textwidth}{|L{5.2cm}|Y|}
+\hline
+\hd\textbf{Risque} & \textbf{Mesure} \\ \hline
+\endhead
+API1 BOLA & Vérification du propriétaire sur commandes, profil, panier \\ \hline
+API2 Broken Authentication & JWT robuste, limitation des tentatives \\ \hline
+API3 Broken Object Property Level Authorization & DTO distincts entrée/sortie, aucune exposition de champs internes (hash, rôle) \\ \hline
+API4 Unrestricted Resource Consumption & Rate limiting, pagination bornée, taille de requête limitée \\ \hline
+API5 BFLA & Endpoints admin protégés par rôle \\ \hline
+API6 Unrestricted Access to Sensitive Business Flows & Protection de la validation de commande et de l'inscription \\ \hline
+API7 SSRF & Aucune requête sortante construite à partir d'URL utilisateur \\ \hline
+API8 Security Misconfiguration & CORS, en-têtes, erreurs, Actuator restreint \\ \hline
+API9 Improper Inventory Management & Documentation OpenAPI à jour, versionnement, suppression des endpoints obsolètes \\ \hline
+API10 Unsafe Consumption of APIs & Validation des réponses de services tiers (LLM, email) \\ \hline
+\end{xltabular}}
+
+\subsection{Usage de l'IA générative et sécurité du code généré}
+L'usage d'outils d'IA (ChatGPT, Copilot, Claude, Gemini\dots) est autorisé, sous les conditions suivantes :
+\begin{itemize}
+\item tout code généré est \textbf{relu, testé et sécurisé} avant intégration (revue par pull request obligatoire) ;
+\item passage systématique par \textbf{SAST, SCA, Secret Scanning et DAST} ;
+\item \textbf{jamais} de mots de passe, clés privées, tokens, credentials cloud ou données bancaires réelles fournis à un outil d'IA ;
+\item vérification de l'existence et de la fiabilité des bibliothèques suggérées (risque de paquets inexistants ou malveillants) ;
+\item chaque membre doit pouvoir \textbf{expliquer et justifier} le code généré ;
+\item traçabilité : mention des parties assistées par IA dans le rapport (risques identifiés, corrections apportées).
+\end{itemize}
+
+% =====================================================
+\section{Pipeline DevSecOps -- Pratiques Tier 1 (obligatoires)}
+Les 11 pratiques Tier 1 sont toutes à implémenter, automatiser, documenter et démontrer. Chaque ligne suivra le schéma imposé : \textbf{pratique $\rightarrow$ outil $\rightarrow$ intégration $\rightarrow$ détection $\rightarrow$ résultat $\rightarrow$ action corrective}.
+
+{\footnotesize
+\begin{xltabular}{\textwidth}{|L{0.6cm}|L{2.2cm}|Y|Y|Y|}
+\hline
+\hd\textbf{\#} & \textbf{Pratique Tier 1} & \textbf{Outils (écosystème Spring)} & \textbf{Intégration dans la pipeline} & \textbf{Preuve attendue} \\ \hline
+\endhead
+1 & \textbf{SAST} & SonarQube (+ SpotBugs/FindSecBugs, option Semgrep) & Étape CI à chaque push/PR, Quality Gate bloquante & Rapport SonarQube, vulnérabilité détectée puis corrigée \\ \hline
+2 & \textbf{DAST} & OWASP ZAP (baseline + full scan) & Étape CD sur l'application déployée en environnement de test & Rapport ZAP (HTML), alertes traitées \\ \hline
+3 & \textbf{Automated security testing} & JUnit 5, Spring Security Test, MockMvc, REST Assured, émulateur Firestore ; tests de contrôle d'accès, d'injection, de validation & Exécutés dans la phase de tests de la CI & Résultats de tests, couverture, tests négatifs (accès interdit, IDOR, XSS) \\ \hline
+4 & \textbf{Vulnerability scanning} & Trivy (dépendances, images Docker, IaC), OWASP Dependency-Check, Gitleaks (secrets) & Étapes CI sur le code et sur l'image construite & Rapports CVE, build en échec au-delà d'un seuil de sévérité \\ \hline
+5 & \textbf{Continuous monitoring} & Spring Boot Actuator + Micrometer, Prometheus, Grafana (option Loki, ELK) & Déployé avec l'application via Docker Compose & Tableaux de bord, alertes sur échecs d'authentification et erreurs \\ \hline
+6 & \textbf{Continuous integration} & GitHub Actions & Build, tests, analyses de sécurité à chaque commit & Logs de pipeline, badges de statut \\ \hline
+7 & \textbf{Threat modelling} & OWASP Threat Dragon (méthode STRIDE) & Modèle versionné dans le dépôt (\texttt{docs/threat-model}), mis à jour à chaque évolution majeure & Diagramme de flux de données, liste des menaces et contre-mesures \\ \hline
+8 & \textbf{Shift-left security} & Hooks pre-commit (Gitleaks), analyse IDE (SonarLint), exigences de sécurité dès le sprint 0, Secure Coding & Contrôles avant même la CI ; exigences S1.x--S3.x définies dès le début & Hooks actifs, checklist Secure Coding, exigences tracées \\ \hline
+9 & \textbf{Collaboration (cross-team)} & GitHub Projects / Issues, rôles « security champion » tournants, revues croisées entre modules, réunions de sécurité & Tickets de sécurité liés aux findings, discussions en PR & Tableau de bord, historique des tickets et revues \\ \hline
+10 & \textbf{Continuous deployment} & Docker, Docker Compose (option GitHub Actions + registre GHCR, déploiement cloud) & Déploiement automatique après succès de tous les contrôles ; promotion test $\rightarrow$ démo & Logs de déploiement, image taguée et scannée \\ \hline
+11 & \textbf{Code review} & Pull requests obligatoires, branches protégées, 1 relecteur minimum, checklist sécurité, CODEOWNERS & Merge bloqué sans approbation et sans pipeline verte & Historique de PR avec commentaires de sécurité \\ \hline
+\end{xltabular}}
+
+\subsection{Flux général de la pipeline}
+\begin{enumerate}
+\item \textbf{Pré-commit} : scan de secrets, formatage, SonarLint (shift-left).
+\item \textbf{Pull request} : revue de code, SAST, SCA, tests unitaires et de sécurité.
+\item \textbf{Build} : compilation, construction des images Docker, génération du SBOM.
+\item \textbf{Scan} : Trivy sur image et dépendances ; blocage selon seuil.
+\item \textbf{Déploiement test} : environnement éphémère via Docker Compose (avec émulateur Firestore).
+\item \textbf{DAST} : OWASP ZAP sur l'environnement de test.
+\item \textbf{Déploiement} : promotion si tous les contrôles passent.
+\item \textbf{Exploitation} : monitoring, journaux, alertes.
+\item \textbf{Boucle de correction} : tickets, correctifs, re-scan.
+\end{enumerate}
+
+\subsection{Composante « augmentée par IA » de la pipeline}
+Le sujet demande une pipeline \textit{augmentée par IA}. Fonctions proposées (à choisir et valider) :
+
+{\small
+\begin{xltabular}{\textwidth}{|L{3.4cm}|Y|Y|}
+\hline
+\hd\textbf{Fonction IA} & \textbf{Description} & \textbf{Garde-fous} \\ \hline
+\endhead
+Triage des alertes & Un LLM résume et priorise les rapports SAST/DAST/SCA et propose des pistes de correction & Aucune donnée sensible envoyée ; décision humaine finale \\ \hline
+Revue de code assistée & Commentaire automatique des PR (vulnérabilités probables) & Complément, jamais substitut, de la revue humaine \\ \hline
+Génération de tests de sécurité & Suggestion de cas de test (injection, IDOR\dots) & Tests relus et validés \\ \hline
+Aide au threat modeling & Génération d'hypothèses de menaces STRIDE & Validation par l'équipe \\ \hline
+\end{xltabular}}
+
+Risques associés (OWASP LLM) : fuite de code ou de secrets vers un service tiers (LLM02), injection de prompt via le contenu analysé (LLM01), confiance excessive dans les sorties (LLM05, LLM09).
+
+\subsection{Mesure de l'impact sur la performance}
+Le rapport devra analyser l'impact des contrôles sur la pipeline : durée de chaque étape, durée totale avec/sans contrôles de sécurité, stratégies d'optimisation (cache Maven/Docker, exécution parallèle, analyses incrémentales, scans complets planifiés la nuit).
+
+% =====================================================
+\section{Pratiques Tier 2 (optionnelles -- bonus)}
+Chaque pratique ne compte que si elle est \textbf{réellement intégrée à la pipeline}, automatisée, et que ses résultats sont analysés. Pour chacune, documenter : objectif, outil, intégration, résultats, contribution à la sécurité.
+
+{\small
+\begin{xltabular}{\textwidth}{|L{4.8cm}|Y|L{3.4cm}|}
+\hline
+\hd\textbf{Pratique Tier 2} & \textbf{Outil envisagé} & \textbf{Priorité} \\ \hline
+\endhead
+SCA & OWASP Dependency-Check, Dependency-Track & Haute \\ \hline
+Secrets management & Docker secrets, GitHub Secrets, HashiCorp Vault & Haute \\ \hline
+Logging & Loki ou ELK (Elasticsearch, Logstash, Kibana) & Haute \\ \hline
+Infrastructure as Code & Docker Compose / Terraform + Checkov, tfsec & Moyenne \\ \hline
+Configuration management & Ansible & Moyenne \\ \hline
+Secure coding & Checklist, règles SonarQube, ESLint security (front) & Haute \\ \hline
+Security policies / Policy as Code & Open Policy Agent, Kyverno & Basse \\ \hline
+Penetration testing & Burp Suite (manuel documenté) & Moyenne \\ \hline
+IAM & Keycloak & Basse \\ \hline
+Continuous compliance & OpenSCAP, Cloud Custodian & Basse \\ \hline
+Environment hardening & Docker Bench, images distroless, utilisateur non root & Moyenne \\ \hline
+Security training / exigences / évaluation des risques & Ateliers internes, fiche d'exigences, matrice de risques & Haute (faible coût) \\ \hline
+IAST / RASP & OWASP Benchmark, OpenRASP & Basse \\ \hline
+\end{xltabular}}
+
+% =====================================================
+\section{Exigences non fonctionnelles}
+{\small
+\begin{xltabular}{\textwidth}{|L{3cm}|Y|}
+\hline
+\hd\textbf{Domaine} & \textbf{Exigence} \\ \hline
+\endhead
+Performance & Pages catalogue $<$ 2 s avec jeu de données de démonstration ; pagination obligatoire ; index composites Firestore déclarés dans \texttt{firebase/firestore.indexes.json} \\ \hline
+Disponibilité & Redémarrage automatique des conteneurs ; sondes de santé (Actuator) \\ \hline
+Maintenabilité & Architecture en couches (contrôleur, service, repository), tests unitaires, code documenté \\ \hline
+Qualité & Quality Gate SonarQube ; couverture de tests cible $\geq$ 70\,\% sur la logique métier \\ \hline
+Portabilité & Déploiement reproductible via Docker Compose et émulateur Firestore, documentation d'installation \\ \hline
+Confidentialité & Minimisation des données, aucune donnée réelle dans les jeux de test \\ \hline
+Traçabilité & Journalisation des actions sensibles avec identifiant de corrélation \\ \hline
+\end{xltabular}}
+
+% =====================================================
+\section{Livrables}
+{\small
+\begin{xltabular}{\textwidth}{|L{3.6cm}|Y|}
+\hline
+\hd\textbf{Livrable} & \textbf{Contenu} \\ \hline
+\endhead
+\textbf{Rapport technique} & Contexte et objectifs ; architecture de l'application ; architecture de la pipeline ; outils de sécurité ; résultats des contrôles ; vulnérabilités détectées et corrigées ; impact sur la performance de la pipeline ; limites et perspectives \\ \hline
+\textbf{Présentation et démonstration} & Fonctionnement de l'application ; exécution en direct de la pipeline ; démonstration des 11 pratiques Tier 1 \\ \hline
+\textbf{Code et déploiement} & Code source (back, front, mobile) ; API et tests ; fichiers de configuration de la pipeline ; Dockerfiles ; fichiers IaC/cloud si utilisés ; scripts de déploiement \\ \hline
+\textbf{Documents complémentaires} & Diagrammes d'architecture ; \textbf{Threat Model} ; résultats des outils de sécurité ; scripts de tests ; captures d'écran ; documentation d'installation et d'utilisation \\ \hline
+\end{xltabular}}
+
+Preuves d'implémentation exigées : rapports d'outils, captures d'écran, logs de pipeline, résultats de tests.
+
+% =====================================================
+\section{État d'avancement}
+{\small
+\begin{xltabular}{\textwidth}{|L{5.2cm}|L{2.4cm}|Y|}
+\hline
+\hd\textbf{Élément} & \textbf{État} & \textbf{Remarque} \\ \hline
+\endhead
+Comptes, JWT, refresh token, rôles, administration des utilisateurs & Fait & Module 1, tests de sécurité en place \\ \hline
+Pipeline CI : build, tests, Gitleaks, SonarQube, Dependency-Check & Fait & \texttt{ci-v2.yml}, Quality Gate \\ \hline
+Threat model (STRIDE, flux de données) & En cours & Authentification et utilisateurs documentés ; à étendre au catalogue et aux commandes \\ \hline
+Catalogue : API produits et administration & En cours & Backend écrit ; tests à finaliser (recherche par préfixe sur l'émulateur) \\ \hline
+Avis clients & À faire & Module 2 \\ \hline
+Front catalogue, recherche, avis, espace admin produits & À faire & Module 2 \\ \hline
+Panier, commandes, stock & À faire & Module 3 \\ \hline
+Application mobile React Native & À faire & Le dossier \texttt{mobile/} contient un squelette vide de structure Flutter, à remplacer \\ \hline
+Docker et Docker Compose & À faire & Aucun Dockerfile dans le dépôt \\ \hline
+DAST (OWASP ZAP) et Trivy & À faire & Nécessitent l'environnement conteneurisé \\ \hline
+Monitoring (Prometheus, Grafana) & À faire & Dossiers \texttt{devops/monitoring} vides \\ \hline
+Composante IA de la pipeline & À faire & Fonction à choisir \\ \hline
+\end{xltabular}}
+
+% =====================================================
+\section{Planning prévisionnel (indicatif)}
+{\small
+\begin{xltabular}{\textwidth}{|L{2.8cm}|Y|}
+\hline
+\hd\textbf{Phase} & \textbf{Contenu} \\ \hline
+\endhead
+Semaine 1 & Squelette commun, dépôt, branches protégées, pipeline CI minimale, threat model initial, exigences de sécurité \\ \hline
+Semaines 2--3 & Fonctionnalités des modules 1 à 3, tests de sécurité unitaires, SAST/SCA/secrets en CI \\ \hline
+Semaines 4--5 & Application mobile, intégration, Docker, déploiement de test, DAST \\ \hline
+Semaine 6 & Monitoring, pratiques Tier 2, correction des vulnérabilités, mesure de performance \\ \hline
+Semaine 7 & Rapport, démonstration \\ \hline
+\end{xltabular}}
+
+% =====================================================
+\section{Risques du projet}
+{\small
+\begin{xltabular}{\textwidth}{|L{5cm}|Y|}
+\hline
+\hd\textbf{Risque} & \textbf{Mitigation} \\ \hline
+\endhead
+Dépendance au squelette commun & Livrer le squelette en priorité (semaine 1) \\ \hline
+Temps limité pour mobile + pipeline & Mobile limité aux parcours clés ; pipeline mise en place dès le début \\ \hline
+Limites de Firestore (pas de recherche plein texte, un seul tri principal par requête) & Recherche par préfixe, filtres combinés avec index composites, filtre de prix appliqué sur la page lue lorsque la recherche par nom est active \\ \hline
+Faux positifs des outils & Triage documenté, exceptions justifiées \\ \hline
+Allongement du temps de pipeline & Cache, parallélisation, scans lourds planifiés \\ \hline
+Fuite de secrets (dont via l'IA) & Gitleaks, pre-commit, interdiction de coller des secrets dans les outils d'IA \\ \hline
+\end{xltabular}}
+
+\end{document}

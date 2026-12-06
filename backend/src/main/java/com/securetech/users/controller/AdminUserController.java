@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -70,5 +71,12 @@ public class AdminUserController {
             @Valid @RequestBody AdminUpdateUserStatusRequest request
     ) {
         return ResponseEntity.ok(adminUserService.updateUserStatus(currentUser, userId, request));
+    }
+
+    @DeleteMapping("/{userId}")
+    @Operation(summary = "Supprimer un compte", description = "Supprime (anonymise) le compte, révoque ses sessions et libère son email. Interdit pour soi-même et pour le dernier administrateur.")
+    public ResponseEntity<Void> deleteUser(@PathVariable String userId) {
+        adminUserService.deleteUser(currentUser, userId);
+        return ResponseEntity.noContent().build();
     }
 }

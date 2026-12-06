@@ -142,6 +142,34 @@ public class AdminUserServiceImpl implements AdminUserService {
         return mapToDto(updated);
     }
 
+    @Override
+    public void deleteUser(CurrentUser adminUser, String targetUserId) {
+        if (targetUserId.equals(adminUser.getId())) {
+            throw new BusinessRuleException("Action interdite : un administrateur ne peut pas supprimer son propre compte ici (utilisez la page Profil).", HttpStatus.FORBIDDEN);
+        }
+        UserDocument target = userRepository.findById(targetUserId)
+                .orElseThrow(() -> new ResourceNotFoundException("Utilisateur", targetUserId));
+        if ("DELETED".equals(target.getStatus())) {
+            throw new BusinessRuleException("Ce compte est déjà supprimé.", HttpStatus.CONFLICT);
+        }
+        if ("ROLE_ADMIN".equals(target.getRole()) && "ACTIVE".equals(target.getStatus()) && userRepository.countActiveAdmins() <= 1) {
+            log.warn("[AppSec RÈGLE CRITIQUE] Tentative de suppression du dernier administrateur par [{}]", adminUser.getId());
+            throw new BusinessRuleException("Action interdite : impossible de supprimer le dernier administrateur actif du système.", HttpStatus.FORBIDDEN);
+        }
+
+        userRepository.deleteAccount(target.getId(), target.getEmail());
+        refreshTokenRepository.revokeAllUserTokens(target.getId());
+
+        auditLogRepository.recordEvent(
+                "ADMIN_USER_DELETED",
+                targetUserId,
+                adminUser.getId(),
+                "Compte utilisateur supprimé par un administrateur.",
+                Map.of("role", String.valueOf(target.getRole()))
+        );
+        log.warn("[AppSec] Compte [{}] supprimé par l'administrateur [{}]", targetUserId, adminUser.getId());
+    }
+
     private UserDto mapToDto(UserDocument user) {
         String createdStr = user.getCreatedAt() != null ? user.getCreatedAt().toDate().toInstant().toString() : null;
         String lastLoginStr = user.getLastLoginAt() != null ? user.getLastLoginAt().toDate().toInstant().toString() : null;

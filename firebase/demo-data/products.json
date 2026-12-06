@@ -1,0 +1,3513 @@
+[
+ {
+  "id": "007e415c-fd32-4006-b835-c13cc32c8456",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Scanner à plat photo et documents de 6 400 ppp avec numérisation de films et de diapositives."
+   },
+   "nameLower": {
+    "stringValue": "epson perfection v600 scanner"
+   },
+   "ratingCount": {
+    "integerValue": "0"
+   },
+   "createdAt": {
+    "integerValue": "1795556803329"
+   },
+   "price": {
+    "doubleValue": 279.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1731834450872-c3ccbb46424c?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Epson Perfection V600 Scanner"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "27900"
+   },
+   "id": {
+    "stringValue": "007e415c-fd32-4006-b835-c13cc32c8456"
+   },
+   "category": {
+    "stringValue": "Scanners"
+   },
+   "stock": {
+    "integerValue": "12"
+   },
+   "brand": {
+    "stringValue": "Epson"
+   },
+   "ratingAverage": {
+    "doubleValue": 0.0
+   },
+   "updatedAt": {
+    "integerValue": "1795556803329"
+   }
+  }
+ },
+ {
+  "id": "074839b7-b6f8-4bf3-b9e6-9707c89457c2",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Vidéoprojecteur laser 4K à focale ultra-courte, 4 000 lumens pour un vrai cinéma à domicile."
+   },
+   "nameLower": {
+    "stringValue": "epson eh-ls800 vidéoprojecteur laser"
+   },
+   "createdAt": {
+    "integerValue": "1795557781734"
+   },
+   "price": {
+    "doubleValue": 2299.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1579036095242-fe07594274ca?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Epson EH-LS800 Vidéoprojecteur Laser"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "229900"
+   },
+   "id": {
+    "stringValue": "074839b7-b6f8-4bf3-b9e6-9707c89457c2"
+   },
+   "category": {
+    "stringValue": "Vidéoprojecteurs"
+   },
+   "stock": {
+    "integerValue": "6"
+   },
+   "brand": {
+    "stringValue": "Epson"
+   },
+   "updatedAt": {
+    "integerValue": "1795557781734"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 5.0
+   }
+  }
+ },
+ {
+  "id": "0c6d9d7a-1ec3-4a86-b99c-8fe248b81947",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "66600"
+   },
+   "description": {
+    "stringValue": "Casque supra-auriculaire d'exception avec Audio Spatial immersif et suivi dynamique des mouvements de la tête. Finition premium en aluminium anodisé."
+   },
+   "nameLower": {
+    "stringValue": "apple airpods max (usb-c)"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795554506724"
+   },
+   "price": {
+    "doubleValue": 579.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Apple AirPods Max (USB-C)"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "57900"
+   },
+   "id": {
+    "stringValue": "0c6d9d7a-1ec3-4a86-b99c-8fe248b81947"
+   },
+   "category": {
+    "stringValue": "Audio"
+   },
+   "stock": {
+    "integerValue": "32"
+   },
+   "brand": {
+    "stringValue": "Apple"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   },
+   "updatedAt": {
+    "integerValue": "1796168656036"
+   }
+  }
+ },
+ {
+  "id": "15aba5a2-3a62-4a9e-93bb-b750e3f0798f",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "86100"
+   },
+   "description": {
+    "stringValue": "Ordinateur portable 16 pouces à écran OLED, processeur Ryzen 7 et design fin pour le quotidien."
+   },
+   "nameLower": {
+    "stringValue": "lenovo ideapad slim 5"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795557781482"
+   },
+   "price": {
+    "doubleValue": 749.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Lenovo IdeaPad Slim 5"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "74900"
+   },
+   "id": {
+    "stringValue": "15aba5a2-3a62-4a9e-93bb-b750e3f0798f"
+   },
+   "category": {
+    "stringValue": "Ordinateurs"
+   },
+   "stock": {
+    "integerValue": "34"
+   },
+   "brand": {
+    "stringValue": "Lenovo"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.0
+   },
+   "updatedAt": {
+    "integerValue": "1796168656430"
+   }
+  }
+ },
+ {
+  "id": "17f691dd-272e-41cd-8192-a8c08535605b",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "La référence absolue de la réduction de bruit active. Son Haute Résolution certifié, appels d'une clarté cristalline et confort ergonomique sans pression."
+   },
+   "nameLower": {
+    "stringValue": "sony wh-1000xm5 noise cancelling"
+   },
+   "createdAt": {
+    "integerValue": "1795554496896"
+   },
+   "price": {
+    "doubleValue": 349.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Sony WH-1000XM5 Noise Cancelling"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "34900"
+   },
+   "id": {
+    "stringValue": "17f691dd-272e-41cd-8192-a8c08535605b"
+   },
+   "category": {
+    "stringValue": "Audio"
+   },
+   "stock": {
+    "integerValue": "50"
+   },
+   "brand": {
+    "stringValue": "Sony"
+   },
+   "updatedAt": {
+    "integerValue": "1795554496896"
+   },
+   "ratingCount": {
+    "integerValue": "3"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.67
+   }
+  }
+ },
+ {
+  "id": "1ac2b520-0980-4cc8-8346-cf1c006926bf",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Imprimante multifonction jet d'encre pour la maison avec impression sans fil et application HP Smart."
+   },
+   "nameLower": {
+    "stringValue": "hp deskjet 4220e"
+   },
+   "ratingCount": {
+    "integerValue": "0"
+   },
+   "createdAt": {
+    "integerValue": "1795556803103"
+   },
+   "price": {
+    "doubleValue": 89.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1650696868612-4b836291b323?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "HP DeskJet 4220e"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "8900"
+   },
+   "id": {
+    "stringValue": "1ac2b520-0980-4cc8-8346-cf1c006926bf"
+   },
+   "category": {
+    "stringValue": "Imprimantes"
+   },
+   "stock": {
+    "integerValue": "48"
+   },
+   "brand": {
+    "stringValue": "HP"
+   },
+   "ratingAverage": {
+    "doubleValue": 0.0
+   },
+   "updatedAt": {
+    "integerValue": "1795556803103"
+   }
+  }
+ },
+ {
+  "id": "1df7afc5-714a-4f38-98ab-f85ba78d0d94",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "143900"
+   },
+   "description": {
+    "stringValue": "L'expérience Android pure dopée à l'intelligence artificielle Gemini Pro. Sécurité matérielle de niveau bancaire grâce à la puce Titan M2."
+   },
+   "nameLower": {
+    "stringValue": "google pixel 9 pro xl"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795554448625"
+   },
+   "price": {
+    "doubleValue": 1199.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Google Pixel 9 Pro XL"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "119900"
+   },
+   "id": {
+    "stringValue": "1df7afc5-714a-4f38-98ab-f85ba78d0d94"
+   },
+   "category": {
+    "stringValue": "Smartphones"
+   },
+   "stock": {
+    "integerValue": "28"
+   },
+   "brand": {
+    "stringValue": "Google"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   },
+   "updatedAt": {
+    "integerValue": "1796168656328"
+   }
+  }
+ },
+ {
+  "id": "1f09c402-ac21-46d2-9e76-be627b83d0fa",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "116900"
+   },
+   "description": {
+    "stringValue": "Ordinateur portable ultraléger de 1 kg, écran 2,5K 16:10 et processeur AMD Ryzen 7 pour la mobilité."
+   },
+   "nameLower": {
+    "stringValue": "hp pavilion aero 13"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795556803089"
+   },
+   "price": {
+    "doubleValue": 899.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "HP Pavilion Aero 13"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "89900"
+   },
+   "id": {
+    "stringValue": "1f09c402-ac21-46d2-9e76-be627b83d0fa"
+   },
+   "category": {
+    "stringValue": "Ordinateurs"
+   },
+   "stock": {
+    "integerValue": "26"
+   },
+   "brand": {
+    "stringValue": "HP"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   },
+   "updatedAt": {
+    "integerValue": "1796168656407"
+   }
+  }
+ },
+ {
+  "id": "21701b63-0839-458d-8b0c-06421bec560c",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Smartphone Android avec puce Tensor G4, fonctions Gemini et appareil photo réputé pour ses portraits."
+   },
+   "nameLower": {
+    "stringValue": "google pixel 9"
+   },
+   "createdAt": {
+    "integerValue": "1795557781375"
+   },
+   "price": {
+    "doubleValue": 899.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1592890288564-76628a30a657?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Google Pixel 9"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "89900"
+   },
+   "id": {
+    "stringValue": "21701b63-0839-458d-8b0c-06421bec560c"
+   },
+   "category": {
+    "stringValue": "Smartphones"
+   },
+   "stock": {
+    "integerValue": "40"
+   },
+   "brand": {
+    "stringValue": "Google"
+   },
+   "updatedAt": {
+    "integerValue": "1795557781375"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 5.0
+   }
+  }
+ },
+ {
+  "id": "25bd66c1-3672-4ffe-a47e-006a6002dc03",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Moniteur QHD 27 pouces avec dalle IPS, bords fins et réglage de l'inclinaison pour le bureau."
+   },
+   "nameLower": {
+    "stringValue": "hp m27fq écran 27\" qhd"
+   },
+   "createdAt": {
+    "integerValue": "1795557781535"
+   },
+   "price": {
+    "doubleValue": 249.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1666771410140-0573b232426e?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "HP M27fq Écran 27\" QHD"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "24900"
+   },
+   "id": {
+    "stringValue": "25bd66c1-3672-4ffe-a47e-006a6002dc03"
+   },
+   "category": {
+    "stringValue": "Écrans"
+   },
+   "stock": {
+    "integerValue": "29"
+   },
+   "brand": {
+    "stringValue": "HP"
+   },
+   "updatedAt": {
+    "integerValue": "1795557781535"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "25d0e910-7b3e-4048-ae20-b0406c176578",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "143900"
+   },
+   "description": {
+    "stringValue": "Ordinateur portable ultrafin sans ventilateur, puce M3 et jusqu'à 18 heures d'autonomie pour travailler partout."
+   },
+   "nameLower": {
+    "stringValue": "apple macbook air 13\" m3"
+   },
+   "ratingCount": {
+    "integerValue": "3"
+   },
+   "createdAt": {
+    "integerValue": "1795557781291"
+   },
+   "price": {
+    "doubleValue": 1199.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Apple MacBook Air 13\" M3"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "119900"
+   },
+   "id": {
+    "stringValue": "25d0e910-7b3e-4048-ae20-b0406c176578"
+   },
+   "category": {
+    "stringValue": "Ordinateurs"
+   },
+   "stock": {
+    "integerValue": "30"
+   },
+   "brand": {
+    "stringValue": "Apple"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.67
+   },
+   "updatedAt": {
+    "integerValue": "1796168656075"
+   }
+  }
+ },
+ {
+  "id": "2a37202b-1ecf-4e22-bfe4-8ea49908b4f2",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Moniteur QHD 27 pouces avec dalle IPS, USB-C 90 W et pied réglable en hauteur pour le bureau."
+   },
+   "nameLower": {
+    "stringValue": "lenovo thinkvision p27h 27\""
+   },
+   "createdAt": {
+    "integerValue": "1795556803004"
+   },
+   "price": {
+    "doubleValue": 449.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1666771410003-8437c4781d49?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Lenovo ThinkVision P27h 27\""
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "44900"
+   },
+   "id": {
+    "stringValue": "2a37202b-1ecf-4e22-bfe4-8ea49908b4f2"
+   },
+   "category": {
+    "stringValue": "Écrans"
+   },
+   "stock": {
+    "integerValue": "21"
+   },
+   "brand": {
+    "stringValue": "Lenovo"
+   },
+   "updatedAt": {
+    "integerValue": "1795556803004"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "2d1ecc36-210f-41f8-963d-3abf6aa5ee83",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Solution d'impression MegaTank économique sans cartouche à très grand volume. Encre pigmentée résistante à l'eau et aux surligneurs."
+   },
+   "nameLower": {
+    "stringValue": "canon maxify gx7020 megatank"
+   },
+   "createdAt": {
+    "integerValue": "1795554479667"
+   },
+   "price": {
+    "doubleValue": 489.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1710857679450-ecd7945dd4bd?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Canon MAXIFY GX7020 MegaTank"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "48900"
+   },
+   "id": {
+    "stringValue": "2d1ecc36-210f-41f8-963d-3abf6aa5ee83"
+   },
+   "category": {
+    "stringValue": "Imprimantes"
+   },
+   "stock": {
+    "integerValue": "25"
+   },
+   "brand": {
+    "stringValue": "Canon"
+   },
+   "updatedAt": {
+    "integerValue": "1795555885240"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "2e8c25e0-f1fe-4503-849e-c4eaf0a18072",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Smartphone avec écran 4K HDR OLED, appareil photo à zoom optique continu et audio haute résolution."
+   },
+   "nameLower": {
+    "stringValue": "sony xperia 1 vi"
+   },
+   "createdAt": {
+    "integerValue": "1795557781763"
+   },
+   "price": {
+    "doubleValue": 1399.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1640936343842-268f9d87e764?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Sony Xperia 1 VI"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "139900"
+   },
+   "id": {
+    "stringValue": "2e8c25e0-f1fe-4503-849e-c4eaf0a18072"
+   },
+   "category": {
+    "stringValue": "Smartphones"
+   },
+   "stock": {
+    "integerValue": "15"
+   },
+   "brand": {
+    "stringValue": "Sony"
+   },
+   "updatedAt": {
+    "integerValue": "1795557781763"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "2f2b5eed-0d07-470c-b743-773cd8551096",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Smartphone pliant avec grand écran intérieur de 7,6 pouces, Galaxy AI et multitâche en écran partagé."
+   },
+   "nameLower": {
+    "stringValue": "samsung galaxy z fold6"
+   },
+   "createdAt": {
+    "integerValue": "1795557781318"
+   },
+   "price": {
+    "doubleValue": 1899.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1568378711447-f5eef04d85b5?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Samsung Galaxy Z Fold6"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "189900"
+   },
+   "id": {
+    "stringValue": "2f2b5eed-0d07-470c-b743-773cd8551096"
+   },
+   "category": {
+    "stringValue": "Smartphones"
+   },
+   "stock": {
+    "integerValue": "12"
+   },
+   "brand": {
+    "stringValue": "Samsung"
+   },
+   "updatedAt": {
+    "integerValue": "1795557781318"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "38baae2e-fff5-44d2-ae39-a5ee5a2cd7a4",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "29800"
+   },
+   "description": {
+    "stringValue": "Imprimante multifonction à réservoirs rechargeables, très faible coût par page et connexion Wi-Fi."
+   },
+   "nameLower": {
+    "stringValue": "epson ecotank l3250"
+   },
+   "ratingCount": {
+    "integerValue": "0"
+   },
+   "createdAt": {
+    "integerValue": "1795556803278"
+   },
+   "price": {
+    "doubleValue": 229.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1708793699492-5fa208f52dcb?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Epson EcoTank L3250"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "22900"
+   },
+   "id": {
+    "stringValue": "38baae2e-fff5-44d2-ae39-a5ee5a2cd7a4"
+   },
+   "category": {
+    "stringValue": "Imprimantes"
+   },
+   "stock": {
+    "integerValue": "31"
+   },
+   "brand": {
+    "stringValue": "Epson"
+   },
+   "ratingAverage": {
+    "doubleValue": 0.0
+   },
+   "updatedAt": {
+    "integerValue": "1796168656279"
+   }
+  }
+ },
+ {
+  "id": "39e4ae0b-6088-47ca-9904-ad88d4442130",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Monstre de performance gaming et d'intelligence artificielle avec RTX 4080, écran ultra-rapide 240Hz et refroidissement avancé par chambre à vapeur."
+   },
+   "nameLower": {
+    "stringValue": "lenovo legion pro 7 gen 9"
+   },
+   "createdAt": {
+    "integerValue": "1795554474657"
+   },
+   "price": {
+    "doubleValue": 2499.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Lenovo Legion Pro 7 Gen 9"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "249900"
+   },
+   "id": {
+    "stringValue": "39e4ae0b-6088-47ca-9904-ad88d4442130"
+   },
+   "category": {
+    "stringValue": "Ordinateurs"
+   },
+   "stock": {
+    "integerValue": "22"
+   },
+   "brand": {
+    "stringValue": "Lenovo"
+   },
+   "updatedAt": {
+    "integerValue": "1795554474657"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "4075ef21-d9ab-4850-820b-63ee402aa762",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Souris sans fil multi-appareils avec capteur haute précision, silencieuse et ultra-légère."
+   },
+   "nameLower": {
+    "stringValue": "lenovo go souris sans fil"
+   },
+   "ratingCount": {
+    "integerValue": "0"
+   },
+   "createdAt": {
+    "integerValue": "1795556803034"
+   },
+   "price": {
+    "doubleValue": 59.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1615526675221-e763c4ec84f1?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Lenovo Go Souris sans fil"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "5900"
+   },
+   "id": {
+    "stringValue": "4075ef21-d9ab-4850-820b-63ee402aa762"
+   },
+   "category": {
+    "stringValue": "Accessoires"
+   },
+   "stock": {
+    "integerValue": "55"
+   },
+   "brand": {
+    "stringValue": "Lenovo"
+   },
+   "ratingAverage": {
+    "doubleValue": 0.0
+   },
+   "updatedAt": {
+    "integerValue": "1795556803034"
+   }
+  }
+ },
+ {
+  "id": "48237fa0-f8f0-4d09-b6b6-b526759fcaca",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Montre connectée au grand écran grand angle, suivi de la santé, GPS et résistance à l'eau jusqu'à 50 mètres."
+   },
+   "nameLower": {
+    "stringValue": "apple watch series 10"
+   },
+   "createdAt": {
+    "integerValue": "1795556802734"
+   },
+   "price": {
+    "doubleValue": 449.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Apple Watch Series 10"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "44900"
+   },
+   "id": {
+    "stringValue": "48237fa0-f8f0-4d09-b6b6-b526759fcaca"
+   },
+   "category": {
+    "stringValue": "Montres connectées"
+   },
+   "stock": {
+    "integerValue": "40"
+   },
+   "brand": {
+    "stringValue": "Apple"
+   },
+   "updatedAt": {
+    "integerValue": "1795556802734"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "4bd9fb4e-8d9a-4863-930d-5d9d842bc088",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Écouteurs sans fil premium avec réduction de bruit leader du marché et son haute résolution LDAC."
+   },
+   "nameLower": {
+    "stringValue": "sony wf-1000xm5"
+   },
+   "createdAt": {
+    "integerValue": "1795556803347"
+   },
+   "price": {
+    "doubleValue": 299.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Sony WF-1000XM5"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "29900"
+   },
+   "id": {
+    "stringValue": "4bd9fb4e-8d9a-4863-930d-5d9d842bc088"
+   },
+   "category": {
+    "stringValue": "Audio"
+   },
+   "stock": {
+    "integerValue": "44"
+   },
+   "brand": {
+    "stringValue": "Sony"
+   },
+   "updatedAt": {
+    "integerValue": "1795556803347"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "4da6fbcc-c124-4aa3-bdd0-aace14f9bd3a",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "6800"
+   },
+   "description": {
+    "stringValue": "Enceinte Bluetooth compacte et résistante à l'eau, 16 heures d'autonomie et sangle de transport."
+   },
+   "nameLower": {
+    "stringValue": "sony srs-xb100 enceinte bluetooth"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795557781812"
+   },
+   "price": {
+    "doubleValue": 59.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Sony SRS-XB100 Enceinte Bluetooth"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "5900"
+   },
+   "id": {
+    "stringValue": "4da6fbcc-c124-4aa3-bdd0-aace14f9bd3a"
+   },
+   "category": {
+    "stringValue": "Audio"
+   },
+   "stock": {
+    "integerValue": "85"
+   },
+   "brand": {
+    "stringValue": "Sony"
+   },
+   "ratingAverage": {
+    "doubleValue": 5.0
+   },
+   "updatedAt": {
+    "integerValue": "1796168656557"
+   }
+  }
+ },
+ {
+  "id": "4f640ad9-908f-4867-9823-bc9aa122c4a8",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Imprimante multifonction jet d'encre compacte avec Wi-Fi, idéale pour les documents et photos du quotidien."
+   },
+   "nameLower": {
+    "stringValue": "canon pixma ts3550i"
+   },
+   "ratingCount": {
+    "integerValue": "0"
+   },
+   "createdAt": {
+    "integerValue": "1795556803255"
+   },
+   "price": {
+    "doubleValue": 69.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1715059448930-9dff21725605?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Canon PIXMA TS3550i"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "6900"
+   },
+   "id": {
+    "stringValue": "4f640ad9-908f-4867-9823-bc9aa122c4a8"
+   },
+   "category": {
+    "stringValue": "Imprimantes"
+   },
+   "stock": {
+    "integerValue": "52"
+   },
+   "brand": {
+    "stringValue": "Canon"
+   },
+   "ratingAverage": {
+    "doubleValue": 0.0
+   },
+   "updatedAt": {
+    "integerValue": "1795556803255"
+   }
+  }
+ },
+ {
+  "id": "5c3a8037-fbae-4698-9fd9-a65c4440b492",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "25900"
+   },
+   "description": {
+    "stringValue": "Objectif lumineux à focale fixe pour portraits et faible luminosité, léger et au rendu très net."
+   },
+   "nameLower": {
+    "stringValue": "canon objectif rf 50 mm f/1.8 stm"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795556803137"
+   },
+   "price": {
+    "doubleValue": 199.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1582994254571-52c62d96ebab?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Canon Objectif RF 50 mm f/1.8 STM"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "19900"
+   },
+   "id": {
+    "stringValue": "5c3a8037-fbae-4698-9fd9-a65c4440b492"
+   },
+   "category": {
+    "stringValue": "Appareils photo"
+   },
+   "stock": {
+    "integerValue": "35"
+   },
+   "brand": {
+    "stringValue": "Canon"
+   },
+   "ratingAverage": {
+    "doubleValue": 5.0
+   },
+   "updatedAt": {
+    "integerValue": "1796168656154"
+   }
+  }
+ },
+ {
+  "id": "63580f6e-50b6-47da-919e-4c6ed5bcd2f8",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Imprimante tout-en-un révolutionnaire avec technologie zéro chaleur PrecisionCore. Vitesse instantanée dès la première page et recharge ultra-propre."
+   },
+   "nameLower": {
+    "stringValue": "epson ecotank pro et-5850 supertank"
+   },
+   "createdAt": {
+    "integerValue": "1795554494337"
+   },
+   "price": {
+    "doubleValue": 699.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1650094980833-7373de26feb6?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Epson EcoTank Pro ET-5850 Supertank"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "69900"
+   },
+   "id": {
+    "stringValue": "63580f6e-50b6-47da-919e-4c6ed5bcd2f8"
+   },
+   "category": {
+    "stringValue": "Imprimantes"
+   },
+   "stock": {
+    "integerValue": "18"
+   },
+   "brand": {
+    "stringValue": "Epson"
+   },
+   "updatedAt": {
+    "integerValue": "1795555813650"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 5.0
+   }
+  }
+ },
+ {
+  "id": "65ab99d8-a39a-46af-8f0b-73349e3eb939",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "131900"
+   },
+   "description": {
+    "stringValue": "Tablette Android de 14,6 pouces avec écran Dynamic AMOLED 2X, S Pen inclus et fonctions Galaxy AI."
+   },
+   "nameLower": {
+    "stringValue": "samsung galaxy tab s10 ultra"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795556802783"
+   },
+   "price": {
+    "doubleValue": 1199.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1628866971124-5d506bf12915?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Samsung Galaxy Tab S10 Ultra"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "119900"
+   },
+   "id": {
+    "stringValue": "65ab99d8-a39a-46af-8f0b-73349e3eb939"
+   },
+   "category": {
+    "stringValue": "Tablettes"
+   },
+   "stock": {
+    "integerValue": "18"
+   },
+   "brand": {
+    "stringValue": "Samsung"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   },
+   "updatedAt": {
+    "integerValue": "1796168656503"
+   }
+  }
+ },
+ {
+  "id": "6c00de9c-ca80-4b4a-84c4-36fee5d0313d",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Ordinateur portable gaming 16 pouces avec RTX 4070, écran QHD+ 240 Hz et refroidissement avancé."
+   },
+   "nameLower": {
+    "stringValue": "dell alienware m16 r2"
+   },
+   "createdAt": {
+    "integerValue": "1795557781440"
+   },
+   "price": {
+    "doubleValue": 2199.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1640955014216-75201056c829?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Dell Alienware m16 R2"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "219900"
+   },
+   "id": {
+    "stringValue": "6c00de9c-ca80-4b4a-84c4-36fee5d0313d"
+   },
+   "category": {
+    "stringValue": "Ordinateurs"
+   },
+   "stock": {
+    "integerValue": "11"
+   },
+   "brand": {
+    "stringValue": "Dell"
+   },
+   "updatedAt": {
+    "integerValue": "1795557781440"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "7055171b-7687-4c97-90b1-decb9f657775",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "91900"
+   },
+   "description": {
+    "stringValue": "Compact expert avec capteur 1 pouce, vidéo 4K et diffusion en direct, tient dans la poche."
+   },
+   "nameLower": {
+    "stringValue": "canon powershot g7 x mark iii"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795557781684"
+   },
+   "price": {
+    "doubleValue": 799.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1616088886430-ccd86fef0713?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Canon PowerShot G7 X Mark III"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "79900"
+   },
+   "id": {
+    "stringValue": "7055171b-7687-4c97-90b1-decb9f657775"
+   },
+   "category": {
+    "stringValue": "Appareils photo"
+   },
+   "stock": {
+    "integerValue": "20"
+   },
+   "brand": {
+    "stringValue": "Canon"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   },
+   "updatedAt": {
+    "integerValue": "1796168656180"
+   }
+  }
+ },
+ {
+  "id": "744f02ad-07ec-4293-bc61-2bba25b6df26",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Montre connectée avec capteur BioActive, suivi du sommeil, analyse de la composition corporelle et écran Super AMOLED."
+   },
+   "nameLower": {
+    "stringValue": "samsung galaxy watch 7"
+   },
+   "ratingCount": {
+    "integerValue": "0"
+   },
+   "createdAt": {
+    "integerValue": "1795556802800"
+   },
+   "price": {
+    "doubleValue": 299.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1624096104992-9b4fa3a279dd?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Samsung Galaxy Watch 7"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "29900"
+   },
+   "id": {
+    "stringValue": "744f02ad-07ec-4293-bc61-2bba25b6df26"
+   },
+   "category": {
+    "stringValue": "Montres connectées"
+   },
+   "stock": {
+    "integerValue": "45"
+   },
+   "brand": {
+    "stringValue": "Samsung"
+   },
+   "ratingAverage": {
+    "doubleValue": 0.0
+   },
+   "updatedAt": {
+    "integerValue": "1795556802800"
+   }
+  }
+ },
+ {
+  "id": "7e193e33-85d0-4905-b7a9-07212957d89b",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Ultrabook professionnel de moins de 1,1 kg, clavier réputé et autonomie de toute une journée de travail."
+   },
+   "nameLower": {
+    "stringValue": "lenovo thinkpad x1 carbon gen 12"
+   },
+   "createdAt": {
+    "integerValue": "1795557781467"
+   },
+   "price": {
+    "doubleValue": 2099.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1522199755839-a2bacb67c546?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Lenovo ThinkPad X1 Carbon Gen 12"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "209900"
+   },
+   "id": {
+    "stringValue": "7e193e33-85d0-4905-b7a9-07212957d89b"
+   },
+   "category": {
+    "stringValue": "Ordinateurs"
+   },
+   "stock": {
+    "integerValue": "16"
+   },
+   "brand": {
+    "stringValue": "Lenovo"
+   },
+   "updatedAt": {
+    "integerValue": "1795557781467"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 5.0
+   }
+  }
+ },
+ {
+  "id": "8310a927-1528-4d8a-a830-b7bbc9c01e6a",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "60400"
+   },
+   "description": {
+    "stringValue": "Vidéoprojecteur WXGA 3 800 lumens pour la salle de classe et les présentations, installation facile."
+   },
+   "nameLower": {
+    "stringValue": "epson eb-w49 vidéoprojecteur"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795557781704"
+   },
+   "price": {
+    "doubleValue": 549.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Epson EB-W49 Vidéoprojecteur"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "54900"
+   },
+   "id": {
+    "stringValue": "8310a927-1528-4d8a-a830-b7bbc9c01e6a"
+   },
+   "category": {
+    "stringValue": "Vidéoprojecteurs"
+   },
+   "stock": {
+    "integerValue": "13"
+   },
+   "brand": {
+    "stringValue": "Epson"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   },
+   "updatedAt": {
+    "integerValue": "1796168656256"
+   }
+  }
+ },
+ {
+  "id": "858c08e8-787e-4198-a2fa-6405c684258d",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "93400"
+   },
+   "description": {
+    "stringValue": "Appareil photo hybride compact 24 Mpx avec vidéo 4K, autofocus intelligent et parfait pour débuter."
+   },
+   "nameLower": {
+    "stringValue": "canon eos r50"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795556803119"
+   },
+   "price": {
+    "doubleValue": 849.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1516724562728-afc824a36e84?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Canon EOS R50"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "84900"
+   },
+   "id": {
+    "stringValue": "858c08e8-787e-4198-a2fa-6405c684258d"
+   },
+   "category": {
+    "stringValue": "Appareils photo"
+   },
+   "stock": {
+    "integerValue": "17"
+   },
+   "brand": {
+    "stringValue": "Canon"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   },
+   "updatedAt": {
+    "integerValue": "1796168656128"
+   }
+  }
+ },
+ {
+  "id": "8618e18b-3010-40c8-8c42-431191fd4a26",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "162400"
+   },
+   "description": {
+    "stringValue": "Tablette ultra-fine avec écran Ultra Retina XDR OLED et puce M4. Idéale pour la création, le dessin et la productivité avec Apple Pencil Pro."
+   },
+   "nameLower": {
+    "stringValue": "apple ipad pro 13\" m4"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795556802718"
+   },
+   "price": {
+    "doubleValue": 1299.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1561154464-82e9adf32764?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Apple iPad Pro 13\" M4"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "129900"
+   },
+   "id": {
+    "stringValue": "8618e18b-3010-40c8-8c42-431191fd4a26"
+   },
+   "category": {
+    "stringValue": "Tablettes"
+   },
+   "stock": {
+    "integerValue": "24"
+   },
+   "brand": {
+    "stringValue": "Apple"
+   },
+   "ratingAverage": {
+    "doubleValue": 5.0
+   },
+   "updatedAt": {
+    "integerValue": "1796168656102"
+   }
+  }
+ },
+ {
+  "id": "8fbc81bf-a5eb-4988-9cd2-c154a9f68516",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "215900"
+   },
+   "description": {
+    "stringValue": "Ordinateur portable professionnel 14 pouces, Intel Core Ultra, sécurité renforcée et châssis robuste."
+   },
+   "nameLower": {
+    "stringValue": "dell latitude 7450"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795557781428"
+   },
+   "price": {
+    "doubleValue": 1799.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Dell Latitude 7450"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "179900"
+   },
+   "id": {
+    "stringValue": "8fbc81bf-a5eb-4988-9cd2-c154a9f68516"
+   },
+   "category": {
+    "stringValue": "Ordinateurs"
+   },
+   "stock": {
+    "integerValue": "17"
+   },
+   "brand": {
+    "stringValue": "Dell"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   },
+   "updatedAt": {
+    "integerValue": "1796168656205"
+   }
+  }
+ },
+ {
+  "id": "8fc8c392-61dc-451c-b6ce-256aac5359b1",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Écouteurs sans fil à réduction de bruit adaptative, son haute fidélité 24 bits et traduction en direct."
+   },
+   "nameLower": {
+    "stringValue": "samsung galaxy buds3 pro"
+   },
+   "createdAt": {
+    "integerValue": "1795557781329"
+   },
+   "price": {
+    "doubleValue": 249.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Samsung Galaxy Buds3 Pro"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "24900"
+   },
+   "id": {
+    "stringValue": "8fc8c392-61dc-451c-b6ce-256aac5359b1"
+   },
+   "category": {
+    "stringValue": "Audio"
+   },
+   "stock": {
+    "integerValue": "55"
+   },
+   "brand": {
+    "stringValue": "Samsung"
+   },
+   "updatedAt": {
+    "integerValue": "1795557781329"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "925663ac-61f2-4b49-b195-38a4c232be64",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "36200"
+   },
+   "description": {
+    "stringValue": "Imprimante laser monochrome rapide pour le bureau, recto-verso automatique et réseau Ethernet."
+   },
+   "nameLower": {
+    "stringValue": "hp laserjet pro m404dn"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795557781521"
+   },
+   "price": {
+    "doubleValue": 329.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1706895040634-62055892cbbb?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "HP LaserJet Pro M404dn"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "32900"
+   },
+   "id": {
+    "stringValue": "925663ac-61f2-4b49-b195-38a4c232be64"
+   },
+   "category": {
+    "stringValue": "Imprimantes"
+   },
+   "stock": {
+    "integerValue": "27"
+   },
+   "brand": {
+    "stringValue": "HP"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   },
+   "updatedAt": {
+    "integerValue": "1796168656382"
+   }
+  }
+ },
+ {
+  "id": "947c31c2-d1d5-4dd8-a6cd-63e2de1b15ee",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "11400"
+   },
+   "description": {
+    "stringValue": "Enceinte connectée au son riche avec Assistant Google, contrôle vocal et multiroom."
+   },
+   "nameLower": {
+    "stringValue": "google nest audio"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795557781410"
+   },
+   "price": {
+    "doubleValue": 99.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1519558260268-cde7e03a0152?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Google Nest Audio"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "9900"
+   },
+   "id": {
+    "stringValue": "947c31c2-d1d5-4dd8-a6cd-63e2de1b15ee"
+   },
+   "category": {
+    "stringValue": "Audio"
+   },
+   "stock": {
+    "integerValue": "65"
+   },
+   "brand": {
+    "stringValue": "Google"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   },
+   "updatedAt": {
+    "integerValue": "1796168656304"
+   }
+  }
+ },
+ {
+  "id": "99c7cf90-07e1-40fb-8f24-863ba9660c70",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Écouteurs sans fil à réduction de bruit active, audio spatial et autonomie jusqu'à 30 heures avec le boîtier."
+   },
+   "nameLower": {
+    "stringValue": "google pixel buds pro 2"
+   },
+   "createdAt": {
+    "integerValue": "1795556802878"
+   },
+   "price": {
+    "doubleValue": 229.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Google Pixel Buds Pro 2"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "22900"
+   },
+   "id": {
+    "stringValue": "99c7cf90-07e1-40fb-8f24-863ba9660c70"
+   },
+   "category": {
+    "stringValue": "Audio"
+   },
+   "stock": {
+    "integerValue": "60"
+   },
+   "brand": {
+    "stringValue": "Google"
+   },
+   "updatedAt": {
+    "integerValue": "1795556802878"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "a046fd93-428c-4465-a78b-953dd2ec0be0",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "187400"
+   },
+   "description": {
+    "stringValue": "Ordinateur portable 14 pouces avec écran AMOLED 3K 120 Hz, processeur Intel Core Ultra et châssis ultraléger."
+   },
+   "nameLower": {
+    "stringValue": "samsung galaxy book4 pro"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795557781342"
+   },
+   "price": {
+    "doubleValue": 1499.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1782917439464-7d7be18e8912?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Samsung Galaxy Book4 Pro"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "149900"
+   },
+   "id": {
+    "stringValue": "a046fd93-428c-4465-a78b-953dd2ec0be0"
+   },
+   "category": {
+    "stringValue": "Ordinateurs"
+   },
+   "stock": {
+    "integerValue": "14"
+   },
+   "brand": {
+    "stringValue": "Samsung"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   },
+   "updatedAt": {
+    "integerValue": "1796168656478"
+   }
+  }
+ },
+ {
+  "id": "a157372c-cada-4b6f-a1d4-44929e0d4746",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Vidéoprojecteur Full HD 3 500 lumens, idéal pour les films, les jeux et les soirées en famille."
+   },
+   "nameLower": {
+    "stringValue": "epson eb-fh06 vidéoprojecteur full hd"
+   },
+   "createdAt": {
+    "integerValue": "1795557781751"
+   },
+   "price": {
+    "doubleValue": 699.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Epson EB-FH06 Vidéoprojecteur Full HD"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "69900"
+   },
+   "id": {
+    "stringValue": "a157372c-cada-4b6f-a1d4-44929e0d4746"
+   },
+   "category": {
+    "stringValue": "Vidéoprojecteurs"
+   },
+   "stock": {
+    "integerValue": "10"
+   },
+   "brand": {
+    "stringValue": "Epson"
+   },
+   "updatedAt": {
+    "integerValue": "1795557781751"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.0
+   }
+  }
+ },
+ {
+  "id": "a7516634-3a80-4157-8d6b-ffd99d76cbe1",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Casque sans fil avec réduction de bruit active, microphones intelligents et autonomie de 40 heures."
+   },
+   "nameLower": {
+    "stringValue": "dell premier casque anc wl7024"
+   },
+   "createdAt": {
+    "integerValue": "1795557781452"
+   },
+   "price": {
+    "doubleValue": 349.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Dell Premier Casque ANC WL7024"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "34900"
+   },
+   "id": {
+    "stringValue": "a7516634-3a80-4157-8d6b-ffd99d76cbe1"
+   },
+   "category": {
+    "stringValue": "Audio"
+   },
+   "stock": {
+    "integerValue": "22"
+   },
+   "brand": {
+    "stringValue": "Dell"
+   },
+   "updatedAt": {
+    "integerValue": "1795557781452"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "ab9f7810-1ea8-4a42-95e5-07a50d26682c",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "81100"
+   },
+   "description": {
+    "stringValue": "Moniteur 4K IPS Black avec hub USB-C, étalonnage d'usine et couverture colorimétrique professionnelle."
+   },
+   "nameLower": {
+    "stringValue": "dell ultrasharp u2723qe 27\" 4k"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795556802910"
+   },
+   "price": {
+    "doubleValue": 649.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1666771410333-3457e9603dd4?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Dell UltraSharp U2723QE 27\" 4K"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "64900"
+   },
+   "id": {
+    "stringValue": "ab9f7810-1ea8-4a42-95e5-07a50d26682c"
+   },
+   "category": {
+    "stringValue": "Écrans"
+   },
+   "stock": {
+    "integerValue": "14"
+   },
+   "brand": {
+    "stringValue": "Dell"
+   },
+   "ratingAverage": {
+    "doubleValue": 5.0
+   },
+   "updatedAt": {
+    "integerValue": "1796168656230"
+   }
+  }
+ },
+ {
+  "id": "ac44b1e4-d8b7-4b0d-8bfb-7eb30566df2f",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Vidéoprojecteur 3LCD 4K avec 3 000 lumens, parfait pour le cinéma à domicile et les jeux vidéo."
+   },
+   "nameLower": {
+    "stringValue": "epson eh-tw7100 vidéoprojecteur 4k"
+   },
+   "createdAt": {
+    "integerValue": "1795556803296"
+   },
+   "price": {
+    "doubleValue": 1099.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1528395874238-34ebe249b3f2?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Epson EH-TW7100 Vidéoprojecteur 4K"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "109900"
+   },
+   "id": {
+    "stringValue": "ac44b1e4-d8b7-4b0d-8bfb-7eb30566df2f"
+   },
+   "category": {
+    "stringValue": "Vidéoprojecteurs"
+   },
+   "stock": {
+    "integerValue": "8"
+   },
+   "brand": {
+    "stringValue": "Epson"
+   },
+   "updatedAt": {
+    "integerValue": "1795556803296"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "ad7c44a0-21b3-4e12-954e-d92059e470d5",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Écouteurs sans fil avec réduction active du bruit, mode transparence adaptatif et boîtier MagSafe USB-C."
+   },
+   "nameLower": {
+    "stringValue": "apple airpods pro 2"
+   },
+   "createdAt": {
+    "integerValue": "1795557781305"
+   },
+   "price": {
+    "doubleValue": 279.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1606741965326-cb990ae01bb2?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Apple AirPods Pro 2"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "27900"
+   },
+   "id": {
+    "stringValue": "ad7c44a0-21b3-4e12-954e-d92059e470d5"
+   },
+   "category": {
+    "stringValue": "Audio"
+   },
+   "stock": {
+    "integerValue": "70"
+   },
+   "brand": {
+    "stringValue": "Apple"
+   },
+   "updatedAt": {
+    "integerValue": "1795557781305"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "b29afd70-f927-4527-af63-0f523b99e4fb",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Smartphone abordable avec écran lumineux 120 Hz, puce Tensor G3 et sept ans de mises à jour."
+   },
+   "nameLower": {
+    "stringValue": "google pixel 8a"
+   },
+   "createdAt": {
+    "integerValue": "1795557781393"
+   },
+   "price": {
+    "doubleValue": 549.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1772182137994-4158ac33bddd?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Google Pixel 8a"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "54900"
+   },
+   "id": {
+    "stringValue": "b29afd70-f927-4527-af63-0f523b99e4fb"
+   },
+   "category": {
+    "stringValue": "Smartphones"
+   },
+   "stock": {
+    "integerValue": "50"
+   },
+   "brand": {
+    "stringValue": "Google"
+   },
+   "updatedAt": {
+    "integerValue": "1795557781393"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "b2aa3c74-57e6-411f-b6c2-50c20d825850",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Puissance brute avec Snapdragon 8 Elite, Galaxy AI génératif natif, capteur 200 MP et stylet S-Pen intégré dans un châssis en titane renforcé."
+   },
+   "nameLower": {
+    "stringValue": "samsung galaxy s25 ultra 5g"
+   },
+   "createdAt": {
+    "integerValue": "1795554446206"
+   },
+   "price": {
+    "doubleValue": 1399.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Samsung Galaxy S25 Ultra 5G"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "139900"
+   },
+   "id": {
+    "stringValue": "b2aa3c74-57e6-411f-b6c2-50c20d825850"
+   },
+   "category": {
+    "stringValue": "Smartphones"
+   },
+   "stock": {
+    "integerValue": "35"
+   },
+   "brand": {
+    "stringValue": "Samsung"
+   },
+   "updatedAt": {
+    "integerValue": "1795554446206"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "b4c79470-3476-4b08-a38f-a9260acc6500",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Clavier sans fil silencieux au format complet, connexion fiable 2,4 GHz et autonomie de 36 mois."
+   },
+   "nameLower": {
+    "stringValue": "dell clavier sans fil kb500"
+   },
+   "ratingCount": {
+    "integerValue": "0"
+   },
+   "createdAt": {
+    "integerValue": "1795556802927"
+   },
+   "price": {
+    "doubleValue": 39.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1561112078-7d24e04c3407?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Dell Clavier sans fil KB500"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "3900"
+   },
+   "id": {
+    "stringValue": "b4c79470-3476-4b08-a38f-a9260acc6500"
+   },
+   "category": {
+    "stringValue": "Accessoires"
+   },
+   "stock": {
+    "integerValue": "80"
+   },
+   "brand": {
+    "stringValue": "Dell"
+   },
+   "ratingAverage": {
+    "doubleValue": 0.0
+   },
+   "updatedAt": {
+    "integerValue": "1795556802927"
+   }
+  }
+ },
+ {
+  "id": "b60fed89-eb50-45ef-a769-9692396b178e",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "77900"
+   },
+   "description": {
+    "stringValue": "Tablette Android 12,7 pouces avec écran AMOLED 3K, stylet et clavier compatibles pour travailler partout."
+   },
+   "nameLower": {
+    "stringValue": "lenovo tab p12 pro"
+   },
+   "ratingCount": {
+    "integerValue": "0"
+   },
+   "createdAt": {
+    "integerValue": "1795556802984"
+   },
+   "price": {
+    "doubleValue": 649.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1760708369071-e8a50a8979cb?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Lenovo Tab P12 Pro"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "64900"
+   },
+   "id": {
+    "stringValue": "b60fed89-eb50-45ef-a769-9692396b178e"
+   },
+   "category": {
+    "stringValue": "Tablettes"
+   },
+   "stock": {
+    "integerValue": "16"
+   },
+   "brand": {
+    "stringValue": "Lenovo"
+   },
+   "ratingAverage": {
+    "doubleValue": 0.0
+   },
+   "updatedAt": {
+    "integerValue": "1796168656452"
+   }
+  }
+ },
+ {
+  "id": "b8aa7d9e-a969-45b0-b847-4969ff7a623b",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Tablette 11 pouces avec puce Tensor G2 et station de charge enceinte, parfaite pour la maison connectée."
+   },
+   "nameLower": {
+    "stringValue": "google pixel tablet"
+   },
+   "ratingCount": {
+    "integerValue": "0"
+   },
+   "createdAt": {
+    "integerValue": "1795556802839"
+   },
+   "price": {
+    "doubleValue": 599.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1766241632392-1c84994a5e62?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Google Pixel Tablet"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "59900"
+   },
+   "id": {
+    "stringValue": "b8aa7d9e-a969-45b0-b847-4969ff7a623b"
+   },
+   "category": {
+    "stringValue": "Tablettes"
+   },
+   "stock": {
+    "integerValue": "20"
+   },
+   "brand": {
+    "stringValue": "Google"
+   },
+   "ratingAverage": {
+    "doubleValue": 0.0
+   },
+   "updatedAt": {
+    "integerValue": "1795556802839"
+   }
+  }
+ },
+ {
+  "id": "b95a3406-b1c4-4405-99d6-e9c19ffa5037",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Imprimante laser professionnelle haute productivité avec suite de cybersécurité HP Wolf Pro intégrée. Recto-verso automatique et numérisation ultra-rapide."
+   },
+   "nameLower": {
+    "stringValue": "hp color laserjet pro mfp 4301fdw"
+   },
+   "createdAt": {
+    "integerValue": "1795554477136"
+   },
+   "price": {
+    "doubleValue": 549.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "HP Color LaserJet Pro MFP 4301fdw"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "54900"
+   },
+   "id": {
+    "stringValue": "b95a3406-b1c4-4405-99d6-e9c19ffa5037"
+   },
+   "category": {
+    "stringValue": "Imprimantes"
+   },
+   "stock": {
+    "integerValue": "30"
+   },
+   "brand": {
+    "stringValue": "HP"
+   },
+   "updatedAt": {
+    "integerValue": "1795554477136"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "bb2b3405-d959-4a99-b010-5701a0a047df",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Écran gaming QHD 165 Hz avec temps de réponse de 1 ms et compatibilité AMD FreeSync Premium."
+   },
+   "nameLower": {
+    "stringValue": "hp omen 27q écran gaming 27\""
+   },
+   "createdAt": {
+    "integerValue": "1795556803052"
+   },
+   "price": {
+    "doubleValue": 399.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "HP OMEN 27q Écran Gaming 27\""
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "39900"
+   },
+   "id": {
+    "stringValue": "bb2b3405-d959-4a99-b010-5701a0a047df"
+   },
+   "category": {
+    "stringValue": "Écrans"
+   },
+   "stock": {
+    "integerValue": "19"
+   },
+   "brand": {
+    "stringValue": "HP"
+   },
+   "updatedAt": {
+    "integerValue": "1795556803052"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "bf7298ae-dd63-4547-aa01-eb83ec2f6270",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Chargeur sans fil magnétique pour iPhone, alignement parfait et charge rapide jusqu'à 15 W."
+   },
+   "nameLower": {
+    "stringValue": "apple chargeur magsafe 15 w"
+   },
+   "ratingCount": {
+    "integerValue": "0"
+   },
+   "createdAt": {
+    "integerValue": "1795556802769"
+   },
+   "price": {
+    "doubleValue": 45.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1545235616-db3cd822ad8c?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Apple Chargeur MagSafe 15 W"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "4500"
+   },
+   "id": {
+    "stringValue": "bf7298ae-dd63-4547-aa01-eb83ec2f6270"
+   },
+   "category": {
+    "stringValue": "Accessoires"
+   },
+   "stock": {
+    "integerValue": "120"
+   },
+   "brand": {
+    "stringValue": "Apple"
+   },
+   "ratingAverage": {
+    "doubleValue": 0.0
+   },
+   "updatedAt": {
+    "integerValue": "1795556802769"
+   }
+  }
+ },
+ {
+  "id": "cc495882-cdc4-4467-8341-6dba97233d1d",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "17900"
+   },
+   "description": {
+    "stringValue": "Casque sans fil léger à réduction de bruit, 35 heures d'autonomie et appels clairs."
+   },
+   "nameLower": {
+    "stringValue": "sony wh-ch720n"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795557781799"
+   },
+   "price": {
+    "doubleValue": 149.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Sony WH-CH720N"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "14900"
+   },
+   "id": {
+    "stringValue": "cc495882-cdc4-4467-8341-6dba97233d1d"
+   },
+   "category": {
+    "stringValue": "Audio"
+   },
+   "stock": {
+    "integerValue": "58"
+   },
+   "brand": {
+    "stringValue": "Sony"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   },
+   "updatedAt": {
+    "integerValue": "1796168656619"
+   }
+  }
+ },
+ {
+  "id": "cc80d3ba-945d-43ce-8fab-44e08aff29ba",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Hybride plein format 24 Mpx avec rafale 40 images par seconde et autofocus par détection des sujets."
+   },
+   "nameLower": {
+    "stringValue": "canon eos r6 mark ii"
+   },
+   "createdAt": {
+    "integerValue": "1795557781559"
+   },
+   "price": {
+    "doubleValue": 2499.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1512790182412-b19e6d62bc39?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Canon EOS R6 Mark II"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "249900"
+   },
+   "id": {
+    "stringValue": "cc80d3ba-945d-43ce-8fab-44e08aff29ba"
+   },
+   "category": {
+    "stringValue": "Appareils photo"
+   },
+   "stock": {
+    "integerValue": "9"
+   },
+   "brand": {
+    "stringValue": "Canon"
+   },
+   "updatedAt": {
+    "integerValue": "1795557781559"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 5.0
+   }
+  }
+ },
+ {
+  "id": "cdb61432-4a11-40e9-a470-59d0cd288048",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Souris gaming filaire avec capteur 8 000 DPI, éclairage RGB et six boutons programmables."
+   },
+   "nameLower": {
+    "stringValue": "lenovo legion m300 souris gaming"
+   },
+   "createdAt": {
+    "integerValue": "1795557781496"
+   },
+   "price": {
+    "doubleValue": 39.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1605773527852-c546a8584ea3?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Lenovo Legion M300 Souris Gaming"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "3900"
+   },
+   "id": {
+    "stringValue": "cdb61432-4a11-40e9-a470-59d0cd288048"
+   },
+   "category": {
+    "stringValue": "Accessoires"
+   },
+   "stock": {
+    "integerValue": "90"
+   },
+   "brand": {
+    "stringValue": "Lenovo"
+   },
+   "updatedAt": {
+    "integerValue": "1795557781496"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "ce528eb6-756e-43f3-a4d2-fb19198ad212",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Le smartphone ultime en titane grade aérospatial propulsé par la puce A18 Pro. Caméra 48 MP Fusion avec zoom optique 5x et bouton Camera Control tactile."
+   },
+   "nameLower": {
+    "stringValue": "apple iphone 16 pro max"
+   },
+   "createdAt": {
+    "integerValue": "1795554426384"
+   },
+   "price": {
+    "doubleValue": 1479.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Apple iPhone 16 Pro Max"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "147900"
+   },
+   "id": {
+    "stringValue": "ce528eb6-756e-43f3-a4d2-fb19198ad212"
+   },
+   "category": {
+    "stringValue": "Smartphones"
+   },
+   "stock": {
+    "integerValue": "42"
+   },
+   "brand": {
+    "stringValue": "Apple"
+   },
+   "updatedAt": {
+    "integerValue": "1795554583438"
+   },
+   "ratingCount": {
+    "integerValue": "3"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.67
+   }
+  }
+ },
+ {
+  "id": "d076ca4d-0e2b-4daf-a157-3d2662798947",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "181900"
+   },
+   "description": {
+    "stringValue": "Écran gaming incurvé 49 pouces OLED, 240 Hz et 0,03 ms de temps de réponse pour une immersion totale."
+   },
+   "nameLower": {
+    "stringValue": "samsung odyssey oled g9 49\""
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795556802818"
+   },
+   "price": {
+    "doubleValue": 1399.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1626218174358-7769486c4b79?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Samsung Odyssey OLED G9 49\""
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "139900"
+   },
+   "id": {
+    "stringValue": "d076ca4d-0e2b-4daf-a157-3d2662798947"
+   },
+   "category": {
+    "stringValue": "Écrans"
+   },
+   "stock": {
+    "integerValue": "9"
+   },
+   "brand": {
+    "stringValue": "Samsung"
+   },
+   "ratingAverage": {
+    "doubleValue": 5.0
+   },
+   "updatedAt": {
+    "integerValue": "1796168656531"
+   }
+  }
+ },
+ {
+  "id": "d3797f8c-d3f8-4d2a-8e8f-8c618176c2c4",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Ordinateur portable 2-en-1 convertible avec écran OLED tactile 2,8K et stylet inclus."
+   },
+   "nameLower": {
+    "stringValue": "hp spectre x360 14"
+   },
+   "createdAt": {
+    "integerValue": "1795557781509"
+   },
+   "price": {
+    "doubleValue": 1599.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1629131726692-1accd0c53ce0?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "HP Spectre x360 14"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "159900"
+   },
+   "id": {
+    "stringValue": "d3797f8c-d3f8-4d2a-8e8f-8c618176c2c4"
+   },
+   "category": {
+    "stringValue": "Ordinateurs"
+   },
+   "stock": {
+    "integerValue": "15"
+   },
+   "brand": {
+    "stringValue": "HP"
+   },
+   "updatedAt": {
+    "integerValue": "1795557781509"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "d56ae24a-57c7-4955-8f80-fb23e40e85c9",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "originalPriceCents": {
+    "integerValue": "49900"
+   },
+   "description": {
+    "stringValue": "Montre connectée avec écran Actua, suivi d'activité Fitbit et détection de perte de pouls."
+   },
+   "nameLower": {
+    "stringValue": "google pixel watch 3"
+   },
+   "ratingCount": {
+    "integerValue": "0"
+   },
+   "createdAt": {
+    "integerValue": "1795556802860"
+   },
+   "price": {
+    "doubleValue": 399.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1660844817855-3ecc7ef21f12?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Google Pixel Watch 3"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "39900"
+   },
+   "id": {
+    "stringValue": "d56ae24a-57c7-4955-8f80-fb23e40e85c9"
+   },
+   "category": {
+    "stringValue": "Montres connectées"
+   },
+   "stock": {
+    "integerValue": "33"
+   },
+   "brand": {
+    "stringValue": "Google"
+   },
+   "ratingAverage": {
+    "doubleValue": 0.0
+   },
+   "updatedAt": {
+    "integerValue": "1796168656356"
+   }
+  }
+ },
+ {
+  "id": "ddc7370a-e956-4415-af4f-288657b1345b",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Imprimante multifonction à réservoirs rechargeables, Wi-Fi et très faible coût par page."
+   },
+   "nameLower": {
+    "stringValue": "canon pixma g3570 megatank"
+   },
+   "createdAt": {
+    "integerValue": "1795557781548"
+   },
+   "price": {
+    "doubleValue": 199.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1721830834983-f111ad63dbf4?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Canon PIXMA G3570 MegaTank"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "19900"
+   },
+   "id": {
+    "stringValue": "ddc7370a-e956-4415-af4f-288657b1345b"
+   },
+   "category": {
+    "stringValue": "Imprimantes"
+   },
+   "stock": {
+    "integerValue": "26"
+   },
+   "brand": {
+    "stringValue": "Canon"
+   },
+   "updatedAt": {
+    "integerValue": "1795557781548"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "deaf485d-2f2d-458d-b3c2-3f5930b5eb7f",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Smartphone avec puce A18, bouton Action, port USB-C et double appareil photo 48 Mpx pour des photos très détaillées."
+   },
+   "nameLower": {
+    "stringValue": "apple iphone 16"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "createdAt": {
+    "integerValue": "1795557781276"
+   },
+   "price": {
+    "doubleValue": 969.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1726587912121-ea21fcc57ff8?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Apple iPhone 16"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "96900"
+   },
+   "id": {
+    "stringValue": "deaf485d-2f2d-458d-b3c2-3f5930b5eb7f"
+   },
+   "category": {
+    "stringValue": "Smartphones"
+   },
+   "stock": {
+    "integerValue": "38"
+   },
+   "brand": {
+    "stringValue": "Apple"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   },
+   "updatedAt": {
+    "integerValue": "1795559190603"
+   }
+  }
+ },
+ {
+  "id": "e01fa1d4-48a2-4d7f-8c1f-a0ab6ecbf348",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Souris ergonomique sans fil Bluetooth et 2,4 GHz, capteur optique précis et batterie rechargeable."
+   },
+   "nameLower": {
+    "stringValue": "dell souris sans fil ms5120w"
+   },
+   "ratingCount": {
+    "integerValue": "0"
+   },
+   "createdAt": {
+    "integerValue": "1795556802956"
+   },
+   "price": {
+    "doubleValue": 49.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Dell Souris sans fil MS5120W"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "4900"
+   },
+   "id": {
+    "stringValue": "e01fa1d4-48a2-4d7f-8c1f-a0ab6ecbf348"
+   },
+   "category": {
+    "stringValue": "Accessoires"
+   },
+   "stock": {
+    "integerValue": "70"
+   },
+   "brand": {
+    "stringValue": "Dell"
+   },
+   "ratingAverage": {
+    "doubleValue": 0.0
+   },
+   "updatedAt": {
+    "integerValue": "1795556802956"
+   }
+  }
+ },
+ {
+  "id": "e235b942-2989-4424-8652-6d263a76a045",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "La station de travail portable ultime pour développeurs, créateurs 3D et ingénieurs. Puce M4 Max avec 36 Go de mémoire unifiée et écran Liquid Retina XDR époustouflant."
+   },
+   "nameLower": {
+    "stringValue": "apple macbook pro 16\" m4 max"
+   },
+   "createdAt": {
+    "integerValue": "1795554460477"
+   },
+   "price": {
+    "doubleValue": 3499.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Apple MacBook Pro 16\" M4 Max"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "349900"
+   },
+   "id": {
+    "stringValue": "e235b942-2989-4424-8652-6d263a76a045"
+   },
+   "category": {
+    "stringValue": "Ordinateurs"
+   },
+   "stock": {
+    "integerValue": "19"
+   },
+   "brand": {
+    "stringValue": "Apple"
+   },
+   "updatedAt": {
+    "integerValue": "1795554460477"
+   },
+   "ratingCount": {
+    "integerValue": "3"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.67
+   }
+  }
+ },
+ {
+  "id": "ecd7b525-f6dc-4056-9d8e-b9ba50198590",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Design futuriste en aluminium usiné CNC et verre Gorilla Glass. Dalle 4K+ OLED tactile, carte graphique NVIDIA RTX 4070 et processeur Intel Core Ultra 9."
+   },
+   "nameLower": {
+    "stringValue": "dell xps 16 oled ultra 9"
+   },
+   "createdAt": {
+    "integerValue": "1795554462887"
+   },
+   "price": {
+    "doubleValue": 2799.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Dell XPS 16 OLED Ultra 9"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "279900"
+   },
+   "id": {
+    "stringValue": "ecd7b525-f6dc-4056-9d8e-b9ba50198590"
+   },
+   "category": {
+    "stringValue": "Ordinateurs"
+   },
+   "stock": {
+    "integerValue": "15"
+   },
+   "brand": {
+    "stringValue": "Dell"
+   },
+   "updatedAt": {
+    "integerValue": "1795554462887"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.5
+   }
+  }
+ },
+ {
+  "id": "f9da9978-45c0-440f-b44b-1a47ac23bb8a",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Hybride plein format 33 Mpx avec vidéo 4K 60p, stabilisation 5 axes et autofocus par suivi des yeux."
+   },
+   "nameLower": {
+    "stringValue": "sony alpha 7 iv"
+   },
+   "createdAt": {
+    "integerValue": "1795556803365"
+   },
+   "price": {
+    "doubleValue": 2499.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Sony Alpha 7 IV"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "249900"
+   },
+   "id": {
+    "stringValue": "f9da9978-45c0-440f-b44b-1a47ac23bb8a"
+   },
+   "category": {
+    "stringValue": "Appareils photo"
+   },
+   "stock": {
+    "integerValue": "7"
+   },
+   "brand": {
+    "stringValue": "Sony"
+   },
+   "updatedAt": {
+    "integerValue": "1795556803365"
+   },
+   "ratingCount": {
+    "integerValue": "2"
+   },
+   "ratingAverage": {
+    "doubleValue": 5.0
+   }
+  }
+ },
+ {
+  "id": "fa6a2faa-f394-4a49-8330-fd19957076bf",
+  "fields": {
+   "available": {
+    "booleanValue": true
+   },
+   "description": {
+    "stringValue": "Console de jeu nouvelle génération avec SSD ultra-rapide, ray tracing et manette DualSense haptique."
+   },
+   "nameLower": {
+    "stringValue": "sony playstation 5 slim"
+   },
+   "createdAt": {
+    "integerValue": "1795556803406"
+   },
+   "price": {
+    "doubleValue": 549.0
+   },
+   "imageUrl": {
+    "stringValue": "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=800&q=80"
+   },
+   "name": {
+    "stringValue": "Sony PlayStation 5 Slim"
+   },
+   "currency": {
+    "stringValue": "MAD"
+   },
+   "priceCents": {
+    "integerValue": "54900"
+   },
+   "id": {
+    "stringValue": "fa6a2faa-f394-4a49-8330-fd19957076bf"
+   },
+   "category": {
+    "stringValue": "Consoles"
+   },
+   "stock": {
+    "integerValue": "23"
+   },
+   "brand": {
+    "stringValue": "Sony"
+   },
+   "updatedAt": {
+    "integerValue": "1795556803406"
+   },
+   "ratingCount": {
+    "integerValue": "3"
+   },
+   "ratingAverage": {
+    "doubleValue": 4.67
+   }
+  }
+ }
+]

@@ -1,0 +1,18 @@
+services:
+  backend:
+    image: ${BACKEND_IMAGE:-securetech-backend:local}
+    environment:
+      SPRING_PROFILES_ACTIVE: test
+      FIRESTORE_EMULATOR_HOST: 127.0.0.1:8085
+      JWT_SECRET: ${STAGING_JWT_SECRET:?Generate a temporary staging JWT key}
+      INITIAL_ADMIN_EMAIL: ""
+      INITIAL_ADMIN_PASSWORD: ""
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  frontend:
+    image: ${FRONTEND_IMAGE:-securetech-frontend:local}
+    depends_on: [backend]
+    ports:
+      - "127.0.0.1:${STAGING_PORT:-18080}:8080"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]

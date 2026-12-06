@@ -1,0 +1,48 @@
+/* Pages catalogue (fiche produit, avis, administration produits/catégories) — palette monochrome du site. */
+.catalog-page { max-width: 1100px; margin: 0 auto; padding: 32px 20px 64px; box-sizing: border-box; width: 100%; }
+.catalog-page h1 { font-size: 1.75rem; font-weight: 900; text-transform: uppercase; margin: 4px 0 12px; }
+.catalog-page h2 { font-size: 1.25rem; font-weight: 800; text-transform: uppercase; margin: 32px 0 12px; }
+.catalog-page h3 { font-size: 1rem; font-weight: 800; margin: 24px 0 8px; }
+.catalog-muted { color: #767677; font-size: 0.875rem; }
+.catalog-error { color: #e32b2b; font-size: 0.875rem; font-weight: 600; }
+.catalog-success { color: #1a7f37; font-size: 0.875rem; font-weight: 600; }
+.catalog-link { display: inline-flex; align-items: center; gap: 6px; color: #000; font-weight: 700; font-size: 0.8125rem; text-decoration: underline; }
+.catalog-link-btn { background: none; border: none; color: #000; text-decoration: underline; cursor: pointer; font-size: 0.8125rem; padding: 8px 0; }
+.catalog-btn { display: inline-flex; align-items: center; gap: 8px; background: #000; color: #fff; border: 1px solid #000; padding: 12px 20px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; font-size: 0.75rem; cursor: pointer; }
+a.catalog-btn { display: inline-flex; text-decoration: none; }
+.catalog-btn:hover:not(:disabled) { background: #333; border-color: #333; }
+.catalog-btn:focus-visible { outline: 3px solid #e32b2b; outline-offset: 2px; }
+.catalog-btn-back { margin-bottom: 20px; }
+.catalog-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.catalog-btn-secondary { background: #fff; color: #000; }
+.catalog-btn-danger { background: #e32b2b; border-color: #e32b2b; }
+.catalog-form { display: flex; flex-direction: column; gap: 8px; max-width: 520px; }
+.catalog-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+.catalog-input { border: 1px solid #000; padding: 10px 12px; font-size: 0.9375rem; font-family: inherit; background: #fff; box-sizing: border-box; width: 100%; }
+.catalog-no-image { display: flex; align-items: center; justify-content: center; background: #ebedee; color: #767677; font-size: 0.8125rem; min-height: 220px; aspect-ratio: 1 / 1; }
+
+.product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 16px; }
+.product-detail-media img, .product-detail-media .catalog-no-image { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #ebedee; }
+.product-detail-price { font-size: 1.5rem; font-weight: 900; margin: 8px 0; }
+.product-detail-description { white-space: pre-line; line-height: 1.5; }
+@media (max-width: 720px) { .product-detail { grid-template-columns: 1fr; } }
+
+.review-stars { color: #000; letter-spacing: 2px; }
+.review-summary { font-weight: 700; }
+.review-list { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 12px; }
+.review-item { border: 1px solid #ebedee; padding: 12px 16px; }
+.review-badge { margin-left: 12px; font-size: 0.6875rem; font-weight: 800; text-transform: uppercase; color: #1a7f37; }
+.review-comment { margin: 8px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+
+.admin-table-wrap { overflow-x: auto; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.admin-table th, .admin-table td { border-bottom: 1px solid #ebedee; padding: 10px 8px; text-align: left; vertical-align: middle; }
+.admin-table th { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 1px; }
+.admin-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.admin-filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 16px 0 6px; }
+.admin-filters .catalog-input { flex: 1 1 200px; min-width: 160px; }
+.admin-restock-input { width: 72px; padding: 6px 8px; }
+.admin-grid-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 760px; margin: 16px 0 24px; }
+.admin-grid-form .full { grid-column: 1 / -1; }
+@media (max-width: 720px) { .admin-grid-form { grid-template-columns: 1fr; } }
+.admin-field { display: flex; flex-direction: column; gap: 4px; }

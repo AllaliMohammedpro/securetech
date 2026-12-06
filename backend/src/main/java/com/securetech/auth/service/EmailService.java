@@ -28,15 +28,18 @@ public class EmailService {
     private final JavaMailSender mailSender;
     private final String fromEmail;
     private final String verificationBaseUrl;
+    private final String resetBaseUrl;
 
     public EmailService(
             @Autowired(required = false) JavaMailSender mailSender,
             @Value("${securetech.mail.from:abdoachehrour@gmail.com}") String fromEmail,
-            @Value("${securetech.mail.verification-base-url:http://localhost:5173/verify-email}") String verificationBaseUrl
+            @Value("${securetech.mail.verification-base-url:http://localhost:5173/verify-email}") String verificationBaseUrl,
+            @Value("${securetech.mail.reset-base-url:http://localhost:5173/reset-password}") String resetBaseUrl
     ) {
         this.mailSender = mailSender;
         this.fromEmail = fromEmail;
         this.verificationBaseUrl = verificationBaseUrl;
+        this.resetBaseUrl = resetBaseUrl;
     }
 
     public void sendVerificationEmail(String recipientEmail, String recipientName, String rawToken) {
@@ -70,6 +73,35 @@ public class EmailService {
         } catch (Exception e) {
             log.error("[EMAIL SERVICE] Échec de l'envoi SMTP (vérifiez les identifiants ou mot de passe d'application Google) : {}", e.getMessage());
             log.warn("[EMAIL SERVICE] Lien de secours utilisable pour validation : {}", verificationUrl);
+        }
+    }
+
+    /** Email de réinitialisation. Sans serveur SMTP configuré, le lien est simplement journalisé (email simulé). */
+    public void sendPasswordResetEmail(String recipientEmail, String recipientName, String rawToken) {
+        String resetUrl = resetBaseUrl + "?token=" + rawToken;
+
+        log.info("[EMAIL SERVICE] Réinitialisation de mot de passe demandée pour {} — lien : {}", recipientEmail, resetUrl);
+
+        if (mailSender == null) {
+            log.warn("[EMAIL SERVICE] JavaMailSender non configuré : email simulé, utilisez le lien journalisé ci-dessus.");
+            return;
+        }
+
+        try {
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, MimeMessageHelper.MULTIPART_MODE_MIXED_RELATED, StandardCharsets.UTF_8.name());
+            helper.setFrom(fromEmail, "SecureTech Electronics");
+            helper.setTo(recipientEmail);
+            helper.setSubject("SecureTech — Réinitialisation de votre mot de passe");
+            String safeName = (recipientName != null && !recipientName.isBlank()) ? recipientName.trim() : "Cher client";
+            helper.setText("<p>Bonjour " + org.springframework.web.util.HtmlUtils.htmlEscape(safeName) + ",</p>"
+                    + "<p>Pour choisir un nouveau mot de passe, cliquez sur ce lien (valable 30 minutes, usage unique) :</p>"
+                    + "<p><a href=\"" + resetUrl + "\">Réinitialiser mon mot de passe</a></p>"
+                    + "<p>Si vous n'êtes pas à l'origine de cette demande, ignorez cet email : votre mot de passe reste inchangé.</p>", true);
+            mailSender.send(message);
+        } catch (Exception e) {
+            log.error("[EMAIL SERVICE] Échec de l'envoi SMTP de l'email de réinitialisation : {}", e.getMessage());
+            log.warn("[EMAIL SERVICE] Lien de secours : {}", resetUrl);
         }
     }
 
@@ -117,7 +149,7 @@ public class EmailService {
                   </p>
                 </div>
                 <div class="email-footer">
-                  <p>Expédié par <strong>SecureTech Electronics</strong> &bull; abdoachehrour@gmail.com</p>
+                  <p>Expédié par <strong>SecureTech Electronics</strong> &bull; {{from}}</p>
                   <p>Plateforme E-Commerce Sécurisée conforme OWASP &bull; Tous droits réservés.</p>
                 </div>
               </div>
@@ -125,6 +157,6 @@ public class EmailService {
             </html>
             """;
 
-        return template.replace("{{name}}", safeName).replace("{{url}}", verificationUrl);
+        return template.replace("{{name}}", safeName).replace("{{url}}", verificationUrl).replace("{{from}}", fromEmail);
     }
 }

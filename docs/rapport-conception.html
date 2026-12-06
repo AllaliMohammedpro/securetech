@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rapport de conception - SecureTech</title>
+<style>
+  @page { size: A4; margin: 22mm 22mm 22mm 22mm; }
+  :root { --accent: #8B0000; --soft: #f6e9e9; --code: #f5f5f5; }
+  * { box-sizing: border-box; }
+  body { font-family: "Latin Modern Roman", "Times New Roman", serif; font-size: 11pt; line-height: 1.4; color: #111; margin: 0; }
+  h1 { font-size: 17pt; color: var(--accent); margin: 0 0 8pt; page-break-before: always; }
+  h2 { font-size: 13.5pt; color: var(--accent); margin: 16pt 0 6pt; }
+  h3 { font-size: 11.5pt; color: var(--accent); margin: 12pt 0 4pt; }
+  h1.nobreak { page-break-before: avoid; }
+  p { margin: 0 0 7pt; text-align: justify; }
+  ul, ol { margin: 0 0 8pt 18pt; padding: 0; }
+  li { margin-bottom: 2pt; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; }
+  .cover { text-align: center; page-break-after: always; min-height: 245mm; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover h1 { page-break-before: avoid; font-size: 28pt; margin: 6pt 0; }
+  .cover .sub { font-size: 15pt; }
+  .cover table { margin: 0 auto; border: 0; width: 80%; }
+  .cover td { border: 0; text-align: left; padding: 1pt 6pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 4pt; font-size: 10pt; page-break-inside: avoid; }
+  th, td { border: 0.8pt solid #444; padding: 4pt 6pt; vertical-align: top; text-align: left; }
+  th { background: var(--soft); }
+  caption { caption-side: bottom; font-size: 9.5pt; padding-top: 3pt; }
+  caption b, figcaption b { color: var(--accent); }
+  pre { background: var(--code); border: 0.8pt solid #d9b3b3; padding: 6pt 8pt; font-family: Consolas, "Courier New", monospace; font-size: 9pt; margin: 6pt 0 2pt; white-space: pre-wrap; page-break-inside: avoid; }
+  .listing { font-size: 9.5pt; margin-bottom: 8pt; }
+  .listing b { color: var(--accent); }
+  .box { border: 1pt solid var(--accent); background: #fbf3f3; border-radius: 3pt; margin: 8pt 0; page-break-inside: avoid; }
+  .box .t { background: var(--accent); color: #fff; font-weight: bold; padding: 3pt 8pt; }
+  .box .c { padding: 5pt 8pt; }
+  figure { margin: 8pt 0; text-align: center; }
+  figure img { max-width: 100%; }
+  figure.tall img { max-height: 215mm; width: auto; }
+  figure.tall { page-break-before: always; page-break-after: always; }
+  figcaption { font-size: 9.5pt; margin-top: 4pt; }
+  .toc p { margin: 2pt 0; text-align: left; }
+  .toc .l2 { margin-left: 18pt; }
+  .toc .l3 { margin-left: 36pt; font-size: 10pt; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div>
+    <p style="text-align:center;font-size:12.5pt;margin:0">Université Cadi Ayyad – Faculté des Sciences et Techniques de Marrakech</p>
+    <p style="text-align:center;font-size:12.5pt">Département d'Informatique – Cycle ingénieur IRISI 3</p>
+  </div>
+  <div>
+    <p style="text-align:center;font-size:15pt">Sécurité des applications et des services</p>
+    <h1 style="color:var(--accent)">Rapport de conception</h1>
+    <p class="sub" style="text-align:center">Application e-commerce SecureTech</p>
+    <p style="text-align:center;font-size:13pt">Cas d'utilisation, inscription et connexion</p>
+  </div>
+  <table>
+    <tr><td><b>Étudiants :</b></td><td><b>Enseignant :</b></td></tr>
+    <tr><td>Abdessamad ACHEHROUR</td><td>Pr. Yassine SADQI</td></tr>
+    <tr><td>Ibtissam ALAOUI</td><td></td></tr>
+    <tr><td>Mohammed ALLALI</td><td></td></tr>
+    <tr><td>Mohammed BELEFQIH</td><td></td></tr>
+    <tr><td>Bakouan EBENEZER</td><td></td></tr>
+  </table>
+  <p style="text-align:center;font-size:12pt" id="date"></p>
+</div>
+<script>document.getElementById('date').textContent = new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});</script>
+
+<h1 class="nobreak" style="page-break-before:avoid">Table des matières</h1>
+<div class="toc">
+  <p><b>Introduction</b></p>
+  <p><b>1 Diagramme de cas d'utilisation</b></p>
+  <p class="l2">1.1 Acteurs</p><p class="l2">1.2 Diagramme</p>
+  <p><b>2 Fonctionnalité Inscription</b></p>
+  <p class="l2">2.1 Description fonctionnelle</p><p class="l2">2.2 Interface de l'API</p><p class="l2">2.3 Diagramme de séquence</p><p class="l2">2.4 Analyse des menaces</p><p class="l2">2.5 Mesures de sécurité implémentées</p><p class="l2">2.6 Correspondance avec les référentiels OWASP</p><p class="l2">2.7 Tests de sécurité</p>
+  <p><b>3 Fonctionnalité Connexion</b></p>
+  <p class="l2">3.1 Description fonctionnelle</p><p class="l2">3.2 Interface de l'API</p><p class="l2">3.3 Diagramme de séquence</p><p class="l2">3.4 Analyse des menaces</p><p class="l2">3.5 Mesures de sécurité implémentées</p><p class="l2">3.6 Correspondance avec les référentiels OWASP</p><p class="l2">3.7 Tests de sécurité</p>
+  <p><b>4 Preuves d'implémentation</b></p>
+  <p><b>5 Limites et perspectives</b></p>
+  <p><b>Conclusion</b></p>
+</div>
+
+<h1>Introduction</h1>
+<p>SecureTech est une plateforme e-commerce de produits électroniques développée avec Spring Boot (back-end), React (front-end web), React Native (mobile) et Google Cloud Firestore (base de données). Ce rapport présente la conception de l'application à travers :</p>
+<ul>
+  <li>le diagramme de cas d'utilisation, qui décrit les acteurs et leurs fonctionnalités ;</li>
+  <li>deux fonctionnalités sensibles de sécurité, l'<b>inscription</b> et la <b>connexion</b>, avec pour chacune la description fonctionnelle, l'interface de l'API, le diagramme de séquence, l'analyse des menaces, les mesures de sécurité, la correspondance avec les référentiels OWASP et les tests.</li>
+</ul>
+
+<h2>1 Diagramme de cas d'utilisation</h2>
+<h3>1.1 Acteurs</h3>
+<table>
+  <tr><th style="width:28%">Acteur</th><th>Rôle dans l'application</th></tr>
+  <tr><td>Visiteur (non authentifié)</td><td>Consulter le catalogue, rechercher un produit, consulter les détails d'un produit.</td></tr>
+  <tr><td>Client</td><td>Hérite des droits du visiteur. S'inscrit, se connecte, gère son profil, son panier et ses commandes, laisse des avis.</td></tr>
+  <tr><td>Administrateur</td><td>Se connecte, gère les utilisateurs, les rôles, les catégories, les produits, le stock et les commandes, modère les avis, consulte les statistiques.</td></tr>
+  <caption><b>Table 1</b> – Acteurs de l'application SecureTech</caption>
+</table>
+<h3>1.2 Diagramme</h3>
+<p>La figure 1 présente les cas d'utilisation par acteur. Les relations <i>include</i> indiquent qu'un cas inclut toujours un autre cas. Par exemple, « S'inscrire » et « Se connecter » incluent « S'authentifier », et « Passer une commande » inclut le paiement (simulé) et le choix de l'adresse de livraison.</p>
+<figure>
+  <img src="figures/cas-utilisation.png" alt="Diagramme de cas d'utilisation">
+  <figcaption><b>Figure 1</b> – Diagramme de cas d'utilisation de l'application SecureTech</figcaption>
+</figure>
+<div class="box"><div class="t">Point de sécurité</div><div class="c">Les cas d'utilisation de l'administrateur sont réservés au rôle <code>ROLE_ADMIN</code>. Le contrôle est effectué <b>côté serveur</b> avec <code>@PreAuthorize</code>, et non seulement masqué dans l'interface.</div></div>
+
+<h1>2 Fonctionnalité Inscription</h1>
+<h2>2.1 Description fonctionnelle</h2>
+<p>L'inscription permet à un nouvel utilisateur de créer un compte afin d'accéder ensuite à l'application. Tout compte créé par ce biais reçoit obligatoirement le rôle <code>ROLE_CLIENT</code> : seul un administrateur peut modifier un rôle, via l'API d'administration.</p>
+<p>Cette fonctionnalité est sensible : elle traite des données d'authentification, elle est publique donc exposée aux abus, et elle peut être détournée pour obtenir des privilèges indus (affectation de masse).</p>
+<h3>Vue d'ensemble</h3>
+<table>
+  <tr><th style="width:24%">Élément</th><th>Description</th></tr>
+  <tr><td>Acteurs</td><td>Visiteur, front-end React, back-end Spring Boot</td></tr>
+  <tr><td>Préconditions</td><td>L'adresse e-mail n'est associée à aucun compte existant</td></tr>
+  <tr><td>Entrées</td><td>Prénom, nom, adresse e-mail, mot de passe (et confirmation côté front-end)</td></tr>
+  <tr><td>Sorties</td><td>Jeton d'accès et données publiques du compte (identifiant, nom, e-mail, rôle), sans le hash du mot de passe</td></tr>
+  <tr><td>Postconditions</td><td>Un compte CLIENT actif est enregistré avec un mot de passe haché ; un e-mail de vérification est envoyé</td></tr>
+  <caption><b>Table 2</b> – Fiche descriptive de la fonctionnalité Inscription</caption>
+</table>
+<h3>Scénario nominal</h3>
+<ol>
+  <li>Le visiteur saisit ses informations et la confirmation du mot de passe.</li>
+  <li>Le front-end valide le format de l'e-mail, la force du mot de passe et la concordance de la confirmation.</li>
+  <li>Le front-end envoie la requête en HTTPS.</li>
+  <li>Le contrôleur valide le DTO (format, longueurs maximales, politique de mot de passe).</li>
+  <li>Le service normalise l'e-mail (suppression des espaces, minuscules).</li>
+  <li>Le service vérifie que l'e-mail n'existe pas déjà.</li>
+  <li>Le mot de passe est haché avec BCrypt.</li>
+  <li>L'utilisateur est créé avec le rôle CLIENT, attribué par le serveur.</li>
+  <li>L'utilisateur est enregistré dans Firestore, avec une réservation d'unicité sur l'e-mail.</li>
+  <li>L'événement est journalisé sans donnée sensible.</li>
+  <li>Le serveur répond <code>201 Created</code> avec un DTO de réponse sans mot de passe.</li>
+</ol>
+<h3>Scénarios alternatifs</h3>
+<ul>
+  <li><b>E-mail déjà utilisé</b> : réponse <code>409 Conflict</code> avec un message neutre ;</li>
+  <li><b>Conflit simultané</b> : deux requêtes avec le même e-mail passent la vérification applicative ; la réservation d'unicité de l'e-mail, effectuée dans une transaction Firestore, rejette la seconde, convertie en <code>409</code> ;</li>
+  <li><b>Données invalides</b> : réponse <code>400 Bad Request</code> avec la liste des champs invalides, sans détail interne ;</li>
+  <li><b>Trop de requêtes</b> : réponse <code>429 Too Many Requests</code> lorsque la limitation de débit par adresse IP est atteinte.</li>
+</ul>
+
+<h2>2.2 Interface de l'API</h2>
+<table>
+  <tr><th style="width:24%">Élément</th><th>Valeur</th></tr>
+  <tr><td>Endpoint</td><td><code>POST /api/auth/register</code></td></tr>
+  <tr><td>Accès</td><td>Public</td></tr>
+  <tr><td>Format</td><td>JSON</td></tr>
+  <caption><b>Table 3</b> – Caractéristiques de l'endpoint d'inscription</caption>
+</table>
+<pre>POST /api/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Prenom",
+  "lastName": "Nom",
+  "email": "utilisateur@exemple.com",
+  "password": "************"
+}</pre>
+<p class="listing"><b>Listing 1</b> – Exemple de requête</p>
+<pre>{
+  "accessToken": "&lt;jwt&gt;",
+  "tokenType": "Bearer",
+  "expiresInSeconds": 900,
+  "user": {
+    "id": "b3f1c0de-...",
+    "email": "utilisateur@exemple.com",
+    "firstName": "Prenom",
+    "lastName": "Nom",
+    "role": "ROLE_CLIENT",
+    "emailVerified": false
+  }
+}</pre>
+<p class="listing"><b>Listing 2</b> – Exemple de réponse en cas de succès (201)</p>
+<div class="box"><div class="t">Point de sécurité</div><div class="c">Le DTO de requête ne contient volontairement aucun champ <code>role</code> : le rôle <code>ROLE_CLIENT</code> est imposé par le serveur. Le jeton de rafraîchissement n'apparaît pas dans le corps de la réponse : il est transmis par un cookie <code>HttpOnly</code>.</div></div>
+<table style="width:60%">
+  <tr><th style="width:18%">Code</th><th>Signification</th></tr>
+  <tr><td>201</td><td>Compte créé</td></tr>
+  <tr><td>400</td><td>Données invalides (validation du DTO)</td></tr>
+  <tr><td>409</td><td>E-mail déjà utilisé</td></tr>
+  <tr><td>429</td><td>Trop de requêtes (limitation de débit)</td></tr>
+  <caption><b>Table 4</b> – Codes de réponse de l'endpoint d'inscription</caption>
+</table>
+
+<h2>2.3 Diagramme de séquence</h2>
+<p>La figure 2 présente les échanges entre le visiteur, le front-end, le contrôleur, le service d'authentification, le repository et la base de données, y compris le cas d'e-mail déjà utilisé et le cas de conflit simultané.</p>
+<figure class="tall">
+  <img src="figures/seq-inscription.png" alt="Diagramme de séquence de l'inscription">
+  <figcaption><b>Figure 2</b> – Diagramme de séquence de la fonctionnalité Inscription</figcaption>
+</figure>
+
+<h2>2.4 Analyse des menaces</h2>
+<table>
+  <tr><th style="width:18%">Menace</th><th>Scénario d'attaque</th><th>Contre-mesure</th></tr>
+  <tr><td>Élévation de privilèges</td><td>Envoi de <code>"role":"ADMIN"</code> dans la requête (affectation de masse)</td><td>Aucun champ <code>role</code> dans le DTO, rôle CLIENT forcé par le serveur</td></tr>
+  <tr><td>Fuite d'information</td><td>Mots de passe en clair, hash renvoyé dans la réponse</td><td>BCrypt, DTO de réponse sans hash</td></tr>
+  <tr><td>Mots de passe faibles</td><td>Comptes facilement devinables</td><td>Politique de mot de passe fort validée côté serveur</td></tr>
+  <tr><td>Énumération de comptes</td><td>Déduire si un e-mail est inscrit à partir de la réponse</td><td>Message neutre, limitation de débit</td></tr>
+  <tr><td>Injection</td><td>Entrées malveillantes dans les champs</td><td>Validation du DTO, requêtes typées de l'API Firestore</td></tr>
+  <tr><td>Abus et déni de service</td><td>Création massive de comptes automatisée, mots de passe très longs</td><td>Limitation de débit, tailles maximales des champs (mot de passe limité à 64 caractères)</td></tr>
+  <tr><td>Incohérence des données</td><td>Comptes en double par conditions de concurrence</td><td>Réservation d'unicité en transaction, normalisation de l'e-mail</td></tr>
+  <tr><td>Interception</td><td>Lecture du mot de passe en transit</td><td>HTTPS</td></tr>
+  <tr><td>Répudiation</td><td>Absence de trace de création de compte</td><td>Journalisation sans secrets</td></tr>
+  <caption><b>Table 5</b> – Menaces et contre-mesures pour l'inscription</caption>
+</table>
+
+<h2>2.5 Mesures de sécurité implémentées</h2>
+<table>
+  <tr><th style="width:26%">Mesure</th><th>Description</th></tr>
+  <tr><td>Validation des entrées</td><td>Côté front (ergonomie) et côté serveur avec <code>@Valid</code> : format de l'e-mail, longueurs maximales, politique de mot de passe</td></tr>
+  <tr><td>Politique de mot de passe</td><td>12 à 64 caractères, avec majuscule, minuscule, chiffre et caractère spécial</td></tr>
+  <tr><td>Hachage BCrypt</td><td>Sel intégré, coût configurable (au moins 12) ; aucun mot de passe en clair en base ou dans les logs</td></tr>
+  <tr><td>Rôle imposé par le serveur</td><td>Aucun champ <code>role</code> accepté ; rôle CLIENT attribué par le service</td></tr>
+  <tr><td>Normalisation de l'e-mail</td><td>Suppression des espaces et passage en minuscules pour éviter les doublons</td></tr>
+  <tr><td>Unicité de l'e-mail</td><td>Réservation dans une transaction Firestore, dernière barrière contre les conditions de concurrence</td></tr>
+  <tr><td>DTO de réponse</td><td>Aucune entité exposée ; le hash n'est jamais renvoyé</td></tr>
+  <tr><td>Limitation de débit</td><td>Nombre d'inscriptions limité par adresse IP</td></tr>
+  <tr><td>Vérification de l'e-mail</td><td>Jeton à usage unique et à durée limitée envoyé à l'adresse saisie</td></tr>
+  <tr><td>Transport sécurisé</td><td>Échanges en HTTPS</td></tr>
+  <tr><td>Journalisation</td><td>Création de compte tracée sans mot de passe (journal d'audit)</td></tr>
+  <caption><b>Table 6</b> – Mesures de sécurité de l'inscription</caption>
+</table>
+
+<h2>2.6 Correspondance avec les référentiels OWASP</h2>
+<table>
+  <tr><th style="width:28%">Référentiel</th><th>Risque couvert</th></tr>
+  <tr><td>OWASP Top 10:2025</td><td>A04 (défaillances cryptographiques), A05 (injection), A06 (conception non sécurisée), A07 (défaillances d'authentification)</td></tr>
+  <tr><td>OWASP API Security Top 10</td><td>API3 (autorisation au niveau des propriétés d'objet, affectation de masse), API4 (consommation de ressources non limitée)</td></tr>
+  <tr><td>OWASP Mobile Top 10</td><td>M1 (gestion des identifiants côté application mobile)</td></tr>
+  <caption><b>Table 7</b> – Correspondance avec les référentiels OWASP (inscription)</caption>
+</table>
+<div class="box"><div class="t">Vérification</div><div class="c">La numérotation exacte des catégories doit être confirmée sur les sites officiels de l'OWASP avant la version finale du rapport.</div></div>
+
+<h2>2.7 Tests de sécurité</h2>
+<table>
+  <tr><th>Test</th><th>Résultat attendu</th><th style="width:20%">Résultat obtenu</th></tr>
+  <tr><td>Inscription avec données valides</td><td>201, rôle CLIENT</td><td>À compléter</td></tr>
+  <tr><td>Inscription avec <code>"role":"ADMIN"</code> dans le corps</td><td>Champ ignoré, rôle CLIENT</td><td>À compléter</td></tr>
+  <tr><td>E-mail déjà utilisé</td><td>409</td><td>À compléter</td></tr>
+  <tr><td>E-mail avec une casse différente d'un compte existant</td><td>409 (normalisation)</td><td>À compléter</td></tr>
+  <tr><td>Mot de passe faible</td><td>400</td><td>À compléter</td></tr>
+  <tr><td>E-mail invalide ou champ trop long</td><td>400</td><td>À compléter</td></tr>
+  <tr><td>Mot de passe en base</td><td>Hash BCrypt, jamais en clair</td><td>À compléter</td></tr>
+  <tr><td>Réponse de l'API</td><td>Aucun champ <code>password</code> ni hash dans la réponse</td><td>À compléter</td></tr>
+  <tr><td>Deux inscriptions simultanées avec le même e-mail</td><td>Une seule réussit, l'autre reçoit 409</td><td>À compléter</td></tr>
+  <tr><td>Rafale d'inscriptions depuis une même IP</td><td>429 au-delà du seuil</td><td>À compléter</td></tr>
+  <caption><b>Table 8</b> – Tests de sécurité de l'inscription</caption>
+</table>
+
+<h1>3 Fonctionnalité Connexion</h1>
+<h2>3.1 Description fonctionnelle</h2>
+<p>La connexion permet à un utilisateur inscrit de s'authentifier pour accéder aux fonctionnalités réservées à son rôle. Elle est exposée publiquement, donc ciblée par la force brute, le bourrage d'identifiants (<i>credential stuffing</i>) et l'énumération de comptes. Un échec de connexion renvoie toujours un message générique.</p>
+<h3>Vue d'ensemble</h3>
+<table>
+  <tr><th style="width:24%">Élément</th><th>Description</th></tr>
+  <tr><td>Acteurs</td><td>Utilisateur inscrit, front-end React, back-end Spring Boot</td></tr>
+  <tr><td>Préconditions</td><td>Le compte existe, est actif et n'est pas verrouillé</td></tr>
+  <tr><td>Entrées</td><td>Adresse e-mail et mot de passe</td></tr>
+  <tr><td>Sorties</td><td>Jeton d'accès JWT à durée de vie courte, rôle, durée de validité ; jeton de rafraîchissement dans un cookie <code>HttpOnly</code></td></tr>
+  <tr><td>Postconditions</td><td>Compteur d'échecs remis à zéro, connexion journalisée, utilisateur redirigé selon son rôle</td></tr>
+  <caption><b>Table 9</b> – Fiche descriptive de la fonctionnalité Connexion</caption>
+</table>
+<h3>Scénario nominal</h3>
+<ol>
+  <li>L'utilisateur saisit son e-mail et son mot de passe.</li>
+  <li>Le front-end valide le format de l'e-mail et l'absence de champ vide.</li>
+  <li>Le front-end envoie la requête en HTTPS.</li>
+  <li>Le contrôleur valide le DTO (<code>@Valid</code>).</li>
+  <li>Le service applique la limitation de débit, puis recherche l'utilisateur par e-mail.</li>
+  <li>Le mot de passe saisi est comparé au hash BCrypt.</li>
+  <li>Le compteur d'échecs est remis à zéro.</li>
+  <li>Le service demande la génération du jeton JWT (secret lu dans l'environnement, durée courte).</li>
+  <li>La connexion est journalisée.</li>
+  <li>Le serveur répond <code>200 OK</code> avec le jeton, le rôle et la durée de validité.</li>
+  <li>Le front-end stocke le jeton, installe l'intercepteur et redirige selon le rôle (CLIENT : profil, ADMIN : espace d'administration).</li>
+</ol>
+<h3>Scénarios alternatifs</h3>
+<ul>
+  <li><b>Utilisateur inconnu</b> : réponse <code>401</code> générique ; un calcul BCrypt factice est effectué pour égaliser le temps de réponse (protection contre l'attaque temporelle) ;</li>
+  <li><b>Mot de passe incorrect</b> : le compteur d'échecs est incrémenté et l'échec journalisé ; réponse <code>401</code> générique ;</li>
+  <li><b>Seuil d'échecs atteint</b> (5 par défaut) : le compte est verrouillé temporairement (15 minutes par défaut) ;</li>
+  <li><b>Compte verrouillé</b> : connexion refusée avec le code <code>423 Locked</code> ;</li>
+  <li><b>Compte désactivé</b> : connexion refusée avec le code <code>403 Forbidden</code> ;</li>
+  <li><b>Adresse e-mail non vérifiée</b> : <code>403 Forbidden</code> lorsque la vérification est exigée pour la connexion ;</li>
+  <li><b>Trop de requêtes</b> : <code>429 Too Many Requests</code> lorsque la limitation de débit par IP et par compte est atteinte.</li>
+</ul>
+
+<h2>3.2 Interface de l'API</h2>
+<table>
+  <tr><th style="width:24%">Élément</th><th>Valeur</th></tr>
+  <tr><td>Endpoint</td><td><code>POST /api/auth/login</code></td></tr>
+  <tr><td>Accès</td><td>Public</td></tr>
+  <tr><td>Format</td><td>JSON</td></tr>
+  <caption><b>Table 10</b> – Caractéristiques de l'endpoint de connexion</caption>
+</table>
+<pre>POST /api/auth/login
+Content-Type: application/json
+
+{
+  "email": "utilisateur@exemple.com",
+  "password": "************"
+}</pre>
+<p class="listing"><b>Listing 3</b> – Exemple de requête</p>
+<pre>{
+  "accessToken": "&lt;jwt&gt;",
+  "tokenType": "Bearer",
+  "expiresInSeconds": 900,
+  "user": { "id": "b3f1c0de-...", "role": "ROLE_CLIENT", "...": "..." }
+}</pre>
+<p class="listing"><b>Listing 4</b> – Exemple de réponse en cas de succès (200)</p>
+<table style="width:60%">
+  <tr><th style="width:18%">Code</th><th>Signification</th></tr>
+  <tr><td>200</td><td>Connexion réussie</td></tr>
+  <tr><td>400</td><td>Données invalides (validation du DTO)</td></tr>
+  <tr><td>401</td><td>Identifiants invalides (message générique)</td></tr>
+  <tr><td>403</td><td>Compte désactivé ou e-mail non vérifié</td></tr>
+  <tr><td>423</td><td>Compte temporairement verrouillé</td></tr>
+  <tr><td>429</td><td>Trop de requêtes (limitation de débit)</td></tr>
+  <caption><b>Table 11</b> – Codes de réponse de l'endpoint de connexion</caption>
+</table>
+
+<h2>3.3 Diagramme de séquence</h2>
+<p>La figure 3 présente les échanges avec le service de jetons <code>JwtService</code>, ainsi que les cas d'utilisateur inconnu, de compte verrouillé et de mot de passe incorrect.</p>
+<div class="box"><div class="t">Remarque sur le diagramme</div><div class="c">Le diagramme représente le verrouillage par un code <code>429</code>. Dans l'implémentation actuelle, le compte verrouillé reçoit le code <code>423 Locked</code>, tandis que le code <code>429</code> correspond à la limitation de débit. De même, les étapes « SELECT » et « INSERT » de la base de données correspondent, dans l'implémentation, à des requêtes Firestore. Le diagramme peut être mis à jour pour refléter ces deux points.</div></div>
+<figure class="tall">
+  <img src="figures/seq-connexion.png" alt="Diagramme de séquence de la connexion">
+  <figcaption><b>Figure 3</b> – Diagramme de séquence de la fonctionnalité Connexion</figcaption>
+</figure>
+
+<h2>3.4 Analyse des menaces</h2>
+<table>
+  <tr><th style="width:18%">Menace</th><th>Scénario d'attaque</th><th>Contre-mesure</th></tr>
+  <tr><td>Force brute</td><td>Essais répétés de mots de passe sur un compte</td><td>Verrouillage temporaire après plusieurs échecs, limitation de débit</td></tr>
+  <tr><td>Bourrage d'identifiants</td><td>Liste d'identifiants volés testée sur de nombreux comptes</td><td>Limitation de débit par IP et par compte, journalisation</td></tr>
+  <tr><td>Énumération de comptes</td><td>Distinguer un e-mail inconnu d'un mauvais mot de passe</td><td>Message d'erreur identique (401), calcul BCrypt factice pour un temps constant</td></tr>
+  <tr><td>Vol ou falsification de jeton</td><td>Jeton volé, modifié ou rejoué</td><td>Signature robuste, durée de vie courte, vérification de <code>exp</code>, <code>iss</code> et <code>aud</code>, rotation du jeton de rafraîchissement</td></tr>
+  <tr><td>Fuite d'information</td><td>Détails techniques dans les erreurs, mot de passe dans les logs</td><td>Messages génériques, journalisation sans secrets</td></tr>
+  <tr><td>Contournement de verrouillage</td><td>Poursuite des essais sur un compte verrouillé</td><td>Vérification du verrouillage avant la comparaison du mot de passe</td></tr>
+  <tr><td>Interception</td><td>Lecture du mot de passe ou du jeton en transit</td><td>HTTPS, cookie <code>HttpOnly</code> pour le jeton de rafraîchissement</td></tr>
+  <tr><td>Répudiation</td><td>Absence de trace des connexions</td><td>Journal d'audit des succès, échecs, verrouillages</td></tr>
+  <caption><b>Table 12</b> – Menaces et contre-mesures pour la connexion</caption>
+</table>
+
+<h2>3.5 Mesures de sécurité implémentées</h2>
+<table>
+  <tr><th style="width:26%">Mesure</th><th>Description</th></tr>
+  <tr><td>Validation des entrées</td><td>Format de l'e-mail et champs non vides validés côté front et côté serveur</td></tr>
+  <tr><td>Message générique</td><td>Même réponse 401 pour un e-mail inconnu et un mauvais mot de passe</td></tr>
+  <tr><td>Temps de réponse constant</td><td>Calcul BCrypt factice pour un utilisateur inexistant</td></tr>
+  <tr><td>Limitation de débit</td><td>Par adresse IP et par compte (Bucket4j)</td></tr>
+  <tr><td>Verrouillage de compte</td><td>Après 5 échecs (valeur configurable), verrouillage de 15 minutes</td></tr>
+  <tr><td>Jeton JWT</td><td>Secret lu dans l'environnement, durée de vie courte, algorithme imposé</td></tr>
+  <tr><td>Jeton de rafraîchissement</td><td>Cookie <code>HttpOnly</code>, rotation, détection de réutilisation</td></tr>
+  <tr><td>Contrôle d'accès par rôle</td><td>Redirection selon le rôle ; contrôle réel effectué côté serveur</td></tr>
+  <tr><td>Journalisation</td><td>Succès, échecs, verrouillages, avec identifiant de corrélation et sans mot de passe</td></tr>
+  <caption><b>Table 13</b> – Mesures de sécurité de la connexion</caption>
+</table>
+
+<h2>3.6 Correspondance avec les référentiels OWASP</h2>
+<table>
+  <tr><th style="width:28%">Référentiel</th><th>Risque couvert</th></tr>
+  <tr><td>OWASP Top 10:2025</td><td>A07 (défaillances d'authentification), A09 (journalisation et alertes), A02 (mauvaise configuration)</td></tr>
+  <tr><td>OWASP API Security Top 10</td><td>API2 (authentification défaillante), API4 (consommation de ressources non limitée)</td></tr>
+  <tr><td>OWASP Mobile Top 10</td><td>M1 (gestion des identifiants), M9 (stockage non sécurisé)</td></tr>
+  <caption><b>Table 14</b> – Correspondance avec les référentiels OWASP (connexion)</caption>
+</table>
+
+<h2>3.7 Tests de sécurité</h2>
+<table>
+  <tr><th>Test</th><th>Résultat attendu</th><th style="width:20%">Résultat obtenu</th></tr>
+  <tr><td>Connexion avec des identifiants valides</td><td>200, jeton et rôle</td><td>À compléter</td></tr>
+  <tr><td>Mot de passe incorrect</td><td>401 générique</td><td>À compléter</td></tr>
+  <tr><td>E-mail inconnu</td><td>401 identique au cas précédent</td><td>À compléter</td></tr>
+  <tr><td>Échecs répétés jusqu'au seuil</td><td>Compte verrouillé (423)</td><td>À compléter</td></tr>
+  <tr><td>Connexion pendant le verrouillage</td><td>423, même avec le bon mot de passe</td><td>À compléter</td></tr>
+  <tr><td>Compte désactivé</td><td>403</td><td>À compléter</td></tr>
+  <tr><td>Rafale de tentatives depuis une même IP</td><td>429 au-delà du seuil</td><td>À compléter</td></tr>
+  <tr><td>Jeton expiré, falsifié ou malformé sur une route protégée</td><td>401</td><td>À compléter</td></tr>
+  <tr><td>Absence de mot de passe dans les journaux</td><td>Aucune occurrence</td><td>À compléter</td></tr>
+  <caption><b>Table 15</b> – Tests de sécurité de la connexion</caption>
+</table>
+
+<h1>4 Preuves d'implémentation</h1>
+<p>Chaque mesure suit la chaîne : pratique de sécurité → outil → intégration dans la pipeline → détection → résultat → action corrective.</p>
+<table style="font-size:9pt">
+  <tr><th>Pratique</th><th>Outil</th><th>Intégration</th><th>Détection</th><th>Résultat</th><th>Correction</th></tr>
+  <tr><td>Tests de sécurité automatisés</td><td>JUnit, MockMvc</td><td>À compléter</td><td>À compléter</td><td>À compléter</td><td>À compléter</td></tr>
+  <tr><td>SAST</td><td>SonarQube</td><td>À compléter</td><td>À compléter</td><td>À compléter</td><td>À compléter</td></tr>
+  <tr><td>Analyse des dépendances</td><td>Dependency-Check</td><td>À compléter</td><td>À compléter</td><td>À compléter</td><td>À compléter</td></tr>
+  <tr><td>Détection de secrets</td><td>Gitleaks</td><td>À compléter</td><td>À compléter</td><td>À compléter</td><td>À compléter</td></tr>
+  <caption><b>Table 16</b> – Chaîne de preuve pour l'inscription et la connexion</caption>
+</table>
+<h3>Exemple de vulnérabilité détectée et corrigée</h3>
+<ul>
+  <li>Vulnérabilité détectée : à compléter ;</li>
+  <li>Outil de détection : à compléter ;</li>
+  <li>Correction appliquée : à compléter ;</li>
+  <li>Vérification après correction : à compléter.</li>
+</ul>
+
+<h2>5 Limites et perspectives</h2>
+<ul>
+  <li>La réponse <code>409</code> de l'inscription permet de deviner si un e-mail est déjà inscrit ; une réponse identique dans tous les cas, associée à la vérification par e-mail, éliminerait ce risque ;</li>
+  <li>Aucun CAPTCHA n'est prévu pour freiner la création automatisée de comptes ;</li>
+  <li>Le verrouillage temporaire peut être utilisé pour bloquer volontairement un compte ciblé (déni de service) ;</li>
+  <li>Perspectives : authentification multifacteur, CAPTCHA, contrôle des mots de passe contre les listes de mots de passe compromis, alertes sur les verrouillages en série.</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>L'inscription et la connexion reposent sur plusieurs protections complémentaires : validation stricte des entrées, politique de mot de passe fort, hachage BCrypt, rôle imposé par le serveur, unicité de l'e-mail garantie par transaction, messages d'erreur génériques, limitation de débit, verrouillage de compte et jetons à durée de vie courte. Associées à la journalisation et aux tests automatisés, ces mesures limitent les risques d'élévation de privilèges, de fuite d'information, de force brute et d'abus.</p>
+
+</body>
+</html>

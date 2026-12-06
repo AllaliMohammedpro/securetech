@@ -145,4 +145,63 @@ class AdminUserServiceTest {
         verify(refreshTokenRepository).revokeAllUserTokens("client-1");
         verify(auditLogRepository).recordEvent(eq("ADMIN_USER_STATUS_MODIFIED"), eq("client-1"), eq("admin-1"), any(), any());
     }
+
+    @Test
+    @DisplayName("[F1.6] deleteUser supprime un client, révoque ses sessions et journalise l'action")
+    void testDeleteClientSuccess() {
+        when(userRepository.findById("client-1")).thenReturn(Optional.of(clientUser));
+
+        adminUserService.deleteUser(adminCurrentUser, "client-1");
+
+        verify(userRepository).deleteAccount("client-1", "client@securetech.local");
+        verify(refreshTokenRepository).revokeAllUserTokens("client-1");
+        verify(auditLogRepository).recordEvent(eq("ADMIN_USER_DELETED"), eq("client-1"), eq("admin-1"), any(), any());
+    }
+
+    @Test
+    @DisplayName("[F1.6] deleteUser interdit à un administrateur de se supprimer lui-même")
+    void testDeleteSelfForbidden() {
+        assertThrows(BusinessRuleException.class, () -> adminUserService.deleteUser(adminCurrentUser, "admin-1"));
+
+        verify(userRepository, never()).deleteAccount(anyString(), anyString());
+    }
+
+    @Test
+    @DisplayName("[Règle Critique AppSec] deleteUser interdit la suppression du DERNIER administrateur actif")
+    void testDeleteLastAdminForbidden() {
+        UserDocument otherAdmin = new UserDocument("admin-2", "admin2@securetech.local", "hash", "Autre", "Admin", null,
+                "ROLE_ADMIN", "ACTIVE", 0, null, 1L, Timestamp.now(), Timestamp.now(), null);
+        when(userRepository.findById("admin-2")).thenReturn(Optional.of(otherAdmin));
+        when(userRepository.countActiveAdmins()).thenReturn(1L);
+
+        assertThrows(BusinessRuleException.class, () -> adminUserService.deleteUser(adminCurrentUser, "admin-2"));
+
+        verify(userRepository, never()).deleteAccount(anyString(), anyString());
+        verify(refreshTokenRepository, never()).revokeAllUserTokens(anyString());
+    }
+
+    @Test
+    @DisplayName("[F1.6] deleteUser autorise la suppression d'un administrateur s'il en reste un autre")
+    void testDeleteAdminWhenAnotherRemains() {
+        UserDocument otherAdmin = new UserDocument("admin-2", "admin2@securetech.local", "hash", "Autre", "Admin", null,
+                "ROLE_ADMIN", "ACTIVE", 0, null, 1L, Timestamp.now(), Timestamp.now(), null);
+        when(userRepository.findById("admin-2")).thenReturn(Optional.of(otherAdmin));
+        when(userRepository.countActiveAdmins()).thenReturn(2L);
+
+        adminUserService.deleteUser(adminCurrentUser, "admin-2");
+
+        verify(userRepository).deleteAccount("admin-2", "admin2@securetech.local");
+    }
+
+    @Test
+    @DisplayName("[F1.6] deleteUser renvoie une erreur si le compte est déjà supprimé")
+    void testDeleteAlreadyDeleted() {
+        clientUser.setStatus("DELETED");
+        when(userRepository.findById("client-1")).thenReturn(Optional.of(clientUser));
+
+        BusinessRuleException error = assertThrows(BusinessRuleException.class, () -> adminUserService.deleteUser(adminCurrentUser, "client-1"));
+
+        assertEquals(409, error.getStatus().value());
+        verify(userRepository, never()).deleteAccount(anyString(), anyString());
+    }
 }

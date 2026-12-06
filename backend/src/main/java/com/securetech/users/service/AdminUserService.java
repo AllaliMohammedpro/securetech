@@ -21,4 +21,7 @@ public interface AdminUserService {
     UserDto updateUserRole(CurrentUser adminUser, String targetUserId, AdminUpdateUserRoleRequest request);
 
     UserDto updateUserStatus(CurrentUser adminUser, String targetUserId, AdminUpdateUserStatusRequest request);
+
+    /** Supprime (anonymise) le compte d'un utilisateur ; interdit pour soi-même et pour le dernier administrateur. */
+    void deleteUser(CurrentUser adminUser, String targetUserId);
 }

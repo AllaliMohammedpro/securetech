@@ -1,16 +1,19 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { ShieldCheck, User, LogOut, Lock, LayoutDashboard, Menu, X } from 'lucide-react';
+import { LogOut, LayoutDashboard, Menu, X, ShoppingBag, ClipboardList } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useCart } from '../../context/CartContext';
 
 /**
- * En-tête de navigation — Style Sneat UI Dashboard.
- * - Fond blanc #ffffff avec ombre douce et bordure fine #d9dee3
- * - Logo violet Sneat
- * - Navigation avec indicateurs de statut
+ * En-tête de navigation officiel — Style Adidas Website.
+ * - Fond blanc #ffffff pur, bordure inférieure fine #ebedee
+ * - Logo noir majuscule SECURETECH
+ * - Navigation majuscule percutante
+ * - Panier et actions utilisateur nets et contrastés
  */
 export const Navbar = () => {
   const { user, isAuthenticated, logout, isAdmin } = useAuth();
+  const { cartCount } = useCart();
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -25,10 +28,9 @@ export const Navbar = () => {
 
   return (
     <header style={{
-      height: '68px',
-      borderBottom: '1px solid #d9dee3',
-      background: '#ffffff',
-      boxShadow: '0 2px 6px 0 rgba(67, 89, 113, 0.06)',
+      height: '72px',
+      borderBottom: '1px solid #ebedee',
+      backgroundColor: '#ffffff',
       position: 'sticky',
       top: 0,
       zIndex: 100,
@@ -40,68 +42,167 @@ export const Navbar = () => {
         alignItems: 'center',
         justifyContent: 'space-between',
         width: '100%',
-        maxWidth: '1240px',
-        padding: '0 20px'
+        maxWidth: '100%',
+        gap: '24px',
+        margin: '0 auto',
+        padding: '0 24px',
+        boxSizing: 'border-box'
       }}>
-        {/* Logo Sneat */}
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}>
+        {/* Logo Adidas Style SecureTech */}
+        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}>
+          {/* Badge 3 Rayures Minimaliste Noir */}
           <div style={{
-            width: '34px',
-            height: '34px',
-            borderRadius: '8px',
-            background: '#696cff',
             display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 2px 6px rgba(105, 108, 255, 0.4)',
-            transition: 'transform 0.2s ease',
+            alignItems: 'flex-end',
+            gap: '3px',
+            height: '24px'
           }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M12 2L3 7V12C3 17.5 6.8 22.1 12 23.5C17.2 22.1 21 17.5 21 12V7L12 2Z"
-                fill="#ffffff"
-                fillOpacity="0.25"
-              />
-              <path
-                d="M12 4.5L5 8.5V12C5 16.5 8 20.3 12 21.5C16 20.3 19 16.5 19 12V8.5L12 4.5Z"
-                stroke="#ffffff"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <div style={{ width: '4px', height: '14px', backgroundColor: '#000000', transform: 'skewX(-20deg)' }} />
+            <div style={{ width: '4px', height: '19px', backgroundColor: '#000000', transform: 'skewX(-20deg)' }} />
+            <div style={{ width: '4px', height: '24px', backgroundColor: '#000000', transform: 'skewX(-20deg)' }} />
           </div>
-          <div>
-            <span style={{ fontSize: '1.35rem', fontWeight: 700, color: '#566a7f', letterSpacing: '-0.02em' }}>
-              securetech
-            </span>
-          </div>
+
+          <span style={{
+            fontSize: '1.45rem',
+            fontWeight: 900,
+            color: '#000000',
+            letterSpacing: '-0.02em',
+            textTransform: 'uppercase'
+          }}>
+            SECURETECH
+          </span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav style={{ display: 'none', alignItems: 'center', gap: '22px' }} className="desktop-nav">
+        {/* Navigation Principale Desktop (Majuscule Adidas) */}
+        <nav style={{ display: 'none', alignItems: 'center', gap: '20px', whiteSpace: 'nowrap', flexShrink: 0 }} className="desktop-nav">
           <Link
             to="/"
             style={{
-              fontSize: '0.9rem',
-              fontWeight: 600,
-              color: isActive('/') ? '#696cff' : '#566a7f',
+              fontSize: '0.85rem',
+              fontWeight: 800,
+              letterSpacing: '1px',
+              textTransform: 'uppercase',
+              color: isActive('/') ? '#000000' : '#555555',
               textDecoration: 'none',
-              transition: 'color 0.2s'
+              borderBottom: isActive('/') ? '2px solid #000000' : '2px solid transparent',
+              padding: '6px 0',
+              transition: 'all 0.15s ease'
             }}
           >
-            Accueil
+            TOUT LE HIGH-TECH
           </Link>
-          <div className="sneat-badge sneat-badge-success" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#71dd37', display: 'inline-block' }} />
-            Zero-Trust Active
-          </div>
+          <Link
+            to="/?univers=smartphones"
+            style={{ fontSize: '0.85rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#555555', textDecoration: 'none' }}
+          >
+            SMARTPHONES
+          </Link>
+          <Link
+            to="/?univers=ordinateurs"
+            style={{ fontSize: '0.85rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#555555', textDecoration: 'none' }}
+          >
+            ORDINATEURS
+          </Link>
+          <Link
+            to="/?univers=imprimantes"
+            style={{ fontSize: '0.85rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#555555', textDecoration: 'none' }}
+          >
+            IMPRIMANTES
+          </Link>
         </nav>
 
-        {/* User Auth Section (Desktop) */}
-        <div style={{ display: 'none', alignItems: 'center', gap: '12px' }} className="desktop-nav">
+        {/* Utilitaires & Espace Utilisateur (Desktop) */}
+        <div style={{ display: 'none', alignItems: 'center', gap: '10px', whiteSpace: 'nowrap', flexShrink: 0 }} className="desktop-nav">
+          
+          {/* Bouton Panier avec Badge Numérique */}
+          {!isAdmin && (
+<Link
+            to="/cart"
+            aria-label={`Ouvrir le panier (${cartCount} articles)`}
+            style={{
+              position: 'relative',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '42px',
+              height: '42px',
+              backgroundColor: '#ffffff',
+              border: '1px solid #ebedee',
+              color: '#000000',
+              cursor: 'pointer',
+              transition: 'border-color 0.15s ease'
+            }}
+            title={`Panier (${cartCount} article${cartCount > 1 ? 's' : ''})`}
+          >
+            <ShoppingBag size={20} />
+            {cartCount > 0 && (
+              <span style={{
+                position: 'absolute',
+                top: '-6px',
+                right: '-6px',
+                backgroundColor: '#000000',
+                color: '#ffffff',
+                fontSize: '0.65rem',
+                fontWeight: 800,
+                minWidth: '18px',
+                height: '18px',
+                padding: '0 3px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderRadius: 0
+              }}>
+                {cartCount}
+              </span>
+            )}
+          </Link>
+)}
+
           {isAuthenticated ? (
             <>
+              <Link to="/orders" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#111', fontSize: '.72rem', fontWeight: 800, letterSpacing: '.8px', textDecoration: 'none' }}>
+                <ClipboardList size={16} /> MES COMMANDES
+              </Link>
+              {isAdmin && (
+                <Link
+                  to="/admin/products"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    padding: '8px 10px',
+                    fontSize: '0.75rem',
+                    fontWeight: 800,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    textDecoration: 'none',
+                    backgroundColor: '#ffffff',
+                    color: '#000000',
+                    border: '1px solid #000000'
+                  }}
+                >
+                  Produits
+                </Link>
+              )}
+              {isAdmin && (
+                <Link
+                  to="/admin/categories"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    padding: '8px 10px',
+                    fontSize: '0.75rem',
+                    fontWeight: 800,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    textDecoration: 'none',
+                    backgroundColor: '#ffffff',
+                    color: '#000000',
+                    border: '1px solid #000000'
+                  }}
+                >
+                  Catégories
+                </Link>
+              )}
               {isAdmin && (
                 <Link
                   to="/admin/users"
@@ -109,20 +210,22 @@ export const Navbar = () => {
                     display: 'flex',
                     alignItems: 'center',
                     gap: '6px',
-                    padding: '7px 14px',
-                    borderRadius: '6px',
-                    fontSize: '0.8125rem',
-                    fontWeight: 600,
+                    padding: '8px 10px',
+                    fontSize: '0.75rem',
+                    fontWeight: 800,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
                     textDecoration: 'none',
-                    background: isActive('/admin/users') ? 'rgba(105, 108, 255, 0.16)' : '#f5f5f9',
-                    color: '#696cff',
-                    border: '1px solid #d9dee3'
+                    backgroundColor: '#000000',
+                    color: '#ffffff',
+                    border: '1px solid #000000'
                   }}
                 >
-                  <LayoutDashboard size={15} />
-                  Admin Console
+                  <LayoutDashboard size={14} />
+                  Admin
                 </Link>
               )}
+
               <Link
                 to="/profile"
                 style={{
@@ -130,47 +233,36 @@ export const Navbar = () => {
                   alignItems: 'center',
                   gap: '8px',
                   textDecoration: 'none',
-                  padding: '4px 10px',
-                  borderRadius: '6px',
-                  background: isActive('/profile') ? 'rgba(105, 108, 255, 0.08)' : 'transparent',
-                  transition: 'background 0.2s'
+                  padding: '6px 12px',
+                  border: '1px solid #ebedee',
+                  color: '#000000'
                 }}
               >
                 <div style={{
-                  width: '34px',
-                  height: '34px',
-                  borderRadius: '50%',
-                  background: 'rgba(105, 108, 255, 0.12)',
-                  color: '#696cff',
-                  fontWeight: 700,
-                  fontSize: '0.85rem',
+                  width: '26px',
+                  height: '26px',
+                  backgroundColor: '#000000',
+                  color: '#ffffff',
+                  fontWeight: 800,
+                  fontSize: '0.75rem',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center'
                 }}>
                   {user?.firstName ? user.firstName.charAt(0).toUpperCase() : (user?.email?.charAt(0).toUpperCase() || 'U')}
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#566a7f' }}>
-                    {user?.firstName || user?.email?.split('@')[0]}
-                  </span>
-                  <span style={{
-                    fontSize: '0.7rem',
-                    fontWeight: 700,
-                    color: isAdmin ? '#ff3e1d' : '#71dd37'
-                  }}>
-                    {isAdmin ? 'ADMIN' : 'CLIENT'}
-                  </span>
-                </div>
+                <span style={{ fontSize: '0.78rem', fontWeight: 800, letterSpacing: '0.5px', textTransform: 'uppercase' }}>
+                  {user?.firstName || user?.email?.split('@')[0]}
+                </span>
               </Link>
+
               <button
                 onClick={handleLogout}
                 style={{
                   padding: '8px 12px',
-                  borderRadius: '6px',
-                  background: '#f5f5f9',
-                  border: '1px solid #d9dee3',
-                  color: '#ff3e1d',
+                  backgroundColor: '#ffffff',
+                  border: '1px solid #ebedee',
+                  color: '#000000',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
@@ -186,144 +278,222 @@ export const Navbar = () => {
               <Link
                 to="/login"
                 style={{
-                  padding: '7px 16px',
-                  borderRadius: '6px',
-                  background: '#f5f5f9',
-                  border: '1px solid #d9dee3',
-                  color: '#566a7f',
-                  fontWeight: 600,
                   fontSize: '0.8125rem',
+                  fontWeight: 800,
+                  letterSpacing: '1px',
+                  textTransform: 'uppercase',
+                  color: '#000000',
                   textDecoration: 'none',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px'
+                  padding: '8px 14px'
                 }}
               >
-                <Lock size={14} />
-                Sign In
+                Connexion
               </Link>
+
               <Link
                 to="/register"
                 style={{
-                  padding: '7px 18px',
-                  borderRadius: '6px',
-                  background: '#696cff',
+                  padding: '10px 18px',
+                  backgroundColor: '#000000',
                   color: '#ffffff',
-                  fontWeight: 600,
-                  fontSize: '0.8125rem',
+                  fontSize: '0.75rem',
+                  fontWeight: 800,
+                  letterSpacing: '1.5px',
+                  textTransform: 'uppercase',
                   textDecoration: 'none',
-                  boxShadow: '0 2px 4px rgba(105, 108, 255, 0.4)'
+                  border: '1px solid #000000'
                 }}
               >
-                Sign Up
+                Rejoindre le Club
               </Link>
             </>
           )}
         </div>
 
-        {/* Mobile Hamburger Button */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'transparent',
-            border: 'none',
-            color: '#566a7f',
-            cursor: 'pointer',
-            padding: '8px',
-          }}
-          className="mobile-toggle"
-          aria-label="Menu"
-        >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Section Mobile : Panier + Menu Hamburger */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }} className="mobile-toggle">
+          {!isAdmin && (
+<Link
+            to="/cart"
+            aria-label={`Ouvrir le panier (${cartCount} articles)`}
+            style={{
+              position: 'relative',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '38px',
+              height: '38px',
+              border: '1px solid #ebedee',
+              color: '#000000'
+            }}
+          >
+            <ShoppingBag size={18} />
+            {cartCount > 0 && (
+              <span style={{
+                position: 'absolute',
+                top: '-4px',
+                right: '-4px',
+                backgroundColor: '#000000',
+                color: '#ffffff',
+                fontSize: '0.65rem',
+                fontWeight: 800,
+                width: '18px',
+                height: '18px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+              }}>
+                {cartCount}
+              </span>
+            )}
+          </Link>
+)}
+
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: 'none',
+              border: 'none',
+              color: '#000000',
+              cursor: 'pointer',
+              padding: '6px',
+            }}
+            aria-label="Menu"
+          >
+            {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Menu Tiroir Mobile */}
       {mobileMenuOpen && (
         <div style={{
           position: 'fixed',
-          top: '68px',
+          top: '72px',
           left: 0,
           right: 0,
-          background: '#ffffff',
-          borderBottom: '1px solid #d9dee3',
-          boxShadow: '0 8px 16px rgba(0, 0, 0, 0.08)',
+          backgroundColor: '#ffffff',
+          borderBottom: '2px solid #000000',
+          boxShadow: '0 10px 30px rgba(0, 0, 0, 0.15)',
           padding: '24px 20px',
           display: 'flex',
           flexDirection: 'column',
-          gap: '14px',
+          gap: '16px',
           zIndex: 99
         }}>
           <Link
             to="/"
             onClick={() => setMobileMenuOpen(false)}
             style={{
-              padding: '8px 12px',
               fontSize: '0.95rem',
-              fontWeight: 600,
-              color: isActive('/') ? '#696cff' : '#566a7f',
+              fontWeight: 800,
+              letterSpacing: '1px',
+              textTransform: 'uppercase',
+              color: '#000000',
               textDecoration: 'none'
             }}
           >
-            Accueil
+            Accueil &bull; Tout le High-Tech
           </Link>
 
           {isAuthenticated ? (
             <>
+              {!isAdmin && (
+<Link
+                to="/cart"
+                onClick={() => setMobileMenuOpen(false)}
+                style={{ fontSize: '.95rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#000', textDecoration: 'none' }}
+              >
+                Mon panier ({cartCount})
+              </Link>
+)}
+              <Link
+                to="/orders"
+                onClick={() => setMobileMenuOpen(false)}
+                style={{ fontSize: '.95rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#000', textDecoration: 'none' }}
+              >
+                Mes commandes
+              </Link>
+              {isAdmin && (
+                <Link
+                  to="/admin/products"
+                  onClick={() => setMobileMenuOpen(false)}
+                  style={{
+                    fontSize: '0.95rem',
+                    fontWeight: 800,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    color: '#000000',
+                    textDecoration: 'none'
+                  }}
+                >
+                  Gestion des produits
+                </Link>
+              )}
+              {isAdmin && (
+                <Link
+                  to="/admin/categories"
+                  onClick={() => setMobileMenuOpen(false)}
+                  style={{
+                    fontSize: '0.95rem',
+                    fontWeight: 800,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    color: '#000000',
+                    textDecoration: 'none'
+                  }}
+                >
+                  Gestion des catégories
+                </Link>
+              )}
               {isAdmin && (
                 <Link
                   to="/admin/users"
                   onClick={() => setMobileMenuOpen(false)}
                   style={{
-                    padding: '8px 12px',
                     fontSize: '0.95rem',
-                    fontWeight: 600,
-                    color: isActive('/admin/users') ? '#696cff' : '#566a7f',
-                    textDecoration: 'none',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px'
+                    fontWeight: 800,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    color: '#000000',
+                    textDecoration: 'none'
                   }}
                 >
-                  <LayoutDashboard size={16} />
-                  Admin Console
+                  Console Administrateur
                 </Link>
               )}
               <Link
                 to="/profile"
                 onClick={() => setMobileMenuOpen(false)}
                 style={{
-                  padding: '8px 12px',
                   fontSize: '0.95rem',
-                  fontWeight: 600,
-                  color: isActive('/profile') ? '#696cff' : '#566a7f',
-                  textDecoration: 'none',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '10px'
+                  fontWeight: 800,
+                  letterSpacing: '1px',
+                  textTransform: 'uppercase',
+                  color: '#000000',
+                  textDecoration: 'none'
                 }}
               >
-                <User size={16} />
                 Mon Profil ({user?.email})
               </Link>
               <button
                 onClick={handleLogout}
                 style={{
-                  padding: '10px',
-                  borderRadius: '6px',
-                  background: 'rgba(255, 62, 29, 0.1)',
-                  color: '#ff3e1d',
-                  fontWeight: 600,
+                  padding: '12px',
+                  backgroundColor: '#000000',
+                  color: '#ffffff',
+                  fontWeight: 800,
+                  letterSpacing: '1.5px',
+                  textTransform: 'uppercase',
                   border: 'none',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  gap: '8px',
-                  marginTop: '6px'
+                  gap: '8px'
                 }}
               >
                 <LogOut size={16} />
@@ -331,38 +501,39 @@ export const Navbar = () => {
               </button>
             </>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '6px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <Link
                 to="/login"
                 onClick={() => setMobileMenuOpen(false)}
                 style={{
-                  padding: '10px',
-                  borderRadius: '6px',
-                  background: '#f5f5f9',
-                  border: '1px solid #d9dee3',
-                  color: '#566a7f',
-                  fontWeight: 600,
+                  padding: '12px',
+                  backgroundColor: '#ffffff',
+                  border: '1px solid #000000',
+                  color: '#000000',
+                  fontWeight: 800,
+                  letterSpacing: '1.5px',
+                  textTransform: 'uppercase',
                   textAlign: 'center',
                   textDecoration: 'none'
                 }}
               >
-                Sign In
+                Connexion
               </Link>
               <Link
                 to="/register"
                 onClick={() => setMobileMenuOpen(false)}
                 style={{
-                  padding: '10px',
-                  borderRadius: '6px',
-                  background: '#696cff',
+                  padding: '12px',
+                  backgroundColor: '#000000',
                   color: '#ffffff',
-                  fontWeight: 600,
+                  fontWeight: 800,
+                  letterSpacing: '1.5px',
+                  textTransform: 'uppercase',
                   textAlign: 'center',
-                  textDecoration: 'none',
-                  boxShadow: '0 2px 4px rgba(105, 108, 255, 0.4)'
+                  textDecoration: 'none'
                 }}
               >
-                Sign Up
+                Rejoindre le Club
               </Link>
             </div>
           )}

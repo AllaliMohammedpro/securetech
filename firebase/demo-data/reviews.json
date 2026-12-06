@@ -1,0 +1,2888 @@
+[
+ {
+  "id": "00a7f540590bf24077adbd649262500363d21531c92a7045063232353b1570e9",
+  "fields": {
+   "productId": {
+    "stringValue": "8310a927-1528-4d8a-a830-b7bbc9c01e6a"
+   },
+   "userId": {
+    "stringValue": "demo-client-8310a927-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très bon pour les présentations, simple à brancher."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-20T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-20T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "010d41ce746b439fbfefa7f8a61525b4c6772e16c87e7c2ab382a95d99da7419",
+  "fields": {
+   "productId": {
+    "stringValue": "63580f6e-50b6-47da-919e-4c6ed5bcd2f8"
+   },
+   "userId": {
+    "stringValue": "demo-client-63580f6e-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Recto-verso rapide et réservoirs faciles à remplir."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-27T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-27T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "065ad3007928b69b1ee72e788be968301e945f57396e715d730bb164f97ede2a",
+  "fields": {
+   "productId": {
+    "stringValue": "8618e18b-3010-40c8-8c42-431191fd4a26"
+   },
+   "userId": {
+    "stringValue": "demo-client-8618e18b-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Écran sublime, parfait pour dessiner avec l'Apple Pencil."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-01T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-01T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "07f9e69041cbf4110e88f35e868770530fa0d7a110044e9141fe1ec8291d8520",
+  "fields": {
+   "productId": {
+    "stringValue": "b29afd70-f927-4527-af63-0f523b99e4fb"
+   },
+   "userId": {
+    "stringValue": "demo-client-b29afd70-1"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Excellent rapport qualité-prix, l'appareil photo est top."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-13T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-13T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "0a2ec7aab3d81c60bfe01f388666e73865b865cdbb082a27ebf11103f507d878",
+  "fields": {
+   "productId": {
+    "stringValue": "b95a3406-b1c4-4405-99d6-e9c19ffa5037"
+   },
+   "userId": {
+    "stringValue": "demo-client-b95a3406-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Impression rapide et nette, installation en deux minutes."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-09T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-09T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "0b171d36ec3a0c3f06dd73d3cc07595f2953dd1cae05921ae80c61f6e939d3ef",
+  "fields": {
+   "productId": {
+    "stringValue": "4bd9fb4e-8d9a-4863-930d-5d9d842bc088"
+   },
+   "userId": {
+    "stringValue": "demo-client-4bd9fb4e-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Son riche, boîtier un peu épais."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-17T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-17T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "0be33307d9b7affb6428fb76864b778c894ebc3d78624a7db38f15447bdf2bdb",
+  "fields": {
+   "productId": {
+    "stringValue": "25bd66c1-3672-4ffe-a47e-006a6002dc03"
+   },
+   "userId": {
+    "stringValue": "demo-client-25bd66c1-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très bon écran de bureau, simple à installer."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-12T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-12T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "0c32af66af4ac8d55771e74a596195a89888e1093b76c118f35ea33ee759765a",
+  "fields": {
+   "productId": {
+    "stringValue": "fa6a2faa-f394-4a49-8330-fd19957076bf"
+   },
+   "userId": {
+    "stringValue": "demo-client-fa6a2faa-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Chargements instantanés et manette géniale."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-10T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-10T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "0c4a1a91f803e1ec0739c25eca0e59858541a3d133c8ab88c19db559c8decf66",
+  "fields": {
+   "productId": {
+    "stringValue": "f9da9978-45c0-440f-b44b-1a47ac23bb8a"
+   },
+   "userId": {
+    "stringValue": "demo-client-f9da9978-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Autofocus incroyable, parfait pour la photo et la vidéo."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-18T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-18T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "0d23c1ce0f31191fe44d44a2c8b559c0d20be18b9714264f6359123664611582",
+  "fields": {
+   "productId": {
+    "stringValue": "a046fd93-428c-4465-a78b-953dd2ec0be0"
+   },
+   "userId": {
+    "stringValue": "demo-client-a046fd93-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "L'écran AMOLED est magnifique pour les films et le travail."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-11T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-11T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "0d62d4d8d738bf32b34958f775676ee9b15c425b6443e5fbaedd9c29f016c645",
+  "fields": {
+   "productId": {
+    "stringValue": "bb2b3405-d959-4a99-b010-5701a0a047df"
+   },
+   "userId": {
+    "stringValue": "demo-client-bb2b3405-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "165 Hz très fluide pour un prix correct."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-18T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-18T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "10a49316bb41f391c3c8f113e39ac2f3cb996038aa7fd7e730baea2e7a5a698b",
+  "fields": {
+   "productId": {
+    "stringValue": "deaf485d-2f2d-458d-b3c2-3f5930b5eb7f"
+   },
+   "userId": {
+    "stringValue": "demo-client-deaf485d-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Très fluide et photos superbes, la batterie tient bien la journée."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-25T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-25T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "10be6458f0adf3873147ce9e22768749b3a741dd9fff9aecff241cc506d2846a",
+  "fields": {
+   "productId": {
+    "stringValue": "a157372c-cada-4b6f-a1d4-44929e0d4746"
+   },
+   "userId": {
+    "stringValue": "demo-client-a157372c-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très bien pour regarder des films le soir."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-15T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-15T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "1292d987b60e8ef31b562816a32868188ef9feb85db7554a313fe0034dd3cc69",
+  "fields": {
+   "productId": {
+    "stringValue": "6c00de9c-ca80-4b4a-84c4-36fee5d0313d"
+   },
+   "userId": {
+    "stringValue": "demo-client-6c00de9c-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Je joue sans aucun ralentissement, l'écran est très fluide."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-03T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-03T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "155c95b125cbdea8a67d30b8ba7abebab92e64415b48fbff2f1c0b34ab0273b9",
+  "fields": {
+   "productId": {
+    "stringValue": "cdb61432-4a11-40e9-a470-59d0cd288048"
+   },
+   "userId": {
+    "stringValue": "demo-client-cdb61432-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très bon prix pour une souris gaming."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-15T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-15T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "19508b082afaceb0c8e3e9b3ca5c30a60ab75dd67d5f4ec089f0c15401873f78",
+  "fields": {
+   "productId": {
+    "stringValue": "65ab99d8-a39a-46af-8f0b-73349e3eb939"
+   },
+   "userId": {
+    "stringValue": "demo-client-65ab99d8-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très puissante, un peu encombrante."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-13T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-13T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "1d59bd650121ad73783948334e8d4a22ee8f990b311d624c808a0b2df0297b6e",
+  "fields": {
+   "productId": {
+    "stringValue": "7e193e33-85d0-4905-b7a9-07212957d89b"
+   },
+   "userId": {
+    "stringValue": "demo-client-7e193e33-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Le meilleur clavier du marché et très léger."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-02T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-02T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "1d7817ad03f8ea466a73609430c1d03a889afbf7f6ca9dad090783c5f45c21aa",
+  "fields": {
+   "productId": {
+    "stringValue": "8fc8c392-61dc-451c-b6ce-256aac5359b1"
+   },
+   "userId": {
+    "stringValue": "demo-client-8fc8c392-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Son très équilibré et connexion instantanée avec mon téléphone."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-16T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-16T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "20405705addc553008408ff840ed86726b38e50fe63be9e563999906dbc1acb7",
+  "fields": {
+   "productId": {
+    "stringValue": "65ab99d8-a39a-46af-8f0b-73349e3eb939"
+   },
+   "userId": {
+    "stringValue": "demo-client-65ab99d8-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Écran immense, idéal pour les séries et le travail."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-13T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-13T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "206aad120ec299a42cd40a3d9c200e231beca9af183948f17346d421103ec4e6",
+  "fields": {
+   "productId": {
+    "stringValue": "858c08e8-787e-4198-a2fa-6405c684258d"
+   },
+   "userId": {
+    "stringValue": "demo-client-858c08e8-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Idéal pour débuter, les photos sont superbes."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-27T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-27T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "2193bbb3d32ce896ee3c3c651f00f0035b8626efab1ce5921759adb8ce6b8c2b",
+  "fields": {
+   "productId": {
+    "stringValue": "17f691dd-272e-41cd-8192-a8c08535605b"
+   },
+   "userId": {
+    "stringValue": "demo-client-17f691dd-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Son très équilibré et casque confortable toute la journée."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-17T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-17T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "2365f8d03d142fc22dbb044221e5ca8442aee7a5dff9e8514d86248329faf7b9",
+  "fields": {
+   "productId": {
+    "stringValue": "7055171b-7687-4c97-90b1-decb9f657775"
+   },
+   "userId": {
+    "stringValue": "demo-client-7055171b-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très bon compact, la batterie est un peu juste."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-18T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-18T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "292ce62a0613f0a84f29fc60c3b8d6db06e552cbe136905e2960ee8de6aa5398",
+  "fields": {
+   "productId": {
+    "stringValue": "ac44b1e4-d8b7-4b0d-8bfb-7eb30566df2f"
+   },
+   "userId": {
+    "stringValue": "demo-client-ac44b1e4-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très lumineux, un peu bruyant en mode haute luminosité."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-03T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-03T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "2952e28b6a1ec72b22cc506136d821b2f15314618c73627506f93451859b5e53",
+  "fields": {
+   "productId": {
+    "stringValue": "cc80d3ba-945d-43ce-8fab-44e08aff29ba"
+   },
+   "userId": {
+    "stringValue": "demo-client-cc80d3ba-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Qualité d'image superbe même en basse lumière."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-09-30T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-09-30T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "2c509186e99ee031b97a5f5a1070630e9227951617821f637484161ddc07f7f2",
+  "fields": {
+   "productId": {
+    "stringValue": "deaf485d-2f2d-458d-b3c2-3f5930b5eb7f"
+   },
+   "userId": {
+    "stringValue": "demo-client-deaf485d-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Excellent téléphone, la charge pourrait être plus rapide."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-09-28T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-09-28T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "31c9c9f16c9d2737fd8b9d565d6288a0991112ec61589a3760d2555e12885285",
+  "fields": {
+   "productId": {
+    "stringValue": "cc495882-cdc4-4467-8341-6dba97233d1d"
+   },
+   "userId": {
+    "stringValue": "demo-client-cc495882-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très bon casque pour le prix."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-02T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-02T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "33a6cc7496b7297c2d63674d893e7787af7dd7a3e264ebe892b6c94680e8e3e5",
+  "fields": {
+   "productId": {
+    "stringValue": "15aba5a2-3a62-4a9e-93bb-b750e3f0798f"
+   },
+   "userId": {
+    "stringValue": "demo-client-15aba5a2-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Rapide pour la bureautique et les études."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-13T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-13T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "33cabe68f841d430a8e0868eb18a2b3d5c4eadd1c42ebcca8e33e266f98b1139",
+  "fields": {
+   "productId": {
+    "stringValue": "ad7c44a0-21b3-4e12-954e-d92059e470d5"
+   },
+   "userId": {
+    "stringValue": "demo-client-ad7c44a0-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Son excellent, le prix reste élevé."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-25T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-25T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "36cfba064dfd8ddf3aaa934b59edb8132500e50d1e1df394bc7d488e2ee7c21b",
+  "fields": {
+   "productId": {
+    "stringValue": "5c3a8037-fbae-4698-9fd9-a65c4440b492"
+   },
+   "userId": {
+    "stringValue": "demo-client-5c3a8037-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Portraits magnifiques pour un prix très raisonnable."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-19T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-19T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "3816cd75e90a1d50f38cf4a41a621d5436b435833a7b7a199aec4883d2be5ae1",
+  "fields": {
+   "productId": {
+    "stringValue": "2e8c25e0-f1fe-4503-849e-c4eaf0a18072"
+   },
+   "userId": {
+    "stringValue": "demo-client-2e8c25e0-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Écran magnifique et photos très naturelles."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-21T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-21T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "3a5ebf86093c15b048d2bd1b8d2dba939d1cb1f18c92b62e9ddcc2de1e313550",
+  "fields": {
+   "productId": {
+    "stringValue": "7e193e33-85d0-4905-b7a9-07212957d89b"
+   },
+   "userId": {
+    "stringValue": "demo-client-7e193e33-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Robuste et élégant, je l'emmène partout."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-09-27T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-09-27T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "3b9ab70cd05387f94ed525481fe42a83b5d4c6425748444cad3975f8fca32505",
+  "fields": {
+   "productId": {
+    "stringValue": "2f2b5eed-0d07-470c-b743-773cd8551096"
+   },
+   "userId": {
+    "stringValue": "demo-client-2f2b5eed-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très innovant, un peu épais une fois plié."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-09-29T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-09-29T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "3d5b0159863acca3729da188520c5994378498c37d8aa8dc6f02ca81f3b87a76",
+  "fields": {
+   "productId": {
+    "stringValue": "e235b942-2989-4424-8652-6d263a76a045"
+   },
+   "userId": {
+    "stringValue": "demo-client-e235b942-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Une vraie bête de course pour le montage vidéo, aucune latence."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-19T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-19T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "3eeb736a503a84e8f06ec81c06dc0e1bb3a488beb47a2a924e8c27509cd4ca8f",
+  "fields": {
+   "productId": {
+    "stringValue": "a157372c-cada-4b6f-a1d4-44929e0d4746"
+   },
+   "userId": {
+    "stringValue": "demo-client-a157372c-1"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Bonne image Full HD pour le prix, facile à utiliser."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-07T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-07T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "41d439b6fa1d691b26dba4cc6d886770feb1c6598472e8099bd894cf6358073e",
+  "fields": {
+   "productId": {
+    "stringValue": "2a37202b-1ecf-4e22-bfe4-8ea49908b4f2"
+   },
+   "userId": {
+    "stringValue": "demo-client-2a37202b-1"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très bon écran de bureau, pied bien réglable."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-08T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-08T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "44323da9acae05103d6b78a1234a94111e4b01f418f8f15052df5ed8ec7fb140",
+  "fields": {
+   "productId": {
+    "stringValue": "947c31c2-d1d5-4dd8-a6cd-63e2de1b15ee"
+   },
+   "userId": {
+    "stringValue": "demo-client-947c31c2-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "S'intègre parfaitement avec ma maison connectée."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-11T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-11T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "457f1d384d062d5e000b60b139cb8e7b5b564d95045dee217a5dad227f170b27",
+  "fields": {
+   "productId": {
+    "stringValue": "ddc7370a-e956-4415-af4f-288657b1345b"
+   },
+   "userId": {
+    "stringValue": "demo-client-ddc7370a-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Bonne qualité d'impression pour la maison."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-14T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-14T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "45bc76df684de1404f725a88fa591594e3dab88df541ecd8a599c79da4ce061f",
+  "fields": {
+   "productId": {
+    "stringValue": "1f09c402-ac21-46d2-9e76-be627b83d0fa"
+   },
+   "userId": {
+    "stringValue": "demo-client-1f09c402-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Ultra léger, je l'emmène partout sans le sentir."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-14T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-14T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "4705913fe3902c5a5d3e84675c3996dce57d0eb566bc49411ad1c881411f9c62",
+  "fields": {
+   "productId": {
+    "stringValue": "b29afd70-f927-4527-af63-0f523b99e4fb"
+   },
+   "userId": {
+    "stringValue": "demo-client-b29afd70-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Parfait pour mon usage quotidien, très fluide."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-14T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-14T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "495c1f0bdffcc246a5c2fe055cb8b8c71332b23affae9369e7d3d948f5969303",
+  "fields": {
+   "productId": {
+    "stringValue": "17f691dd-272e-41cd-8192-a8c08535605b"
+   },
+   "userId": {
+    "stringValue": "demo-client-17f691dd-3"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Excellent mais ne se plie pas."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-18T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-18T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "4b931da0336dc25aef80041735e64f3f798fc927ff89e2ba83d68f6da08a1f53",
+  "fields": {
+   "productId": {
+    "stringValue": "5c3a8037-fbae-4698-9fd9-a65c4440b492"
+   },
+   "userId": {
+    "stringValue": "demo-client-5c3a8037-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Léger et très net dès la pleine ouverture."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-15T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-15T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "50bf45885d7caaf51259488b349d418bb04cd7741e6fda84d73d6d0f856b010f",
+  "fields": {
+   "productId": {
+    "stringValue": "2a37202b-1ecf-4e22-bfe4-8ea49908b4f2"
+   },
+   "userId": {
+    "stringValue": "demo-client-2a37202b-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Rapport qualité-prix imbattable."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-20T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-20T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "52b77afa498bef4647e28c10b7456777cb3005bbd07e1035b91c29c3b3710d7c",
+  "fields": {
+   "productId": {
+    "stringValue": "25d0e910-7b3e-4048-ae20-b0406c176578"
+   },
+   "userId": {
+    "stringValue": "demo-client-25d0e910-3"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très bon, un peu limité en ports."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-04T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-04T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "554fe76c329a454dc5659739e99078bd122ab08f7657a8224add2f5323c92d7c",
+  "fields": {
+   "productId": {
+    "stringValue": "ab9f7810-1ea8-4a42-95e5-07a50d26682c"
+   },
+   "userId": {
+    "stringValue": "demo-client-ab9f7810-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Couleurs fidèles, parfait pour la retouche photo."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-28T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-28T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "565d813afb97392c4526cd03b3bdd823d5a77bb837c199f977e30be25563b7fc",
+  "fields": {
+   "productId": {
+    "stringValue": "0c6d9d7a-1ec3-4a86-b99c-8fe248b81947"
+   },
+   "userId": {
+    "stringValue": "demo-client-0c6d9d7a-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très bon casque, un peu lourd à la longue."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-19T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-19T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "58937c72bf875e4ab4c5d125d58113e791bcd7eb77c5ab530b1282e9b914210c",
+  "fields": {
+   "productId": {
+    "stringValue": "d3797f8c-d3f8-4d2a-8e8f-8c618176c2c4"
+   },
+   "userId": {
+    "stringValue": "demo-client-d3797f8c-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Beau design et écran superbe."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-25T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-25T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "5fa2eb9c568664fe89f47219807e0c2f7c71af4f38d04eadd9dc9b3df5665505",
+  "fields": {
+   "productId": {
+    "stringValue": "ecd7b525-f6dc-4056-9d8e-b9ba50198590"
+   },
+   "userId": {
+    "stringValue": "demo-client-ecd7b525-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Puissant et élégant, les ventilateurs se font entendre en charge."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-19T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-19T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "5ffa16411562abc99f15929abf356b06314be1031334b2f807f42a6178860ed2",
+  "fields": {
+   "productId": {
+    "stringValue": "ad7c44a0-21b3-4e12-954e-d92059e470d5"
+   },
+   "userId": {
+    "stringValue": "demo-client-ad7c44a0-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "La réduction de bruit est impressionnante, très confortables."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-24T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-24T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "64411745ad039a9d14f54cd9cc59c981995f05ee806785d28171fc52dca9bc91",
+  "fields": {
+   "productId": {
+    "stringValue": "fa6a2faa-f394-4a49-8330-fd19957076bf"
+   },
+   "userId": {
+    "stringValue": "demo-client-fa6a2faa-3"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très bien mais manque un peu de stockage."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-16T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-16T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "65ad60bbfbdd79b8719c23b6cc6dda54704a646117e28b122e6f9e56a2494744",
+  "fields": {
+   "productId": {
+    "stringValue": "ce528eb6-756e-43f3-a4d2-fb19198ad212"
+   },
+   "userId": {
+    "stringValue": "demo-client-ce528eb6-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Photos magnifiques et batterie qui tient toute la journée. Je recommande."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-02T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-02T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "6690f89bc2a414e90df8ccfb1c4f54e44b2e616a2aae25b3bace529c6f7ae1d5",
+  "fields": {
+   "productId": {
+    "stringValue": "8310a927-1528-4d8a-a830-b7bbc9c01e6a"
+   },
+   "userId": {
+    "stringValue": "demo-client-8310a927-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Image lumineuse même avec la lumière du jour."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-19T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-19T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "674a1dc282ec2385dbbde37a93fdc9b00c5a8f738793604237393c932b4306ad",
+  "fields": {
+   "productId": {
+    "stringValue": "ab9f7810-1ea8-4a42-95e5-07a50d26682c"
+   },
+   "userId": {
+    "stringValue": "demo-client-ab9f7810-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Le hub USB-C simplifie tout mon bureau."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-19T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-19T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "67d258d1df9966ed015ded10295b19b2104f5b91d99b601260b1b5d0f18c1b47",
+  "fields": {
+   "productId": {
+    "stringValue": "15aba5a2-3a62-4a9e-93bb-b750e3f0798f"
+   },
+   "userId": {
+    "stringValue": "demo-client-15aba5a2-1"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très bon rapport qualité-prix, l'écran est agréable."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-09T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-09T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "6e7162f9f11722008aaa3884fb1efaa7903450ec167b3d967924f6208e32255d",
+  "fields": {
+   "productId": {
+    "stringValue": "8fc8c392-61dc-451c-b6ce-256aac5359b1"
+   },
+   "userId": {
+    "stringValue": "demo-client-8fc8c392-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très bons écouteurs, le boîtier est un peu grand."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-10T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-10T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "70e3b24bae7368f26634486961b9624fabc816d226548ab0d8adc45e56d068c1",
+  "fields": {
+   "productId": {
+    "stringValue": "21701b63-0839-458d-8b0c-06421bec560c"
+   },
+   "userId": {
+    "stringValue": "demo-client-21701b63-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Très réactif, les mises à jour sont garanties longtemps."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-23T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-23T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "70f001b1c655730ef8749261d99193cdfb5e623053e7a1b9810a13ac1b5f632c",
+  "fields": {
+   "productId": {
+    "stringValue": "2d1ecc36-210f-41f8-963d-3abf6aa5ee83"
+   },
+   "userId": {
+    "stringValue": "demo-client-2d1ecc36-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Bonne qualité d'impression, un peu volumineuse."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-26T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-26T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "71f3b6d71fa5d4e50b923d07b1fc90b51c1474d38724b7ee1189bb2494b4fb70",
+  "fields": {
+   "productId": {
+    "stringValue": "a7516634-3a80-4157-8d6b-ffd99d76cbe1"
+   },
+   "userId": {
+    "stringValue": "demo-client-a7516634-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Confortable toute la journée, bon son."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-19T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-19T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "7589c6dd3b2c54c28ed7bac02567cf3924b87c5f39b4cafefa7f3686d3cbb112",
+  "fields": {
+   "productId": {
+    "stringValue": "ddc7370a-e956-4415-af4f-288657b1345b"
+   },
+   "userId": {
+    "stringValue": "demo-client-ddc7370a-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Je n'achète presque plus d'encre, très économique."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-12T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-12T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "7661c5434f19cc29aca5dbc5e2d6206bf025088c8411c0b6d832fec73bc4f99f",
+  "fields": {
+   "productId": {
+    "stringValue": "a046fd93-428c-4465-a78b-953dd2ec0be0"
+   },
+   "userId": {
+    "stringValue": "demo-client-a046fd93-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Léger et rapide, l'autonomie est correcte."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-02T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-02T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "78e21598ebddfa9391be6a92956a82ef6b708e0b9850125017d2d417cbb80571",
+  "fields": {
+   "productId": {
+    "stringValue": "cc80d3ba-945d-43ce-8fab-44e08aff29ba"
+   },
+   "userId": {
+    "stringValue": "demo-client-cc80d3ba-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Autofocus phénoménal, parfait pour la photo de sport."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-22T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-22T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "7ab8a756d37aa77a82c35000c8a104c18ccea29edb2fff041a6f0f863d46e36f",
+  "fields": {
+   "productId": {
+    "stringValue": "b2aa3c74-57e6-411f-b6c2-50c20d825850"
+   },
+   "userId": {
+    "stringValue": "demo-client-b2aa3c74-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "L'écran est splendide et le S-Pen très pratique au travail."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-12T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-12T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "7bf2761d6b91b61cfceb3a6713e231d22d170f631202fe23695c1ce1ec6408af",
+  "fields": {
+   "productId": {
+    "stringValue": "25d0e910-7b3e-4048-ae20-b0406c176578"
+   },
+   "userId": {
+    "stringValue": "demo-client-25d0e910-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "L'autonomie est incroyable, je ne cherche plus de prise."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-09-29T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-09-29T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "7c5a8aa1b06fec2aaaeaca3aa36054e02fa2a539fd35cde5d41a9d07fb07a8b6",
+  "fields": {
+   "productId": {
+    "stringValue": "8618e18b-3010-40c8-8c42-431191fd4a26"
+   },
+   "userId": {
+    "stringValue": "demo-client-8618e18b-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Fin, léger et très rapide."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-17T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-17T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "80cda3e8d72149cb9d48777ac6e2008a6e947b38dc84542a0932dbb6aed876fb",
+  "fields": {
+   "productId": {
+    "stringValue": "25bd66c1-3672-4ffe-a47e-006a6002dc03"
+   },
+   "userId": {
+    "stringValue": "demo-client-25bd66c1-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Image nette et couleurs fidèles pour le prix."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-14T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-14T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "81b657b56d6d21d4123137ffa5589fafaa9f10a613481add6b3f7dab333ff6a2",
+  "fields": {
+   "productId": {
+    "stringValue": "48237fa0-f8f0-4d09-b6b6-b526759fcaca"
+   },
+   "userId": {
+    "stringValue": "demo-client-48237fa0-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Écran plus grand et suivi sportif très précis."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-15T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-15T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "8a2695a77cddb0e5ad35a4e74ca20833217f5be8452d062258c2e436444e3aef",
+  "fields": {
+   "productId": {
+    "stringValue": "d076ca4d-0e2b-4daf-a157-3d2662798947"
+   },
+   "userId": {
+    "stringValue": "demo-client-d076ca4d-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Fluidité exceptionnelle, un vrai plaisir."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-19T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-19T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "8ccc094dd31a4c5dc97946891135278d1c643ca1da40cecea03e21330332794e",
+  "fields": {
+   "productId": {
+    "stringValue": "99c7cf90-07e1-40fb-8f24-863ba9660c70"
+   },
+   "userId": {
+    "stringValue": "demo-client-99c7cf90-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Autonomie excellente avec le boîtier."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-16T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-16T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "8d128d52329c231f50528508338ed51c4db71410098d8e7988f217024ca53498",
+  "fields": {
+   "productId": {
+    "stringValue": "25d0e910-7b3e-4048-ae20-b0406c176578"
+   },
+   "userId": {
+    "stringValue": "demo-client-25d0e910-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Silencieux, léger et rapide, parfait pour mes cours."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-18T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-18T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "8f56e9fde09dac6c6b0d1c766115bf20642ce9ab4c4f50973bc8ef9b45bdd3d3",
+  "fields": {
+   "productId": {
+    "stringValue": "a7516634-3a80-4157-8d6b-ffd99d76cbe1"
+   },
+   "userId": {
+    "stringValue": "demo-client-a7516634-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Parfait pour les visioconférences, le micro est très clair."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-17T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-17T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "8f9beb06909bb5c05b3edb1bb2671951ce87e18250aafa90112e898b6bd07c7d",
+  "fields": {
+   "productId": {
+    "stringValue": "1df7afc5-714a-4f38-98ab-f85ba78d0d94"
+   },
+   "userId": {
+    "stringValue": "demo-client-1df7afc5-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Meilleur appareil photo que j'ai eu, Android très propre."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-18T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-18T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "9227e864b7eeafc05821e87e50aebfb4943dbec7a6fa8feca4e759a68fd5a998",
+  "fields": {
+   "productId": {
+    "stringValue": "e235b942-2989-4424-8652-6d263a76a045"
+   },
+   "userId": {
+    "stringValue": "demo-client-e235b942-3"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Parfait mais très cher."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-30T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-30T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "96817e05573e0c825abae3068f1050c9950cd9c8efe25f4eb06ef5886cc3db6a",
+  "fields": {
+   "productId": {
+    "stringValue": "4da6fbcc-c124-4aa3-bdd0-aace14f9bd3a"
+   },
+   "userId": {
+    "stringValue": "demo-client-4da6fbcc-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Son clair et étanche, parfaite pour la plage."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-16T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-16T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "9b05c8c6dc00cb7aa64c47880251af8a01533d4e62080ef8e9187223e32622fa",
+  "fields": {
+   "productId": {
+    "stringValue": "2f2b5eed-0d07-470c-b743-773cd8551096"
+   },
+   "userId": {
+    "stringValue": "demo-client-2f2b5eed-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Un vrai mini-ordinateur dans la poche, l'écran pliant est bluffant."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-21T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-21T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "9d819a003ea86eb9c24b080b3c6a75a8e011eb3ab89198e562048f1eef3c1e06",
+  "fields": {
+   "productId": {
+    "stringValue": "925663ac-61f2-4b49-b195-38a4c232be64"
+   },
+   "userId": {
+    "stringValue": "demo-client-925663ac-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Impression très rapide et fiable depuis des mois."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-12T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-12T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "9dab7fce5661d96947aa705ea9e909375eabc0dd40c6afe6e319f5f1f2c02ed6",
+  "fields": {
+   "productId": {
+    "stringValue": "ce528eb6-756e-43f3-a4d2-fb19198ad212"
+   },
+   "userId": {
+    "stringValue": "demo-client-ce528eb6-3"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Excellent téléphone, un peu cher mais la qualité est là."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-28T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-28T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "a4a43c4b09b16f1cda9bd02b59d3469ef357692ebf09199f3502db584278f5d7",
+  "fields": {
+   "productId": {
+    "stringValue": "074839b7-b6f8-4bf3-b9e6-9707c89457c2"
+   },
+   "userId": {
+    "stringValue": "demo-client-074839b7-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Un grand écran de cinéma dans le salon, image superbe."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-10T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-10T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "a83d1a6c5b0c65083984b779335b469131f64cec9fa559299361235174788454",
+  "fields": {
+   "productId": {
+    "stringValue": "4da6fbcc-c124-4aa3-bdd0-aace14f9bd3a"
+   },
+   "userId": {
+    "stringValue": "demo-client-4da6fbcc-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Petite mais puissante, je l'emmène partout."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-25T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-25T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "ad2cb62e60af88bcdc5612824a2aa6f4f79d802bf266624c2001447b61ccf8b6",
+  "fields": {
+   "productId": {
+    "stringValue": "b95a3406-b1c4-4405-99d6-e9c19ffa5037"
+   },
+   "userId": {
+    "stringValue": "demo-client-b95a3406-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très fiable pour le bureau, toners un peu chers."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-20T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-20T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "ad96cec0e9a3cf9f0b4037169ab762b7a54402fee40390581fb518fc51d10f60",
+  "fields": {
+   "productId": {
+    "stringValue": "1df7afc5-714a-4f38-98ab-f85ba78d0d94"
+   },
+   "userId": {
+    "stringValue": "demo-client-1df7afc5-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très bon rapport qualité-prix pour un haut de gamme."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-01T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-01T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "b57d9bc0b5164b4f6f4f44ff5b924609521036f896c04e382a0df29fe9bc295e",
+  "fields": {
+   "productId": {
+    "stringValue": "48237fa0-f8f0-4d09-b6b6-b526759fcaca"
+   },
+   "userId": {
+    "stringValue": "demo-client-48237fa0-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très complète, il faut la charger tous les jours."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-08T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-08T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "b61e674d32126715d999a56ab2e7a86891bf8e269f82e43e4c1ed60b9a360857",
+  "fields": {
+   "productId": {
+    "stringValue": "8fbc81bf-a5eb-4988-9cd2-c154a9f68516"
+   },
+   "userId": {
+    "stringValue": "demo-client-8fbc81bf-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très bonne machine d'entreprise, un peu chère."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-25T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-25T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "b9774a4c6ffd29d4acd06d0927cacc2608889c4eb9e1bf45b2b47a969ef242ba",
+  "fields": {
+   "productId": {
+    "stringValue": "17f691dd-272e-41cd-8192-a8c08535605b"
+   },
+   "userId": {
+    "stringValue": "demo-client-17f691dd-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "La réduction de bruit est bluffante dans les transports."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-07T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-07T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "bdeae86a38543d863e2f7d44f433bed11c81f64adf2112740140f06d9ae115e7",
+  "fields": {
+   "productId": {
+    "stringValue": "99c7cf90-07e1-40fb-8f24-863ba9660c70"
+   },
+   "userId": {
+    "stringValue": "demo-client-99c7cf90-1"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Réduction de bruit efficace et très confortables."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-17T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-17T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "c848f9baae89c12ad4597259f4ce852f438eec53208a2577fcdd53adad3cd0d6",
+  "fields": {
+   "productId": {
+    "stringValue": "6c00de9c-ca80-4b4a-84c4-36fee5d0313d"
+   },
+   "userId": {
+    "stringValue": "demo-client-6c00de9c-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Puissant mais assez bruyant en charge."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-13T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-13T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "cb5e357c81b89118a08bd52202827d5c32adb44e2ff85e0d1e0a6b51a72215d7",
+  "fields": {
+   "productId": {
+    "stringValue": "ce528eb6-756e-43f3-a4d2-fb19198ad212"
+   },
+   "userId": {
+    "stringValue": "demo-client-ce528eb6-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Très fluide, le titane est agréable en main."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-13T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-13T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "ce38776ba4de090116d977d4a87a4daa0a8ed7a697f4cc439b51e2a2548bcba9",
+  "fields": {
+   "productId": {
+    "stringValue": "fa6a2faa-f394-4a49-8330-fd19957076bf"
+   },
+   "userId": {
+    "stringValue": "demo-client-fa6a2faa-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Graphismes superbes, console silencieuse."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-11T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-11T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "d16c400ff330c1e41d1ca1f4b229376f8e3b9ef67f857936d4c05b4b60ff96e9",
+  "fields": {
+   "productId": {
+    "stringValue": "925663ac-61f2-4b49-b195-38a4c232be64"
+   },
+   "userId": {
+    "stringValue": "demo-client-925663ac-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Parfaite pour le bureau, toners un peu chers."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-06T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-06T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "d35c3bc4ac07c04d1d006e9bede1215bd7fe05215643ee816a1e2eaeb6961a48",
+  "fields": {
+   "productId": {
+    "stringValue": "d3797f8c-d3f8-4d2a-8e8f-8c618176c2c4"
+   },
+   "userId": {
+    "stringValue": "demo-client-d3797f8c-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Très polyvalent, je l'utilise en tablette pour prendre des notes."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-28T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-28T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "d39a979e468d87994e4514e0cdc7a52ba5b79aa29561e516bccffddd93f70e06",
+  "fields": {
+   "productId": {
+    "stringValue": "cc495882-cdc4-4467-8341-6dba97233d1d"
+   },
+   "userId": {
+    "stringValue": "demo-client-cc495882-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Très léger et confortable, la réduction de bruit est efficace."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-24T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-24T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "d405e9fddb4abe3ba848c921c78e66049b5fd1d76829e7aa4954f2b3c4cfbe66",
+  "fields": {
+   "productId": {
+    "stringValue": "2e8c25e0-f1fe-4503-849e-c4eaf0a18072"
+   },
+   "userId": {
+    "stringValue": "demo-client-2e8c25e0-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Excellent pour la photo, un peu cher."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-04T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-04T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "d42eab3ec8620cc71def9840c6e186451bd4ae4fb1157e121f9e0745bb041d47",
+  "fields": {
+   "productId": {
+    "stringValue": "4bd9fb4e-8d9a-4863-930d-5d9d842bc088"
+   },
+   "userId": {
+    "stringValue": "demo-client-4bd9fb4e-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Meilleurs écouteurs que j'ai testés pour la réduction de bruit."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-16T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-16T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "d8ecd9ea57f88d5248d18fecd126e034d5752fb13d38219496e71fe3d97e87c4",
+  "fields": {
+   "productId": {
+    "stringValue": "cdb61432-4a11-40e9-a470-59d0cd288048"
+   },
+   "userId": {
+    "stringValue": "demo-client-cdb61432-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Précise et confortable, parfaite pour les jeux."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-20T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-20T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "df4a7896f40f80e3ef0535e8131103bacef3b412f655aaa0c10ae12b76223614",
+  "fields": {
+   "productId": {
+    "stringValue": "858c08e8-787e-4198-a2fa-6405c684258d"
+   },
+   "userId": {
+    "stringValue": "demo-client-858c08e8-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Compact et facile à prendre en main."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-13T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-13T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "e0f04807c5e09c40f2b0b0d445d4a6e51112fde7c421a95a35cf631cc009a021",
+  "fields": {
+   "productId": {
+    "stringValue": "8fbc81bf-a5eb-4988-9cd2-c154a9f68516"
+   },
+   "userId": {
+    "stringValue": "demo-client-8fbc81bf-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Solide et rapide, idéal pour le travail en déplacement."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-16T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-16T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "e2858f5903821492fc0414379018745678552f226a1046bcc51d3b8057967c86",
+  "fields": {
+   "productId": {
+    "stringValue": "bb2b3405-d959-4a99-b010-5701a0a047df"
+   },
+   "userId": {
+    "stringValue": "demo-client-bb2b3405-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Belle image, réglages d'usine à ajuster."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-09-29T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-09-29T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "e3ae8c6e7d7db40510c8933f3030ec5bba213fe8e7b4ec0275bf5333fd308df4",
+  "fields": {
+   "productId": {
+    "stringValue": "39e4ae0b-6088-47ca-9904-ad88d4442130"
+   },
+   "userId": {
+    "stringValue": "demo-client-39e4ae0b-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très bon refroidissement, un peu lourd à transporter."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-21T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-21T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "e3caa17fc22410f963013935621a32aea0134add411f401f96c882f30eaf0aba",
+  "fields": {
+   "productId": {
+    "stringValue": "b2aa3c74-57e6-411f-b6c2-50c20d825850"
+   },
+   "userId": {
+    "stringValue": "demo-client-b2aa3c74-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très puissant, la charge pourrait être plus rapide."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-19T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-19T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "e3d2984ac87f01c906ed2ebecdc3376c5a7872ecc6c85ddad69354b7b8e2f601",
+  "fields": {
+   "productId": {
+    "stringValue": "0c6d9d7a-1ec3-4a86-b99c-8fe248b81947"
+   },
+   "userId": {
+    "stringValue": "demo-client-0c6d9d7a-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Son spatial incroyable, finition haut de gamme."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-26T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-26T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "e435c111e48d1ee61f3ff18f48887342d1d9234c8817e31368e664626a71b29b",
+  "fields": {
+   "productId": {
+    "stringValue": "21701b63-0839-458d-8b0c-06421bec560c"
+   },
+   "userId": {
+    "stringValue": "demo-client-21701b63-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Photos magnifiques et Android très propre, je recommande."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-21T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-21T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "e73ff1bd5ed7667179ad4163f25bf7dfd2c95fa52c4178eab9cb01f39ede80b2",
+  "fields": {
+   "productId": {
+    "stringValue": "e235b942-2989-4424-8652-6d263a76a045"
+   },
+   "userId": {
+    "stringValue": "demo-client-e235b942-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Écran superbe et autonomie impressionnante."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-16T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-16T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "ea4d47f814cc8a3f0bc387d88a13df40fe16d5b7ee5995f590176b717af731f8",
+  "fields": {
+   "productId": {
+    "stringValue": "074839b7-b6f8-4bf3-b9e6-9707c89457c2"
+   },
+   "userId": {
+    "stringValue": "demo-client-074839b7-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Très lumineux et silencieux, installation simple."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-09-27T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-09-27T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "ebe2d1f9c9978caae5e69ff5d3e5f59c6ae34e739f05d9ec0ded729263e0b28f",
+  "fields": {
+   "productId": {
+    "stringValue": "f9da9978-45c0-440f-b44b-1a47ac23bb8a"
+   },
+   "userId": {
+    "stringValue": "demo-client-f9da9978-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Qualité d'image exceptionnelle en basse lumière."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-01T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-01T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "f0fb69992923a15d24b890340a6ea2cc31d11191532217c19f7ffba752aa6103",
+  "fields": {
+   "productId": {
+    "stringValue": "d076ca4d-0e2b-4daf-a157-3d2662798947"
+   },
+   "userId": {
+    "stringValue": "demo-client-d076ca4d-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Immersion totale en jeu, les noirs sont parfaits."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-16T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-16T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "f13ab81192c2def1121d881f7b870098ed532acafaa9aee02d2708214ded927d",
+  "fields": {
+   "productId": {
+    "stringValue": "ecd7b525-f6dc-4056-9d8e-b9ba50198590"
+   },
+   "userId": {
+    "stringValue": "demo-client-ecd7b525-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Écran OLED magnifique, finition premium."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-16T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-16T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "f16ddc9cb9e48dcf9fcff6c6a62a075064826203ea86427b574e105c9ec94d3a",
+  "fields": {
+   "productId": {
+    "stringValue": "ac44b1e4-d8b7-4b0d-8bfb-7eb30566df2f"
+   },
+   "userId": {
+    "stringValue": "demo-client-ac44b1e4-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Image 4K superbe, soirées cinéma garanties."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-17T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-17T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "f23f70027c619f269ab72a83a481f5d60c78cd279079f9dc88f70324420602b7",
+  "fields": {
+   "productId": {
+    "stringValue": "39e4ae0b-6088-47ca-9904-ad88d4442130"
+   },
+   "userId": {
+    "stringValue": "demo-client-39e4ae0b-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Je joue en 240 Hz sans aucun ralentissement."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-09-25T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-09-25T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "f3dfaef3d42433978944ee1feaa5337918cd97c1b2b68cafcc28b938de3f6494",
+  "fields": {
+   "productId": {
+    "stringValue": "63580f6e-50b6-47da-919e-4c6ed5bcd2f8"
+   },
+   "userId": {
+    "stringValue": "demo-client-63580f6e-2"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Parfaite pour le cabinet, très peu de maintenance."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-18T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-18T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "f5fabb42b54db7ed9c9247cb844135ba183e2040582e817f71e8a6bd46824dd0",
+  "fields": {
+   "productId": {
+    "stringValue": "2d1ecc36-210f-41f8-963d-3abf6aa5ee83"
+   },
+   "userId": {
+    "stringValue": "demo-client-2d1ecc36-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Je n'ai plus à acheter de cartouches, l'économie est réelle."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-17T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-17T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "f699f8c4371347abcd32ec22933003f37f69496d5fa55505bb8266643d7594d3",
+  "fields": {
+   "productId": {
+    "stringValue": "1f09c402-ac21-46d2-9e76-be627b83d0fa"
+   },
+   "userId": {
+    "stringValue": "demo-client-1f09c402-2"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Bonne autonomie et écran agréable."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-11-04T21:47:16Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-11-04T21:47:16Z"
+   }
+  }
+ },
+ {
+  "id": "fac12d344a060e0fb873c5042ba3b257ca47bd4a539536abeea777e1f0db64fe",
+  "fields": {
+   "productId": {
+    "stringValue": "7055171b-7687-4c97-90b1-decb9f657775"
+   },
+   "userId": {
+    "stringValue": "demo-client-7055171b-1"
+   },
+   "rating": {
+    "integerValue": "5"
+   },
+   "comment": {
+    "stringValue": "Petit, léger et des photos magnifiques en voyage."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-20T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-20T22:03:01Z"
+   }
+  }
+ },
+ {
+  "id": "feb076a538f97fb5661c016e0fbf0720d7e27284583745b2d898b6a51a0adff9",
+  "fields": {
+   "productId": {
+    "stringValue": "947c31c2-d1d5-4dd8-a6cd-63e2de1b15ee"
+   },
+   "userId": {
+    "stringValue": "demo-client-947c31c2-1"
+   },
+   "rating": {
+    "integerValue": "4"
+   },
+   "comment": {
+    "stringValue": "Très bon son pour le prix, l'assistant répond bien."
+   },
+   "verifiedPurchase": {
+    "booleanValue": true
+   },
+   "createdAt": {
+    "timestampValue": "2026-10-03T22:03:01Z"
+   },
+   "updatedAt": {
+    "timestampValue": "2026-10-03T22:03:01Z"
+   }
+  }
+ }
+]

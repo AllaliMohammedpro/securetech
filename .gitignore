@@ -25,6 +25,7 @@ securitetech-*.json
 firebase-debug.log*
 firestore-debug.log*
 ui-debug.log*
+firebase/demo-data/load.log
 
 # ------------------------------------------------------------------------------
 # Java / Spring Boot / Maven
