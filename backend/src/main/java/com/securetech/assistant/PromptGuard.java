@@ -24,7 +24,7 @@ final class PromptGuard {
             Pattern.compile("<\\||\\[/?inst\\]|\\bassistant\\s*:|\\bsystem\\s*:"));
 
     private static final Pattern EMAIL = Pattern.compile("[\\w.+-]+@[\\w-]+\\.[\\w.-]+");
-    private static final Pattern LONG_NUMBER = Pattern.compile("\\+?\\d(?:[ .\\-]?\\d){8,}");
+    private static final Pattern LONG_NUMBER = Pattern.compile("\\+?\\d(?:[ .\\-]?\\d){8,}+");
 
     private PromptGuard() {
     }

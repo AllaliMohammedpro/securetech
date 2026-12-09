@@ -26,7 +26,11 @@ export const CheckoutPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   // Une seule clé par passage en caisse : un double clic ou un nouvel essai ne crée jamais deux commandes.
-  const idempotencyKey = useRef(globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`);
+  // getRandomValues : hasard sécurisé, disponible aussi hors HTTPS (contrairement à randomUUID).
+  const idempotencyKey = useRef(Array.from(
+    globalThis.crypto.getRandomValues(new Uint8Array(16)),
+    (byte) => byte.toString(16).padStart(2, '0'),
+  ).join(''));
 
   const startPayment = async (orderId) => {
     setError('');
