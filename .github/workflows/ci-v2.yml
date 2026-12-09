@@ -5,6 +5,7 @@ on:
     branches:
       - 'feature/**'
       - develop
+      - develop-final
   pull_request:
     branches:
       - develop
