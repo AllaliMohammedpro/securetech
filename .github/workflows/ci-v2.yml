@@ -1,4 +1,4 @@
-name: CI V3 - Build, sécurité et conteneurs
+name: CI V4 - Sécurité, DAST et observabilité
 
 on:
   push:
@@ -6,9 +6,11 @@ on:
       - 'feature/**'
       - develop
       - develop-final
+      - main
   pull_request:
     branches:
       - develop
+      - develop-final
       - main
   workflow_dispatch:
 
@@ -22,6 +24,11 @@ concurrency:
 jobs:
   backend:
     name: Backend - Build et tests
+    env:
+      MAIL_HOST: 127.0.0.1
+      MAIL_PORT: '1'
+      GEMINI_API_KEY: ''
+      FIRESTORE_EMULATOR_HOST: 127.0.0.1:8085
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -278,10 +285,10 @@ jobs:
         run: python3 devops/security/security_gate.py
 
   containers:
-    name: V3 - Docker, Trivy et staging
+    name: V4 - Conteneurs, ZAP et monitoring
     needs: security-gate
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       BACKEND_IMAGE: securetech-backend:${{ github.sha }}
       FRONTEND_IMAGE: securetech-frontend:${{ github.sha }}
@@ -337,18 +344,38 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
-      - name: Démarrer le staging et vérifier les réponses
+      - name: Vérifier le staging V4, les 5W et le baseline ZAP
         run: |
           STAGING_JWT_SECRET=$(openssl rand -base64 64 | tr -d '\n')
+          GRAFANA_ADMIN_PASSWORD=$(openssl rand -hex 32)
           echo "::add-mask::$STAGING_JWT_SECRET"
-          export STAGING_JWT_SECRET
+          echo "::add-mask::$GRAFANA_ADMIN_PASSWORD"
+          export STAGING_JWT_SECRET GRAFANA_ADMIN_PASSWORD
           cleanup() {
-            docker compose -f compose.staging.yml logs --no-color > staging.log 2>&1 || true
-            docker compose -f compose.staging.yml down --volumes --remove-orphans
+            docker compose -f compose.v4.yml logs --no-color > staging.log 2>&1 || true
+            docker compose -f compose.v4.yml down --volumes --remove-orphans
           }
           trap cleanup EXIT
-          docker compose -f compose.staging.yml up -d --pull never
+          docker compose -f compose.v4.yml up -d
           bash devops/scripts/check-staging.sh
+          python3 devops/scripts/check-monitoring.py
+          mkdir -p reports/zap
+          chmod 777 reports/zap
+          zap_status=0
+          docker run --rm --network host -v "$PWD/reports/zap:/zap/wrk:rw" \
+            ghcr.io/zaproxy/zaproxy:stable zap-baseline.py \
+            -t http://127.0.0.1:18080 -m 1 -J zap.json -r zap.html || zap_status=$?
+          if (( zap_status > 2 )); then exit "$zap_status"; fi
+          python3 devops/security/zap_gate.py reports/zap/zap.json
+
+      - name: Conserver le rapport DAST
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: zap-reports
+          path: reports/zap/
+          retention-days: 7
+          if-no-files-found: warn
 
       - name: Conserver les logs du staging
         if: always()
@@ -360,7 +387,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Transmettre les images validées au job de publication
-        if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v7
         with:
           name: validated-images
@@ -371,7 +398,7 @@ jobs:
   publish-images:
     name: V3 - Publication GHCR
     needs: containers
-    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -396,3 +423,35 @@ jobs:
             docker tag "securetech-$app:$GITHUB_SHA" "$remote"
             docker push "$remote"
           done
+
+  deploy-staging:
+    name: V4 - Déploiement EC2 privé
+    needs: publish-images
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: securetech-ec2-staging
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_INSTANCE_ID: ${{ vars.AWS_INSTANCE_ID }}
+      AWS_STAGING_BUCKET: ${{ vars.AWS_STAGING_BUCKET }}
+      STAGING_MODE: ${{ vars.AWS_STAGING_MODE || 'offline' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: validated-images
+          path: images/
+      - name: Authentification temporaire AWS par OIDC
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: eu-north-1
+      - name: Déployer les images validées et vérifier le monitoring
+        run: bash devops/aws/deploy-from-ci.sh

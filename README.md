@@ -1,5 +1,7 @@
 # SecureTech — Plateforme E-Commerce avec Sécurité Exemplaire (AppSec & DevSecOps)
 
+Préparation V4 sur `feature/devsecops` : [staging AWS privé, ZAP, métriques et audit 5W](docs/pipeline-v4.md). Le catalogue du staging est connecté à Firestore après configuration de son accès chiffré.
+
 Boutique en ligne sécurisée de produits électroniques conçue dans le cadre du module **« Sécurité des applications et des services »**.
 
 Le système met en œuvre une démarche rigoureuse d'ingénierie de sécurité logicielle : architecture Zéro-Trust, Deny-by-Default, absence totale de secrets dans le code, défense en profondeur, protection contre le Top 10 OWASP / API Security, persistance Firestore sécurisée, et une **pipeline CI/CD DevSecOps V2** avec barrières de sécurité automatisées.
@@ -164,9 +166,11 @@ Réglages (variables d'environnement facultatives) : `ASSISTANT_USER_CAPACITY`, 
 
 ---
 
-## 5. Pipeline DevSecOps V2 & Contrôles de Sécurité
+## 5. Pipeline DevSecOps V4 & Contrôles de Sécurité
 
 Le workflow GitHub Actions (`.github/workflows/ci-v2.yml`) s'exécute automatiquement sur les pushs et Pull Requests :
+
+Les branches `feature/*` et `develop-final` exécutent les contrôles V4 sur les runners GitHub, avec EC2 arrêtée si souhaité. Les PR vers `main` vérifient également le code. Après fusion dans `main`, le push relance les contrôles, puis publie les images dans GHCR et déploie sur le staging privé EC2. Le responsable démarre EC2 et attend que Systems Manager soit disponible avant la fusion vers `main`.
 
 ```text
 Push / Pull Request
@@ -175,7 +179,9 @@ Push / Pull Request
   ├── 3. Gitleaks       : Détection des secrets dans l'historique Git
   ├── 4. SonarQube      : Analyse SAST & validation du Quality Gate
   ├── 5. Dependency-Check: Analyse des CVE (Maven & npm) avec seuil CVSS < 9.0
-  └── 6. Security Gate  : Validation globale stricte de tous les contrôles
+  ├── 6. Security Gate  : Validation globale stricte des contrôles précédents
+  ├── 7. Conteneurs     : Docker, Trivy, staging temporaire, monitoring et ZAP
+  └── Sur push main    : Publication GHCR puis déploiement EC2 privé
 ```
 
 Pour exécuter les tests localement :

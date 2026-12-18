@@ -55,6 +55,18 @@ public class SecurityConfig {
     }
 
     @Bean
+    @org.springframework.core.annotation.Order(1)
+    @org.springframework.context.annotation.Profile("v4")
+    public SecurityFilterChain monitoringSecurity(HttpSecurity http) throws Exception {
+        return http.securityMatcher(request -> request.getLocalPort() == 9090)
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/actuator/prometheus", "/actuator/health").permitAll()
+                        .anyRequest().denyAll())
+                .build();
+    }
+
+    @Bean
+    @org.springframework.core.annotation.Order(2)
     @SuppressWarnings("java:S4502")
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
@@ -63,6 +75,8 @@ public class SecurityConfig {
 
                 // 2. Filtre d'authentification JWT
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+                .addFilterAfter(new com.securetech.security.RequestAuditFilter(),
+                        com.securetech.security.JwtAuthenticationFilter.class)
 
                 // 2. CORS restrictif
                 .cors(cors -> cors.configurationSource(corsConfigurationSource))

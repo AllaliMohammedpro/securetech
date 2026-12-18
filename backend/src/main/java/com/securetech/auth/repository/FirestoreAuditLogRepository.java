@@ -28,6 +28,13 @@ public class FirestoreAuditLogRepository {
 
     public void logSecurityEvent(String eventType, String actorId, String targetUserId, String ipAddress, Map<String, Object> metadata) {
         String eventId = UUID.randomUUID().toString();
+        log.atInfo().addKeyValue("event_kind", "security_audit")
+                .addKeyValue("who", actorId == null ? "ANONYMOUS" : actorId)
+                .addKeyValue("what", eventType)
+                .addKeyValue("where", "backend")
+                .addKeyValue("why", eventType)
+                .addKeyValue("event_id", eventId)
+                .log("Security event observed");
         String correlationId = MDC.get("correlationId");
         if (correlationId == null) correlationId = "SYSTEM";
 
