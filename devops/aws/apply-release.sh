@@ -27,6 +27,7 @@ case "${STAGING_MODE:-cloud}" in
     echo 'Starting isolated offline preview; Firestore business persistence is not enabled.'
     ;;
   cloud)
+    unset FIRESTORE_EMULATOR_HOST
     : "${FIREBASE_CREDENTIALS_FILE:?Provide the Firebase file path}"
     : "${FIREBASE_PROJECT_ID:?Provide the Firebase staging project}"
     : "${PUBLIC_URL:?Provide the URL used by the browser through the tunnel}"
@@ -36,6 +37,7 @@ case "${STAGING_MODE:-cloud}" in
 esac
 "${compose[@]}" config --quiet
 "${compose[@]}" up -d
+"${compose[@]}" exec -T frontend nginx -s reload
 bash devops/scripts/check-staging.sh
 python3 devops/scripts/check-monitoring.py
 ln -sfn "$RELEASE_DIR" /opt/securetech/current

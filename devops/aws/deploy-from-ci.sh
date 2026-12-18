@@ -26,7 +26,7 @@ commands = [
     'tar -xzf bundle.tgz', 'tar -xf source.tar',
     f'RELEASE_DIR={release} RELEASE_SHA={sha} STAGING_MODE={os.environ.get("STAGING_MODE", "offline")} '
     'FIREBASE_PROJECT_ID=securitetech FIREBASE_CREDENTIALS_FILE=/opt/securetech/secrets/firebase.json '
-    'PUBLIC_URL=http://localhost:18080 bash devops/aws/apply-release.sh',
+    'PUBLIC_URL=http://127.0.0.1:18080 bash devops/aws/apply-release.sh',
 ]
 Path('ssm-parameters.json').write_text(json.dumps({'commands': commands, 'executionTimeout': ['1200']}))
 PY

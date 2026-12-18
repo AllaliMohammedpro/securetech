@@ -10,9 +10,11 @@ set -euo pipefail
 repository=${GITHUB_REPOSITORY,,}
 export BACKEND_IMAGE="ghcr.io/$repository/backend:$RELEASE_SHA"
 export FRONTEND_IMAGE="ghcr.io/$repository/frontend:$RELEASE_SHA"
+unset FIRESTORE_EMULATOR_HOST
 compose=(docker compose -p securetech -f compose.v4.yml -f compose.ec2.yml)
 "${compose[@]}" config --quiet
 "${compose[@]}" pull
 "${compose[@]}" up -d
+"${compose[@]}" exec -T frontend nginx -s reload
 bash devops/scripts/check-staging.sh
 python3 devops/scripts/check-monitoring.py

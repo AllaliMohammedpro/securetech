@@ -1,6 +1,6 @@
 # SecureTech — Plateforme E-Commerce avec Sécurité Exemplaire (AppSec & DevSecOps)
 
-Préparation V4 sur `feature/devsecops` : [staging AWS privé, ZAP, métriques et audit 5W](docs/pipeline-v4.md). Le staging initial utilise le mode hors ligne de Firestore en attendant ses identifiants.
+Préparation V4 sur `feature/devsecops` : [staging AWS privé, ZAP, métriques et audit 5W](docs/pipeline-v4.md). Le catalogue du staging est connecté à Firestore après configuration de son accès chiffré.
 
 Boutique en ligne sécurisée de produits électroniques conçue dans le cadre du module **« Sécurité des applications et des services »**.
 
