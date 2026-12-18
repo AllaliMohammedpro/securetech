@@ -27,7 +27,19 @@ Le 18 décembre 2026, le profil dédié `securetech` a été authentifié. La le
 - La nouvelle clé Firebase après révocation de celle partagée dans le chat, fournie dans un fichier hors Git. Vérifier avec le responsable si `securitetech` contient des données réelles avant d'y déployer le staging.
 - L'URL du staging, le mode d'accès et la configuration email nécessaire aux parcours de vérification.
 
-Aucune ressource AWS n'est créée par ces fichiers. Le script `devops/aws/deploy-staging.sh` prépare un déploiement manuel d'une révision déjà publiée. Il exige le même SHA pour le checkout et les images, puis effectue les vérifications HTTP et monitoring. L'automatisation d'accès EC2, le TLS, la publication publique et la stratégie de retour arrière devront être finalisés sur l'infrastructure retenue avant validation complète de la V4.
+Le staging privé a été créé : EC2 `i-07277e317483662c6`, `t3.small`, disque chiffré 20 Go, Stockholm, accès SSM sans port entrant. La prévisualisation du commit `6965172` a passé les vérifications HTTP, Prometheus et logs 5W sur EC2. Les tunnels utilisent 18080 pour le site et 13000 pour Grafana.
+
+Le bucket privé chiffré `securetech-preview-777772035783-eu-north-1` transporte les archives, expirées après un jour. Le rôle de l'instance peut lire le préfixe `previews/`. Le rôle `securetech-github-deploy` utilise OIDC, limité au dépôt et à la branche `develop-final`, pour déposer des archives et appeler SSM sur cette instance. Les variables GitHub `AWS_INSTANCE_ID`, `AWS_STAGING_BUCKET`, `AWS_DEPLOY_ROLE_ARN`, `AWS_STAGING_MODE` sont configurées.
+
+Après publication GHCR sur push dans `develop-final`, le job EC2 transfère les mêmes archives validées, vérifie leur empreinte et applique la release. Le mode initial est **offline**. Le fichier Firebase n'a pas encore été installé sur EC2 ; les parcours réels avec Firestore restent à vérifier. Après installation sécurisée de `/opt/securetech/secrets/firebase.json` (lisible par le backend UID 10001), passer la variable `AWS_STAGING_MODE` à `cloud` en accord avec l'équipe. L'overlay EC2 utilise le projet `securitetech`.
+
+`deploy-staging.sh` permet une installation manuelle depuis GHCR ; `apply-release.sh` utilise les archives de la CI. Le TLS et l'ouverture publique restent à préparer si l'équipe souhaite publier le site. Le staging privé fonctionne sans domaine.
+
+## Coûts et arrêt
+
+EC2 consomme des crédits pendant tout le temps en état `running`, même sans visiteur. L'arrêt interrompt le calcul ; le disque EBS conservé continue à consommer du stockage. L'IPv4 publique et les transferts peuvent aussi consommer des crédits. Les crédits sont partagés avec les autres projets du compte. Le plan gratuit est resté actif pendant la préparation.
+
+Pour économiser hors des tests, après accord de l'équipe, utiliser `aws ec2 stop-instances --instance-ids i-07277e317483662c6 --profile securetech --region eu-north-1`. Pour reprendre, utiliser `start-instances` avec les mêmes paramètres, attendre que SSM soit Online et rouvrir les tunnels. Vérifier le redémarrage des conteneurs. Les volumes restent conservés.
 
 ## Installation sur un hôte EC2 déjà préparé
 

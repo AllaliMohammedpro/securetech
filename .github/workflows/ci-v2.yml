@@ -422,3 +422,35 @@ jobs:
             docker tag "securetech-$app:$GITHUB_SHA" "$remote"
             docker push "$remote"
           done
+
+  deploy-staging:
+    name: V4 - Déploiement EC2 privé
+    needs: publish-images
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop-final'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: securetech-ec2-staging
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_INSTANCE_ID: ${{ vars.AWS_INSTANCE_ID }}
+      AWS_STAGING_BUCKET: ${{ vars.AWS_STAGING_BUCKET }}
+      STAGING_MODE: ${{ vars.AWS_STAGING_MODE || 'offline' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: validated-images
+          path: images/
+      - name: Authentification temporaire AWS par OIDC
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: eu-north-1
+      - name: Déployer les images validées et vérifier le monitoring
+        run: bash devops/aws/deploy-from-ci.sh

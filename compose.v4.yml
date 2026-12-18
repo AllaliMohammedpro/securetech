@@ -1,6 +1,7 @@
 services:
   backend:
     image: ${BACKEND_IMAGE:?Set the backend image built by this pipeline}
+    restart: unless-stopped
     environment:
       SPRING_PROFILES_ACTIVE: test,v4
       FIRESTORE_EMULATOR_HOST: 127.0.0.1:8085
@@ -17,12 +18,14 @@ services:
     security_opt: [no-new-privileges:true]
   frontend:
     image: ${FRONTEND_IMAGE:?Set the frontend image built by this pipeline}
+    restart: unless-stopped
     depends_on: [backend]
     ports: ["127.0.0.1:${STAGING_PORT:-18080}:8080"]
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
   prometheus:
     image: prom/prometheus:v3.8.0
+    restart: unless-stopped
     command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=7d"]
     volumes:
       - ./devops/monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
@@ -35,6 +38,7 @@ services:
       - loki-data:/loki
   loki:
     image: grafana/loki:3.6.0
+    restart: unless-stopped
     command: ["-config.file=/etc/loki/config.yml"]
     depends_on:
       loki-storage-init:
@@ -44,6 +48,7 @@ services:
       - loki-data:/loki
   alloy:
     image: grafana/alloy:v1.12.0
+    restart: unless-stopped
     command: ["run", "--storage.path=/var/lib/alloy", "/etc/alloy/config.alloy"]
     volumes:
       - ./devops/monitoring/alloy/config.alloy:/etc/alloy/config.alloy:ro
@@ -52,6 +57,7 @@ services:
     depends_on: [loki]
   grafana:
     image: grafana/grafana:12.3.0
+    restart: unless-stopped
     environment:
       GF_SECURITY_ADMIN_USER: admin
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Generate a Grafana password}
