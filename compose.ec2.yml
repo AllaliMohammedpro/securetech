@@ -1,0 +1,18 @@
+# Overlay for an isolated staging host with an existing Firebase test project.
+# Use together with compose.v4.yml after mounting a rotated credential file.
+services:
+  backend:
+    environment:
+      SPRING_PROFILES_ACTIVE: prod,v4
+      FIRESTORE_EMULATOR_HOST: ""
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:?Set the Firebase staging project}
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/firebase.json
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      EMAIL_VERIFICATION_BASE_URL: ${PUBLIC_URL:?Set the staging URL}/verify-email
+      CORS_ALLOWED_ORIGINS: ${PUBLIC_URL:?Set the staging URL}
+    volumes:
+      - ${FIREBASE_CREDENTIALS_FILE:?Path to the rotated key outside the repository}:/run/secrets/firebase.json:ro

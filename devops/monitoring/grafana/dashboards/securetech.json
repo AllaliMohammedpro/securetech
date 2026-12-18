@@ -1,0 +1,16 @@
+{
+  "uid": "securetech-v4",
+  "title": "SecureTech — Disponibilité et audit 5W",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": {"from": "now-1h", "to": "now"},
+  "panels": [
+    {"id": 1, "type": "stat", "title": "Backend disponible (1 = oui)", "gridPos": {"x": 0, "y": 0, "w": 6, "h": 5}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"refId": "A", "expr": "up{job=\"securetech\"}"}]},
+    {"id": 2, "type": "timeseries", "title": "Requêtes HTTP par seconde", "gridPos": {"x": 6, "y": 0, "w": 9, "h": 5}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"refId": "A", "expr": "sum(rate(http_server_requests_seconds_count[5m]))"}]},
+    {"id": 3, "type": "timeseries", "title": "Erreurs HTTP 5xx par seconde", "gridPos": {"x": 15, "y": 0, "w": 9, "h": 5}, "datasource": {"type": "prometheus", "uid": "prometheus"}, "targets": [{"refId": "A", "expr": "sum(rate(http_server_requests_seconds_count{status=~\"5..\"}[5m]))"}]},
+    {"id": 4, "type": "text", "title": "Lire les 5W", "gridPos": {"x": 0, "y": 5, "w": 24, "h": 4}, "options": {"mode": "markdown", "content": "**Qui** = who · **Quoi** = what · **Quand** = horodatage · **Où** = where · **Pourquoi** = why. Les événements HTTP indiquent le statut observable. Les événements métier donnent leur type connu. Le champ peer est le pair réseau vu par Spring (souvent Nginx). Déplier une ligne pour lire les champs JSON et correlationId."}},
+    {"id": 5, "type": "logs", "title": "5W — Requêtes et événements de sécurité", "gridPos": {"x": 0, "y": 9, "w": 24, "h": 12}, "datasource": {"type": "loki", "uid": "loki"}, "targets": [{"refId": "A", "expr": "{job=\"securetech-audit\"} | json | event_kind=~\"http_audit|security_audit\" | line_format \"Qui={{.who}} | Quoi={{.what}} | Où={{.where}} | Pourquoi={{.why}} | HTTP={{.status}} | Corrélation={{.correlationId}}\""}], "options": {"showTime": true, "showLabels": false, "sortOrder": "Descending", "enableLogDetails": true}},
+    {"id": 6, "type": "logs", "title": "Accès refusés — HTTP 401 et 403", "gridPos": {"x": 0, "y": 21, "w": 24, "h": 8}, "datasource": {"type": "loki", "uid": "loki"}, "targets": [{"refId": "A", "expr": "{job=\"securetech-audit\"} | json | event_kind=\"http_audit\" | status=~\"401|403\""}], "options": {"showTime": true, "sortOrder": "Descending", "enableLogDetails": true}}
+  ]
+}

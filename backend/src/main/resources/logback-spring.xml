@@ -17,6 +17,25 @@
         <appender-ref ref="CONSOLE"/>
     </root>
 
+    <springProfile name="v4">
+        <appender name="AUDIT_JSON" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>/app/logs/audit.json</file>
+            <encoder class="org.springframework.boot.logging.logback.StructuredLogEncoder">
+                <format>logstash</format>
+            </encoder>
+            <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+                <fileNamePattern>/app/logs/audit.%d{yyyy-MM-dd}.%i.json</fileNamePattern>
+                <maxFileSize>10MB</maxFileSize>
+                <maxHistory>7</maxHistory>
+                <totalSizeCap>200MB</totalSizeCap>
+            </rollingPolicy>
+        </appender>
+        <logger name="securetech.audit" level="INFO"><appender-ref ref="AUDIT_JSON"/></logger>
+        <logger name="com.securetech.auth.repository.FirestoreAuditLogRepository" level="INFO">
+            <appender-ref ref="AUDIT_JSON"/>
+        </logger>
+    </springProfile>
+
     <!-- Niveaux spécifiques -->
     <logger name="com.securetech" level="DEBUG"/>
     <logger name="org.springframework.security" level="INFO"/>
