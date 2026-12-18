@@ -125,7 +125,7 @@ export const Login = () => {
                           padding: 0
                         }}
                       >
-                        {resendingVerification ? 'Envoi en cours...' : "Renvoyer l'email d'activation (abdoachehrour@gmail.com)"}
+                        {resendingVerification ? 'Envoi en cours...' : `Renvoyer l'email d'activation à ${email.trim().toLowerCase() || 'mon adresse'}`}
                       </button>
                     </div>
                   )}
@@ -142,7 +142,7 @@ export const Login = () => {
                     Email d'activation expédié !
                   </div>
                   <div style={{ fontSize: '0.78rem', marginTop: '2px' }}>
-                    Vérifiez votre boîte de réception (expédié depuis abdoachehrour@gmail.com).
+                    Un email a été envoyé à <strong>{email.trim().toLowerCase()}</strong>. Vérifiez votre boîte de réception (et vos spams).
                   </div>
                 </div>
               </div>
@@ -206,6 +206,12 @@ export const Login = () => {
                 />
                 <span>Se souvenir de moi</span>
               </label>
+
+              <p style={{ margin: '0 0 16px' }}>
+                <Link to="/forgot-password" style={{ color: '#000', fontWeight: 700, fontSize: '0.85rem', textDecoration: 'underline' }}>
+                  Mot de passe oublié ?
+                </Link>
+              </p>
 
               {/* Bouton de Soumission Adidas Noir Rectangulaire */}
               <button

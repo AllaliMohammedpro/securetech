@@ -51,4 +51,13 @@ public class ReviewRepository {
         } catch (InterruptedException ex) { Thread.currentThread().interrupt(); throw new AppException("Lecture de l'avis interrompue.", HttpStatus.INTERNAL_SERVER_ERROR); }
         catch (ExecutionException ex) { throw new AppException("Impossible de lire l'avis.", HttpStatus.SERVICE_UNAVAILABLE); }
     }
+
+    public Map<String,Object> findIfExists(String id) {
+        try {
+            var doc = firestore.collection("reviews").document(id).get().get();
+            if (!doc.exists()) return null;
+            Map<String,Object> data = new HashMap<>(doc.getData()); data.put("id", doc.getId()); return data;
+        } catch (InterruptedException ex) { Thread.currentThread().interrupt(); throw new AppException("Lecture de l'avis interrompue.", HttpStatus.INTERNAL_SERVER_ERROR); }
+        catch (ExecutionException ex) { throw new AppException("Impossible de lire l'avis.", HttpStatus.SERVICE_UNAVAILABLE); }
+    }
 }

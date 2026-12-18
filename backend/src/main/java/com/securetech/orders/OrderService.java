@@ -29,10 +29,27 @@ public class OrderService {
     private final OrderRepository orders;
     private final CartService carts;
     private final Firestore firestore;
+    private final StockService stock;
 
-    public OrderService(OrderRepository orders, CartService carts, Firestore firestore) { this.orders = orders; this.carts = carts; this.firestore = firestore; }
+    public OrderService(OrderRepository orders, CartService carts, Firestore firestore, StockService stock) {
+        this.orders = orders; this.carts = carts; this.firestore = firestore; this.stock = stock;
+    }
 
-    public OrderResponse create(String userId, CreateOrderRequest request) {
+    public OrderResponse create(String userId, CreateOrderRequest request) { return create(userId, request, null); }
+
+    /**
+     * Crée la commande à partir du panier. Le stock est retiré de façon atomique (F3.4) ;
+     * avec une clé d'idempotence (S3.7), rejouer la même requête renvoie la même commande sans second retrait.
+     */
+    public OrderResponse create(String userId, CreateOrderRequest request, String idempotencyKey) {
+        String orderId = null;
+        if (idempotencyKey != null && !idempotencyKey.isBlank()) {
+            String safeKey = idempotencyKey.trim();
+            if (safeKey.length() > 128) throw new AppException("La clé d'idempotence est trop longue.", HttpStatus.BAD_REQUEST);
+            orderId = digest(userId + ":" + safeKey);
+            Map<String, Object> existing = orders.findIfExists(orderId);
+            if (existing != null) return view(existing);
+        }
         CartResponse cart = carts.get(userId);
         if (cart.items().isEmpty()) throw new AppException("Le panier est vide.", HttpStatus.UNPROCESSABLE_ENTITY);
         List<Map<String, Object>> items = new ArrayList<>();
@@ -64,23 +81,45 @@ public class OrderService {
         data.put("userId", userId); data.put("status", "AWAITING_PAYMENT"); data.put("currency", currency);
         data.put("totalMinor", total); data.put("items", items); data.put("shippingAddress", addressMap(request.shippingAddress()));
         data.put("createdAt", now); data.put("updatedAt", now);
-        String id = orders.create(data);
+        List<StockService.StockLine> lines = items.stream()
+                .map(i -> new StockService.StockLine((String) i.get("productId"), ((Number) i.get("quantity")).intValue())).toList();
+        stock.reserve(lines);
+        String id;
+        try {
+            if (orderId == null) {
+                id = orders.create(data);
+            } else if (orders.createWithId(orderId, data)) {
+                id = orderId;
+            } else {
+                stock.release(lines);
+                return view(orders.find(orderId));
+            }
+        } catch (RuntimeException ex) {
+            stock.release(lines);
+            throw ex;
+        }
         carts.clear(userId);
         return view(orders.find(id));
     }
 
     public List<OrderResponse> list(String userId) { return orders.findByUser(userId).stream().map(this::view).toList(); }
+    public List<OrderResponse> listAll() { return orders.findAll().stream().map(this::view).toList(); }
 
     public OrderResponse getForUser(String userId, String id) {
+        return getForUser(userId, id, false);
+    }
+
+    public OrderResponse getForUser(String userId, String id, boolean isAdmin) {
         Map<String, Object> order = orders.find(id);
-        ensureOwnerOrAdmin(userId, order);
+        ensureOwnerOrAdmin(userId, order, isAdmin);
         return view(order);
     }
 
     public OrderResponse cancel(String userId, String id) {
-        Map<String, Object> order = orders.find(id); ensureOwnerOrAdmin(userId, order);
+        Map<String, Object> order = orders.find(id); ensureOwnerOrAdmin(userId, order, false);
         if (!"AWAITING_PAYMENT".equals(order.get("status"))) throw new AppException("Cette commande ne peut plus être annulée.", HttpStatus.CONFLICT);
-        orders.updateStatus(id, "CANCELLED"); return getForUser(userId, id);
+        changeStatus(id, order, "AWAITING_PAYMENT", "CANCELLED");
+        return getForUser(userId, id);
     }
 
     public OrderResponse updateStatus(String id, String status) {
@@ -88,7 +127,31 @@ public class OrderService {
         Map<String, Object> order = orders.find(id);
         String current = String.valueOf(order.get("status"));
         if (!allowedTransition(current, status)) throw new AppException("Transition de statut non autorisée.", HttpStatus.CONFLICT);
-        orders.updateStatus(id, status); return view(orders.find(id));
+        changeStatus(id, order, current, status);
+        return view(orders.find(id));
+    }
+
+    /** Passage atomique d'un statut à l'autre ; une annulation remet les articles en stock (F3.6), une seule fois. */
+    private void changeStatus(String id, Map<String, Object> order, String expected, String next) {
+        if (!orders.updateStatusIfCurrent(id, expected, next))
+            throw new AppException("Le statut de la commande a déjà changé.", HttpStatus.CONFLICT);
+        if ("CANCELLED".equals(next)) stock.release(linesOf(order));
+    }
+
+    private List<StockService.StockLine> linesOf(Map<String, Object> order) {
+        List<StockService.StockLine> lines = new ArrayList<>();
+        if (order.get("items") instanceof List<?> items) {
+            for (Object item : items) {
+                if (item instanceof Map<?, ?> line && line.get("productId") instanceof String productId && line.get("quantity") instanceof Number qty)
+                    lines.add(new StockService.StockLine(productId, qty.intValue()));
+            }
+        }
+        return lines;
+    }
+
+    private static String digest(String value) {
+        try { return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(value.getBytes(java.nio.charset.StandardCharsets.UTF_8))); }
+        catch (java.security.NoSuchAlgorithmException ex) { throw new IllegalStateException("SHA-256 indisponible", ex); }
     }
 
     public Map<String, Object> requireOrder(String id) { return orders.find(id); }
@@ -114,8 +177,8 @@ public class OrderService {
         catch (ExecutionException ex) { throw new AppException("Catalogue momentanément indisponible.", HttpStatus.SERVICE_UNAVAILABLE); }
     }
 
-    private void ensureOwnerOrAdmin(String userId, Map<String, Object> order) {
-        if (!userId.equals(order.get("userId"))) throw new AppException("Commande introuvable.", HttpStatus.NOT_FOUND);
+    private void ensureOwnerOrAdmin(String userId, Map<String, Object> order, boolean isAdmin) {
+        if (!isAdmin && !userId.equals(order.get("userId"))) throw new AppException("Commande introuvable.", HttpStatus.NOT_FOUND);
     }
     private boolean allowedTransition(String current, String next) {
         return switch (current) {

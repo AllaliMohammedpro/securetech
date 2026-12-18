@@ -6,6 +6,7 @@ import com.securetech.orders.OrderService;
 import com.securetech.reviews.dto.CreateReviewRequest;
 import com.securetech.reviews.dto.ReviewListResponse;
 import com.securetech.reviews.dto.ReviewResponse;
+import com.securetech.security.InputSanitizer;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
@@ -30,6 +31,11 @@ public class ReviewService {
         return new ReviewListResponse(productId, reviews.size(), Math.round(average * 100.0) / 100.0, reviews);
     }
 
+    public ReviewResponse getForUser(String userId, String productId) {
+        Map<String,Object> review = repository.findIfExists(reviewId(userId, productId));
+        return review == null ? null : view(review);
+    }
+
     public ReviewResponse create(String userId, String productId, CreateReviewRequest request) {
         if (!orders.hasDeliveredPurchase(userId, productId))
             throw new AppException("Un avis est réservé aux acheteurs ayant reçu ce produit.", HttpStatus.FORBIDDEN);
@@ -37,7 +43,7 @@ public class ReviewService {
         Timestamp now = Timestamp.now();
         Map<String,Object> data = new HashMap<>();
         data.put("productId", productId); data.put("userId", userId); data.put("rating", request.rating());
-        data.put("comment", request.comment() == null ? "" : request.comment().trim());
+        data.put("comment", request.comment() == null ? "" : InputSanitizer.sanitize(request.comment()));
         data.put("verifiedPurchase", true); data.put("createdAt", now); data.put("updatedAt", now);
         repository.create(id, data);
         return view(repository.findById(id));

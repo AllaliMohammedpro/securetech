@@ -156,7 +156,7 @@ export const Register = () => {
                   </div>
                 </div>
                 <p style={{ margin: 0, fontSize: '0.875rem', lineHeight: '1.5', color: '#1f2937' }}>
-                  Un email de confirmation contenant votre lien d'activation a été expédié à l'adresse <strong>{formData.email}</strong> (depuis <em>abdoachehrour@gmail.com</em>).
+                  Un email de confirmation contenant votre lien d'activation a été expédié à l'adresse <strong>{formData.email}</strong>.
                 </p>
                 <Link
                   to="/login"

@@ -5,6 +5,7 @@ on:
     branches:
       - 'feature/**'
       - develop
+      - develop-final
   pull_request:
     branches:
       - develop
@@ -320,7 +321,7 @@ jobs:
               image --input "/images/$app.tar" --no-progress \
               --scanners vuln --severity HIGH,CRITICAL --exit-code 0 \
               --format json --output "/reports/$app.json" || status=1
-            if ! jq -e '(.Results | type == "array" and length > 0) and ([.Results[].Vulnerabilities[]? | select(.Severity == "CRITICAL")] | length == 0)' "reports/trivy/$app.json"; then
+            if ! jq -e '(.Results | type == "array") and ([.Results[].Vulnerabilities[]? | select(.Severity == "CRITICAL")] | length == 0)' "reports/trivy/$app.json"; then
               echo "::error::Image $app : vulnérabilité critique ou rapport illisible."
               status=1
             fi

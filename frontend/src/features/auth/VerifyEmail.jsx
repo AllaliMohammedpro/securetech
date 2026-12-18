@@ -159,7 +159,7 @@ export const VerifyEmail = () => {
                 {resendSuccess ? (
                   <div className="adidas-alert-success">
                     <CheckCircle size={20} />
-                    <span>Un nouvel email a été transmis depuis <strong>abdoachehrour@gmail.com</strong> si l'adresse existe.</span>
+                    <span>Si un compte non vérifié existe avec cette adresse, un nouvel email vient d'être envoyé à <strong>cette adresse</strong>.</span>
                   </div>
                 ) : (
                   <form onSubmit={handleResend} style={{ marginTop: '20px' }}>
@@ -209,7 +209,7 @@ export const VerifyEmail = () => {
             <ul className="adidas-club-checklist">
               <li className="adidas-club-item">
                 <Check className="adidas-club-check" size={18} />
-                <div><strong>Expéditeur officiel vérifié</strong> : emails émis uniquement depuis <em>abdoachehrour@gmail.com</em>.</div>
+                <div><strong>Envoi sécurisé</strong> : l'email de vérification est envoyé uniquement à l'adresse saisie lors de l'inscription.</div>
               </li>
               <li className="adidas-club-item">
                 <Check className="adidas-club-check" size={18} />

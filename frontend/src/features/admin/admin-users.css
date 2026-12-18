@@ -1,0 +1,54 @@
+/* Gestion des utilisateurs (admin) — même design que le reste du site.
+   Les boutons, messages, champs et fenêtres viennent de ../users/profile.css (classes "profile-*"). */
+.users-page {
+  width: min(100%, 1200px);
+  min-height: 58vh;
+  margin: 0 auto;
+  padding: 48px 24px 76px;
+  color: #000;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.users-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 26px; border-bottom: 1px solid #ebedee; padding-bottom: 22px; }
+.users-header .profile-header { margin: 0; padding: 0; border: 0; }
+
+.users-toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+.users-search { position: relative; flex: 1; min-width: 240px; }
+.users-search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #767677; pointer-events: none; }
+.users-search .profile-input { padding-left: 40px; }
+.users-toolbar select.profile-input { width: auto; min-width: 170px; cursor: pointer; }
+.users-count { margin: 0 0 10px; font-size: .72rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #767677; }
+
+.users-table-wrap { overflow-x: auto; border: 1px solid #e5e5e5; }
+.users-table { width: 100%; min-width: 900px; border-collapse: collapse; text-align: left; font-size: .875rem; }
+.users-table th { padding: 14px 18px; background: #f5f5f5; border-bottom: 1px solid #e5e5e5; font-size: .66rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+.users-table td { padding: 14px 18px; border-bottom: 1px solid #ebedee; vertical-align: middle; }
+.users-table tbody tr:last-child td { border-bottom: 0; }
+.users-table tbody tr:hover { background: #fafafa; }
+.users-table .users-right { text-align: right; }
+.users-empty { padding: 48px 18px !important; text-align: center; color: #767677; }
+.users-muted { color: #555; overflow-wrap: anywhere; }
+
+.users-person { display: flex; align-items: center; gap: 14px; min-width: 190px; }
+.users-avatar { width: 38px; height: 38px; flex-shrink: 0; display: grid; place-items: center; background: #ebedee; color: #000; font-size: .9rem; font-weight: 900; }
+.users-avatar-admin { background: #000; color: #fff; }
+.users-name { font-weight: 800; text-transform: uppercase; font-size: .8rem; letter-spacing: .3px; }
+.users-id { margin-top: 2px; font-size: .7rem; color: #767677; font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+.users-status-active { border-color: #1a7f37; color: #1a7f37; }
+.users-status-off { border-color: #e32b2b; color: #e32b2b; }
+
+.users-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.profile-btn-sm { min-height: 34px; padding: 6px 12px; font-size: .66rem; gap: 6px; }
+
+.profile-modal-icon-ok { background: #000; }
+.profile-modal-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.profile-modal-title-row h3 { margin: 0; font-size: 1.05rem; font-weight: 900; text-transform: uppercase; }
+.profile-modal-close { display: grid; place-items: center; width: 32px; height: 32px; background: none; border: 0; color: #555; cursor: pointer; }
+.profile-modal-close:hover { color: #000; }
+.profile-modal .profile-field { max-width: none; }
+
+@media (max-width: 720px) {
+  .users-page { padding: 32px 16px 56px; }
+}

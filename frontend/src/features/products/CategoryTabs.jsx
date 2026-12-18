@@ -1,8 +1,8 @@
 import React from 'react';
 
-export const CategoryTabs = ({ categories, activeCategory, onSelectCategory, totalCount }) => {
+export const CategoryTabs = ({ categories, activeCategory, onSelectCategory }) => {
   return (
-    <nav className="adidas-cat-bar" role="tablist" aria-label="Catégories Adidas">
+    <nav className="adidas-cat-bar" role="tablist" aria-label="Catégories de produits">
       {/* Tab Tous les produits */}
       <button
         role="tab"
@@ -11,7 +11,6 @@ export const CategoryTabs = ({ categories, activeCategory, onSelectCategory, tot
         className={`adidas-cat-tab ${activeCategory === 'all' ? 'active' : ''}`}
       >
         <span>Tous les Produits</span>
-        <span className="adidas-cat-count">({totalCount || 0})</span>
       </button>
 
       {/* Tabs Catégories dynamiques */}
@@ -24,7 +23,6 @@ export const CategoryTabs = ({ categories, activeCategory, onSelectCategory, tot
           className={`adidas-cat-tab ${activeCategory === cat.id ? 'active' : ''}`}
         >
           <span>{cat.name}</span>
-          <span className="adidas-cat-count">({cat.productCount})</span>
         </button>
       ))}
     </nav>

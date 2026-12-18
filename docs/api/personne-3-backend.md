@@ -1,6 +1,6 @@
 # Backend achat : panier, commandes, paiements et avis
 
-Ce contrat regroupe le périmètre de la Personne 3. Le code est isolé dans `com.securetech.cart`, `orders`, `payments` et `reviews`. Il utilise le `Firestore` et `CurrentUser` déjà fournis par le socle commun ; il ne modifie pas Auth/Users, le catalogue, la configuration de sécurité commune ni le frontend.
+Ce contrat regroupe le périmètre de la Personne 3. Le code est isolé dans `com.securetech.cart`, `orders`, `payments` et `reviews`, avec les parcours correspondants dans `frontend/src/features/`. Il utilise le `Firestore` et `CurrentUser` déjà fournis par le socle commun ; il ne modifie pas Auth/Users, le catalogue ni la configuration de sécurité commune.
 
 Toutes les routes ci-dessous sont authentifiées avec le JWT, sauf le callback de paiement sous `/api/public/**`. Les identifiants utilisateur viennent exclusivement du principal JWT ; aucun endpoint ne reçoit un `userId` fourni par le client.
 
@@ -14,13 +14,16 @@ Toutes les routes ci-dessous sont authentifiées avec le JWT, sauf le callback d
 | `DELETE` | `/api/cart` | Vider le panier |
 | `POST` | `/api/orders` | Créer une commande depuis le panier et recalculer les prix côté serveur |
 | `GET` | `/api/orders` | Lister ses commandes |
+| `GET` | `/api/orders/admin` | Lister jusqu’à 200 commandes pour l’administration (`ROLE_ADMIN`) |
 | `GET` | `/api/orders/{id}` | Lire sa commande |
 | `DELETE` | `/api/orders/{id}` | Annuler une commande en attente de paiement |
 | `PATCH` | `/api/orders/{id}/status` | Changer le statut avec le rôle admin, en respectant les transitions |
-| `POST` | `/api/payments` | Demander une session de paiement : `{ "orderId": "…", "method": "CARD" }`; fournir `Idempotency-Key` |
+| `POST` | `/api/payments` | Demander une session de paiement simulée : `{ "orderId": "…", "method": "SIMULATED" }`; fournir `Idempotency-Key` |
 | `GET` | `/api/payments/{id}` | Lire l’état de son paiement |
+| `POST` | `/api/payments/simulation/{id}/complete` | Terminer la simulation avec `{ "outcome": "SUCCEEDED" }` ou `{ "outcome": "FAILED" }` |
 | `POST` | `/api/public/payments/webhook` | Callback fournisseur avec `X-Payment-Signature` |
 | `GET` | `/api/reviews/{productId}` | Lire les avis et la moyenne (100 avis maximum par réponse) |
+| `GET` | `/api/reviews/{productId}/mine` | Lire son propre avis ou recevoir `204` si aucun avis n’existe |
 | `POST` | `/api/reviews/{productId}` | Publier une note/commentaire après livraison vérifiée |
 | `DELETE` | `/api/reviews/{productId}` | Supprimer son avis |
 
@@ -49,7 +52,7 @@ Si le modèle catalogue utilise d’autres noms/types, adapter uniquement le lec
 
 ## Fournisseur de paiement
 
-Le flux de commande est prêt, mais aucun fournisseur n’est choisi/configuré dans le dépôt. Le backend **refuse de créer une session** avec `503` tant qu’aucun bean `PaymentGateway` n’est fourni. Implémenter ce port dans un adaptateur du module payments : création de checkout idempotente, validation de signature du callback sur le corps brut, puis conversion uniquement en événements `SUCCEEDED`/`FAILED`. Le callback vérifié seul fait passer la commande en `PAID`; aucune route client ne peut déclarer un paiement réussi. Ajouter les secrets fournisseur dans l’environnement local/CI, jamais dans le dépôt.
+Le projet utilise un fournisseur de paiement simulé (`SIMULATED`) : aucun paiement réel ni donnée de carte n’est collecté. Après `POST /api/payments`, le propriétaire peut appeler `POST /api/payments/simulation/{id}/complete` pour choisir `SUCCEEDED` ou `FAILED`. Le backend signe et vérifie l’événement simulé avant son traitement ; un succès fait passer la commande en `PAID`. La clé de signature se configure avec `PAYMENT_SIMULATION_SECRET` (au moins 32 caractères) et doit être changée lors du déploiement. La route publique `/api/public/payments/webhook` n’est pas nécessaire au parcours de simulation.
 
 ## Statuts
 
@@ -57,3 +60,19 @@ Le flux de commande est prêt, mais aucun fournisseur n’est choisi/configuré 
 - Paiement : `PENDING → SUCCEEDED | FAILED`.
 - Avis : uniquement après qu’une commande du même utilisateur contenant le produit soit `DELIVERED`.
 
+
+
+
+
+
+cd "/home/freddy-ouedraogo/Téléchargements/securetech/firebase"
+npx -y firebase-tools@13.11.0 emulators:start --only firestore --project securitetech
+
+cd "/home/freddy-ouedraogo/Téléchargements/securetech/backend"
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+export PATH="$JAVA_HOME/bin:$PATH"
+FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 ./mvnw spring-boot:run
+
+
+cd "/home/freddy-ouedraogo/Téléchargements/securetech/frontend"
+npm run dev

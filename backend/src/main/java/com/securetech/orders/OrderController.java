@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
@@ -25,12 +26,21 @@ import java.util.List;
 public class OrderController {
     private final OrderService service;
     private final CurrentUser currentUser;
-    public OrderController(OrderService service, CurrentUser currentUser) { this.service = service; this.currentUser = currentUser; }
+    private final PurchaseRateLimiter rateLimiter;
+    public OrderController(OrderService service, CurrentUser currentUser, PurchaseRateLimiter rateLimiter) {
+        this.service = service; this.currentUser = currentUser; this.rateLimiter = rateLimiter;
+    }
 
     @PostMapping @ResponseStatus(HttpStatus.CREATED)
-    public OrderResponse create(@Valid @RequestBody CreateOrderRequest request) { return service.create(currentUser.getId(), request); }
+    public OrderResponse create(@Valid @RequestBody CreateOrderRequest request,
+                                @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey) {
+        rateLimiter.checkOrder(currentUser.getId());
+        return service.create(currentUser.getId(), request, idempotencyKey);
+    }
     @GetMapping public List<OrderResponse> list() { return service.list(currentUser.getId()); }
-    @GetMapping("/{id}") public OrderResponse get(@PathVariable String id) { return service.getForUser(currentUser.getId(), id); }
+    @GetMapping("/admin") @PreAuthorize("hasRole('ADMIN')")
+    public List<OrderResponse> listAllForAdmin() { return service.listAll(); }
+    @GetMapping("/{id}") public OrderResponse get(@PathVariable String id) { return service.getForUser(currentUser.getId(), id, currentUser.isAdmin()); }
     @DeleteMapping("/{id}") public OrderResponse cancel(@PathVariable String id) { return service.cancel(currentUser.getId(), id); }
 
     @PatchMapping("/{id}/status") @PreAuthorize("hasRole('ADMIN')")

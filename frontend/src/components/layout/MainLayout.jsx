@@ -2,6 +2,7 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import AssistantWidget from '../../features/assistant/AssistantWidget';
 
 /**
  * Layout principal Adidas — Fond blanc épuré #ffffff et typographie percutante.
@@ -35,6 +36,9 @@ export const MainLayout = () => {
 
       {/* 4. Pied de Page Officiel Adidas */}
       <Footer />
+
+      {/* 5. Conseiller IA flottant (présent sur toutes les pages hors administration) */}
+      <AssistantWidget />
     </div>
   );
 };

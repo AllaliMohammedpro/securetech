@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { User, LogOut, Lock, LayoutDashboard, Menu, X, ShoppingBag } from 'lucide-react';
+import { LogOut, LayoutDashboard, Menu, X, ShoppingBag, ClipboardList } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 
@@ -42,9 +42,10 @@ export const Navbar = () => {
         alignItems: 'center',
         justifyContent: 'space-between',
         width: '100%',
-        maxWidth: '1280px',
+        maxWidth: '100%',
+        gap: '24px',
         margin: '0 auto',
-        padding: '0 20px',
+        padding: '0 24px',
         boxSizing: 'border-box'
       }}>
         {/* Logo Adidas Style SecureTech */}
@@ -73,7 +74,7 @@ export const Navbar = () => {
         </Link>
 
         {/* Navigation Principale Desktop (Majuscule Adidas) */}
-        <nav style={{ display: 'none', alignItems: 'center', gap: '28px' }} className="desktop-nav">
+        <nav style={{ display: 'none', alignItems: 'center', gap: '20px', whiteSpace: 'nowrap', flexShrink: 0 }} className="desktop-nav">
           <Link
             to="/"
             style={{
@@ -90,22 +91,34 @@ export const Navbar = () => {
           >
             TOUT LE HIGH-TECH
           </Link>
-          <span style={{ fontSize: '0.85rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#555555', cursor: 'pointer' }}>
+          <Link
+            to="/?univers=smartphones"
+            style={{ fontSize: '0.85rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#555555', textDecoration: 'none' }}
+          >
             SMARTPHONES
-          </span>
-          <span style={{ fontSize: '0.85rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#555555', cursor: 'pointer' }}>
+          </Link>
+          <Link
+            to="/?univers=ordinateurs"
+            style={{ fontSize: '0.85rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#555555', textDecoration: 'none' }}
+          >
             ORDINATEURS
-          </span>
-          <span style={{ fontSize: '0.85rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#555555', cursor: 'pointer' }}>
+          </Link>
+          <Link
+            to="/?univers=imprimantes"
+            style={{ fontSize: '0.85rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#555555', textDecoration: 'none' }}
+          >
             IMPRIMANTES
-          </span>
+          </Link>
         </nav>
 
         {/* Utilitaires & Espace Utilisateur (Desktop) */}
-        <div style={{ display: 'none', alignItems: 'center', gap: '16px' }} className="desktop-nav">
+        <div style={{ display: 'none', alignItems: 'center', gap: '10px', whiteSpace: 'nowrap', flexShrink: 0 }} className="desktop-nav">
           
           {/* Bouton Panier avec Badge Numérique */}
-          <div
+          {!isAdmin && (
+<Link
+            to="/cart"
+            aria-label={`Ouvrir le panier (${cartCount} articles)`}
             style={{
               position: 'relative',
               display: 'flex',
@@ -142,10 +155,54 @@ export const Navbar = () => {
                 {cartCount}
               </span>
             )}
-          </div>
+          </Link>
+)}
 
           {isAuthenticated ? (
             <>
+              <Link to="/orders" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#111', fontSize: '.72rem', fontWeight: 800, letterSpacing: '.8px', textDecoration: 'none' }}>
+                <ClipboardList size={16} /> MES COMMANDES
+              </Link>
+              {isAdmin && (
+                <Link
+                  to="/admin/products"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    padding: '8px 10px',
+                    fontSize: '0.75rem',
+                    fontWeight: 800,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    textDecoration: 'none',
+                    backgroundColor: '#ffffff',
+                    color: '#000000',
+                    border: '1px solid #000000'
+                  }}
+                >
+                  Produits
+                </Link>
+              )}
+              {isAdmin && (
+                <Link
+                  to="/admin/categories"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    padding: '8px 10px',
+                    fontSize: '0.75rem',
+                    fontWeight: 800,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    textDecoration: 'none',
+                    backgroundColor: '#ffffff',
+                    color: '#000000',
+                    border: '1px solid #000000'
+                  }}
+                >
+                  Catégories
+                </Link>
+              )}
               {isAdmin && (
                 <Link
                   to="/admin/users"
@@ -153,7 +210,7 @@ export const Navbar = () => {
                     display: 'flex',
                     alignItems: 'center',
                     gap: '6px',
-                    padding: '8px 14px',
+                    padding: '8px 10px',
                     fontSize: '0.75rem',
                     fontWeight: 800,
                     letterSpacing: '1px',
@@ -255,7 +312,10 @@ export const Navbar = () => {
 
         {/* Section Mobile : Panier + Menu Hamburger */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }} className="mobile-toggle">
-          <div
+          {!isAdmin && (
+<Link
+            to="/cart"
+            aria-label={`Ouvrir le panier (${cartCount} articles)`}
             style={{
               position: 'relative',
               display: 'flex',
@@ -286,7 +346,8 @@ export const Navbar = () => {
                 {cartCount}
               </span>
             )}
-          </div>
+          </Link>
+)}
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -340,6 +401,54 @@ export const Navbar = () => {
 
           {isAuthenticated ? (
             <>
+              {!isAdmin && (
+<Link
+                to="/cart"
+                onClick={() => setMobileMenuOpen(false)}
+                style={{ fontSize: '.95rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#000', textDecoration: 'none' }}
+              >
+                Mon panier ({cartCount})
+              </Link>
+)}
+              <Link
+                to="/orders"
+                onClick={() => setMobileMenuOpen(false)}
+                style={{ fontSize: '.95rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#000', textDecoration: 'none' }}
+              >
+                Mes commandes
+              </Link>
+              {isAdmin && (
+                <Link
+                  to="/admin/products"
+                  onClick={() => setMobileMenuOpen(false)}
+                  style={{
+                    fontSize: '0.95rem',
+                    fontWeight: 800,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    color: '#000000',
+                    textDecoration: 'none'
+                  }}
+                >
+                  Gestion des produits
+                </Link>
+              )}
+              {isAdmin && (
+                <Link
+                  to="/admin/categories"
+                  onClick={() => setMobileMenuOpen(false)}
+                  style={{
+                    fontSize: '0.95rem',
+                    fontWeight: 800,
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    color: '#000000',
+                    textDecoration: 'none'
+                  }}
+                >
+                  Gestion des catégories
+                </Link>
+              )}
               {isAdmin && (
                 <Link
                   to="/admin/users"

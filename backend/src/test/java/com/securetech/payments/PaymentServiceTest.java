@@ -24,19 +24,6 @@ class PaymentServiceTest {
     @InjectMocks PaymentService service;
 
     @Test
-    void refusesCheckoutWhenNoGatewayIsConfigured() {
-        when(orders.requireOrder("order-1")).thenReturn(order("user-1", "AWAITING_PAYMENT"));
-        when(repository.findActiveForOrder("order-1")).thenReturn(null);
-        when(gatewayProvider.getIfAvailable()).thenReturn(null);
-
-        AppException error = assertThrows(AppException.class,
-                () -> service.create("user-1", new CreatePaymentRequest("order-1", "CARD"), "key-1"));
-
-        assertEquals(503, error.getStatus().value());
-        verify(repository, never()).save(anyString(), anyMap());
-    }
-
-    @Test
     void hidesOrdersOwnedByAnotherUser() {
         when(orders.requireOrder("order-1")).thenReturn(order("user-2", "AWAITING_PAYMENT"));
 

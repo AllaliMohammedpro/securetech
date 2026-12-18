@@ -2,11 +2,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Search, SlidersHorizontal, ArrowRight, ShieldCheck, Truck, RotateCcw, Headphones, X, Check, ChevronRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import productsApi from '../services/productsApi';
+import { apiErrorMessage } from '../utils/format';
 import ElectronicsHero from '../features/products/ElectronicsHero';
 import CategoryTabs from '../features/products/CategoryTabs';
 import ProductCard from '../features/products/ProductCard';
-import ProductSpecsModal from '../features/products/ProductSpecsModal';
 import '../features/products/products.css';
 
 /**
@@ -16,61 +17,97 @@ import '../features/products/products.css';
  * - Spotlight des univers électroniques avec visuels pleine section.
  * - Palette monochrome : Noir, Blanc, Gris #ebedee, Rouge promo #e32b2b.
  */
+const UNIVERS_KEYWORDS = {
+  smartphones: ['smartphone', 'téléphone', 'phone'],
+  ordinateurs: ['ordinateur', 'portable', 'laptop', 'computer'],
+  imprimantes: ['imprimante', 'printer'],
+};
+
 export const Home = () => {
   const { isAuthenticated, user, isAdmin } = useAuth();
   const { toast, closeToast } = useCart();
+
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState('featured');
+  const [minPrice, setMinPrice] = useState('');
+  const [maxPrice, setMaxPrice] = useState('');
+  const [brand, setBrand] = useState('');
+  const [brands, setBrands] = useState([]);
+  const [nextCursor, setNextCursor] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [error, setError] = useState(null);
 
   const catalogRef = useRef(null);
 
-  // Chargement initial
   useEffect(() => {
-    const loadInitialData = async () => {
-      setLoading(true);
-      try {
-        const [cats, prods] = await Promise.all([
-          productsApi.getCategories(),
-          productsApi.getProducts({ sortBy })
-        ]);
-        setCategories(cats);
-        setProducts(prods);
-      } catch (err) {
-        console.error('Erreur chargement données produits :', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    loadInitialData();
+    productsApi.getBrands().then(setBrands).catch(() => setBrands([]));
   }, []);
 
-  // Filtrage réactif
+  // Catégories (publiques) : le nom sert de valeur de filtre côté API
   useEffect(() => {
-    const fetchFilteredProducts = async () => {
+    productsApi
+      .getCategories()
+      .then((cats) => setCategories(cats.map((c) => ({ id: c.name, name: c.name }))))
+      .catch(() => setCategories([]));
+  }, []);
+
+  const currentFilters = () => ({
+    q: searchQuery,
+    category: activeCategory === 'all' ? undefined : activeCategory,
+    brand: brand || undefined,
+    minPrice,
+    maxPrice,
+  });
+
+  // Recherche et filtres : requêtes serveur (préfixe du nom, catégorie, fourchette de prix), avec anti-rebond
+  useEffect(() => {
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      setLoading(true);
+      setError(null);
       try {
-        const prods = await productsApi.getProducts({
-          category: activeCategory,
-          search: searchQuery,
-          sortBy
-        });
-        setProducts(prods);
+        const page = await productsApi.getProducts(currentFilters());
+        if (!cancelled) {
+          setProducts(page.products);
+          setNextCursor(page.hasMore ? page.nextCursor : null);
+        }
       } catch (err) {
-        console.error('Erreur filtrage produits :', err);
+        if (!cancelled) {
+          setProducts([]);
+          setNextCursor(null);
+          setError(apiErrorMessage(err, 'Le catalogue est momentanément indisponible.'));
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
       }
+    }, 300);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeCategory, searchQuery, brand, minPrice, maxPrice]);
 
-    const timer = setTimeout(() => {
-      fetchFilteredProducts();
-    }, 200);
-
-    return () => clearTimeout(timer);
-  }, [activeCategory, searchQuery, sortBy]);
+  const loadMore = async () => {
+    if (!nextCursor || loadingMore) return;
+    setLoadingMore(true);
+    try {
+      const page = await productsApi.getProducts({ ...currentFilters(), cursor: nextCursor });
+      setProducts((prev) => [...prev, ...page.products]);
+      setNextCursor(page.hasMore ? page.nextCursor : null);
+    } catch (err) {
+      setError(apiErrorMessage(err, 'Impossible de charger la suite du catalogue.'));
+    } finally {
+      setLoadingMore(false);
+    }
+  };
 
   const scrollToCatalog = () => {
     if (catalogRef.current) {
@@ -78,15 +115,33 @@ export const Home = () => {
     }
   };
 
-  const handleSelectSpotlightCategory = (catId) => {
-    setActiveCategory(catId);
+  // Les univers mis en avant pointent vers la catégorie dont le nom contient l'un des mots-clés (si elle existe)
+  const handleSelectSpotlightCategory = (keywords) => {
+    const match = categories.find((c) => keywords.some((k) => c.name.toLowerCase().includes(k)));
+    if (match) setActiveCategory(match.id);
     scrollToCatalog();
   };
+
+  // Liens de la barre de navigation (/?univers=smartphones) : la valeur est une clé d'une liste blanche,
+  // jamais envoyée telle quelle à l'API.
+  const univers = searchParams.get('univers');
+  useEffect(() => {
+    if (!univers) setActiveCategory('all'); // « Tout le high-tech » : retour à tous les produits
+  }, [univers]);
+
+  useEffect(() => {
+    const keywords = UNIVERS_KEYWORDS[univers];
+    if (!keywords || categories.length === 0) return;
+    handleSelectSpotlightCategory(keywords);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [univers, categories]);
 
   const handleResetFilters = () => {
     setActiveCategory('all');
     setSearchQuery('');
-    setSortBy('featured');
+    setMinPrice('');
+    setMaxPrice('');
+    setBrand('');
   };
 
   return (
@@ -95,8 +150,8 @@ export const Home = () => {
       {/* 1. Hero Showcase Pleine Largeur (L'image prend TOUTE la section sans marge) */}
       <ElectronicsHero
         onExploreClick={scrollToCatalog}
-        onSelectProduct={(p) => setSelectedProduct(p)}
-        featuredProduct={products.find((p) => p.featured)}
+        onSelectProduct={(p) => navigate(`/products/${p.id}`)}
+        featuredProduct={products[0]}
       />
 
       {/* 2. Section Spotlight Univers — Images prenant toute la zone (Style Adidas Categories) */}
@@ -111,7 +166,7 @@ export const Home = () => {
             {/* Univers 1 : Smartphones */}
             <div
               className="adidas-spotlight-card"
-              onClick={() => handleSelectSpotlightCategory('phones')}
+              onClick={() => handleSelectSpotlightCategory(['smartphone', 'téléphone', 'phone'])}
               role="button"
               tabIndex={0}
             >
@@ -134,7 +189,7 @@ export const Home = () => {
             {/* Univers 2 : Ordinateurs & Stations */}
             <div
               className="adidas-spotlight-card"
-              onClick={() => handleSelectSpotlightCategory('computers')}
+              onClick={() => handleSelectSpotlightCategory(['ordinateur', 'portable', 'laptop', 'computer'])}
               role="button"
               tabIndex={0}
             >
@@ -157,7 +212,7 @@ export const Home = () => {
             {/* Univers 3 : Imprimantes Professionnelles */}
             <div
               className="adidas-spotlight-card"
-              onClick={() => handleSelectSpotlightCategory('printers')}
+              onClick={() => handleSelectSpotlightCategory(['imprimante', 'printer'])}
               role="button"
               tabIndex={0}
             >
@@ -190,7 +245,6 @@ export const Home = () => {
             categories={categories}
             activeCategory={activeCategory}
             onSelectCategory={(catId) => setActiveCategory(catId)}
-            totalCount={products.length}
           />
 
           {/* Contrôles de Recherche et Tri */}
@@ -201,7 +255,9 @@ export const Home = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="RECHERCHER PAR MODÈLE (IPHONE, MACBOOK, HP...), MARQUE..."
+                placeholder="RECHERCHER PAR DÉBUT DE NOM (IPHONE, MACBOOK...)"
+                maxLength={50}
+                aria-label="Rechercher un produit"
                 className="adidas-search-input"
               />
               {searchQuery && (
@@ -225,20 +281,47 @@ export const Home = () => {
             </div>
 
             <div className="adidas-sort-wrap">
-              <span style={{ fontSize: '0.75rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#000000', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <SlidersHorizontal size={14} />
-                TRIER :
-              </span>
               <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
+                value={brand}
+                onChange={(e) => setBrand(e.target.value)}
+                aria-label="Filtrer par marque"
                 className="adidas-sort-select"
               >
-                <option value="featured">EN VEDETTE & POPULAIRES</option>
-                <option value="price_asc">PRIX CROISSANT (MAD ↗)</option>
-                <option value="price_desc">PRIX DÉCROISSANT (MAD ↘)</option>
-                <option value="rating">MEILLEURES ÉVALUATIONS</option>
+                <option value="">TOUTES LES MARQUES</option>
+                {brands.map((b) => (
+                  <option key={b} value={b}>{b}</option>
+                ))}
               </select>
+            </div>
+            <div className="adidas-sort-wrap">
+              <span style={{ fontSize: '0.75rem', fontWeight: 800, letterSpacing: '1px', textTransform: 'uppercase', color: '#000000', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <SlidersHorizontal size={14} />
+                PRIX (MAD) :
+              </span>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                inputMode="decimal"
+                value={minPrice}
+                onChange={(e) => setMinPrice(e.target.value)}
+                placeholder="MIN"
+                aria-label="Prix minimum"
+                className="adidas-sort-select"
+                style={{ width: '90px' }}
+              />
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                inputMode="decimal"
+                value={maxPrice}
+                onChange={(e) => setMaxPrice(e.target.value)}
+                placeholder="MAX"
+                aria-label="Prix maximum"
+                className="adidas-sort-select"
+                style={{ width: '90px' }}
+              />
             </div>
           </div>
 
@@ -259,15 +342,32 @@ export const Home = () => {
               </p>
               <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
             </div>
+          ) : error ? (
+            <div role="alert" style={{ backgroundColor: '#f5f5f5', padding: '48px 20px', textAlign: 'center', marginBottom: '40px' }}>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 900, textTransform: 'uppercase', color: '#e32b2b', margin: '0 0 8px 0' }}>
+                CATALOGUE INDISPONIBLE
+              </h3>
+              <p style={{ color: '#767677', fontSize: '0.875rem', margin: 0 }}>{error}</p>
+            </div>
           ) : products.length > 0 ? (
+            <div>
             <div className="adidas-products-grid">
               {products.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onQuickView={(p) => setSelectedProduct(p)}
-                />
+                <ProductCard key={product.id} product={product} />
               ))}
+            </div>
+            {nextCursor && (
+              <div style={{ textAlign: 'center', margin: '32px 0' }}>
+                <button
+                  onClick={loadMore}
+                  disabled={loadingMore}
+                  className="adidas-btn-primary"
+                  style={{ backgroundColor: '#000000', color: '#ffffff', borderColor: '#000000', display: 'inline-flex' }}
+                >
+                  <span>{loadingMore ? 'Chargement...' : 'Charger plus de produits'}</span>
+                </button>
+              </div>
+            )}
             </div>
           ) : (
             <div style={{
@@ -329,14 +429,6 @@ export const Home = () => {
           </div>
         </section>
 
-        {/* 5. Modale Quick Specs */}
-        {selectedProduct && (
-          <ProductSpecsModal
-            product={selectedProduct}
-            onClose={() => setSelectedProduct(null)}
-          />
-        )}
-
         {/* 6. Notification Toast Adidas */}
         {toast && (
           <div className="adidas-toast">
@@ -357,7 +449,6 @@ export const Home = () => {
             </button>
           </div>
         )}
-
       </div>
     </div>
   );

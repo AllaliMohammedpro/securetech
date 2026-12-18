@@ -6,6 +6,7 @@ import com.securetech.security.CustomAuthenticationEntryPoint;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -102,7 +103,9 @@ public class SecurityConfig {
                                 "/api/auth/refresh",
                                 "/api/auth/logout",
                                 "/api/auth/verify-email",
-                                "/api/auth/resend-verification"
+                                "/api/auth/resend-verification",
+                                "/api/auth/forgot-password",
+                                "/api/auth/reset-password"
                         ).permitAll()
 
                         // Endpoints Actuator restreints (Health / Info uniquement)
@@ -118,8 +121,8 @@ public class SecurityConfig {
                         // Endpoint public de vérification de statut de l'API
                         .requestMatchers("/api/status", "/api/public/**").permitAll()
 
-                        // Endpoints publics pour le catalogue de produits électroniques (Consultation ouverte)
-                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/products", "/api/products/**").permitAll()
+                        // Consultation publique du catalogue (lecture seule, l'écriture reste réservée à l'ADMIN)
+                        .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/**", "/api/categories", "/api/reviews/*").permitAll()
 
                         // TOUT LE RESTE EST STRICTEMENT AUTHENTIFIE (DENY-BY-DEFAULT)
                         .anyRequest().authenticated()

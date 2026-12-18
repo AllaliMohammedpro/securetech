@@ -34,7 +34,7 @@ public class PaymentService {
         Map<String,Object> active = repository.findActiveForOrder(request.orderId());
         if (active != null) return view(active);
         PaymentGateway gateway = gatewayProvider.getIfAvailable();
-        if (gateway == null) throw new AppException("Aucun fournisseur de paiement n'est configuré. Le paiement n'a pas été créé.", HttpStatus.SERVICE_UNAVAILABLE);
+        if (gateway == null) throw new AppException("Aucun fournisseur de paiement n'est configuré.", HttpStatus.SERVICE_UNAVAILABLE);
         String safeKey = idempotencyKey == null || idempotencyKey.isBlank() ? java.util.UUID.randomUUID().toString() : idempotencyKey.trim();
         if (safeKey.length() > 128) throw new AppException("La clé d'idempotence est trop longue.", HttpStatus.BAD_REQUEST);
         String paymentId = digest(userId + ":" + safeKey);
@@ -49,6 +49,9 @@ public class PaymentService {
         doc.put("orderId", request.orderId()); doc.put("userId", userId); doc.put("status", "PENDING");
         doc.put("method", request.method().trim().toUpperCase()); doc.put("provider", session.provider());
         doc.put("providerReference", session.providerReference()); doc.put("checkoutUrl", session.checkoutUrl());
+        if (gateway instanceof SimulatedPaymentGateway simulatedGateway) {
+            doc.put("checkoutToken", simulatedGateway.checkoutToken(paymentId, request.orderId()));
+        }
         doc.put("currency", order.get("currency")); doc.put("amountMinor", order.get("totalMinor"));
         doc.put("idempotencyKey", safeKey); doc.put("createdAt", now); doc.put("updatedAt", now);
         repository.save(paymentId, doc);

@@ -30,7 +30,124 @@ class OrderServiceTest {
     @Mock OrderRepository orders;
     @Mock CartService carts;
     @Mock Firestore firestore;
+    @Mock StockService stock;
     @InjectMocks OrderService service;
+
+    private void mockProduct(String id, Map<String, Object> data) {
+        CollectionReference products = mock(CollectionReference.class);
+        DocumentReference productRef = mock(DocumentReference.class);
+        DocumentSnapshot product = mock(DocumentSnapshot.class);
+        lenient().when(firestore.collection("products")).thenReturn(products);
+        lenient().when(products.document(id)).thenReturn(productRef);
+        lenient().when(productRef.get()).thenReturn(ApiFutures.immediateFuture(product));
+        lenient().when(product.exists()).thenReturn(true);
+        lenient().when(product.getData()).thenReturn(data);
+    }
+
+    private Map<String, Object> orderWith(String status) {
+        Map<String, Object> data = orderDocument();
+        data.put("status", status);
+        return data;
+    }
+
+    @Test
+    void reservesStockWhenOrderIsCreated() {
+        when(carts.get("user-1")).thenReturn(new CartResponse(List.of(new CartItemResponse("p-1", 2, null)), null));
+        mockProduct("p-1", Map.of("name", "Phone", "price", 12.34, "currency", "MAD", "available", true, "stock", 5));
+        when(orders.create(anyMap())).thenReturn("order-1");
+        when(orders.find("order-1")).thenReturn(orderDocument());
+
+        service.create("user-1", request());
+
+        verify(stock).reserve(List.of(new StockService.StockLine("p-1", 2)));
+    }
+
+    @Test
+    void releasesStockWhenOrderCannotBeSaved() {
+        when(carts.get("user-1")).thenReturn(new CartResponse(List.of(new CartItemResponse("p-1", 2, null)), null));
+        mockProduct("p-1", Map.of("name", "Phone", "price", 12.34, "currency", "MAD", "available", true, "stock", 5));
+        when(orders.create(anyMap())).thenThrow(new AppException("Impossible de créer la commande.", org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE));
+
+        assertThrows(AppException.class, () -> service.create("user-1", request()));
+
+        verify(stock).release(List.of(new StockService.StockLine("p-1", 2)));
+        verify(carts, never()).clear(anyString());
+    }
+
+    @Test
+    void sameIdempotencyKeyReturnsExistingOrderWithoutTouchingStock() {
+        when(orders.findIfExists(anyString())).thenReturn(orderDocument());
+
+        var result = service.create("user-1", request(), "key-1");
+
+        assertEquals("order-1", result.id());
+        verifyNoInteractions(stock);
+        verify(orders, never()).create(anyMap());
+        verify(orders, never()).createWithId(anyString(), anyMap());
+    }
+
+    @Test
+    void concurrentDuplicateWithSameKeyGivesBackStockAndExistingOrder() {
+        when(orders.findIfExists(anyString())).thenReturn(null);
+        when(carts.get("user-1")).thenReturn(new CartResponse(List.of(new CartItemResponse("p-1", 2, null)), null));
+        mockProduct("p-1", Map.of("name", "Phone", "price", 12.34, "currency", "MAD", "available", true, "stock", 5));
+        when(orders.createWithId(anyString(), anyMap())).thenReturn(false);
+        when(orders.find(anyString())).thenReturn(orderDocument());
+
+        var result = service.create("user-1", request(), "key-1");
+
+        assertEquals("order-1", result.id());
+        verify(stock).reserve(anyList());
+        verify(stock).release(List.of(new StockService.StockLine("p-1", 2)));
+        verify(carts, never()).clear(anyString());
+    }
+
+    @Test
+    void rejectsTooLongIdempotencyKey() {
+        AppException error = assertThrows(AppException.class, () -> service.create("user-1", request(), "k".repeat(129)));
+        assertEquals(400, error.getStatus().value());
+    }
+
+    @Test
+    void customerCancelRestoresStockOnce() {
+        when(orders.find("order-1")).thenReturn(orderWith("AWAITING_PAYMENT"));
+        when(orders.updateStatusIfCurrent("order-1", "AWAITING_PAYMENT", "CANCELLED")).thenReturn(true);
+
+        service.cancel("user-1", "order-1");
+
+        verify(stock).release(List.of(new StockService.StockLine("p-1", 2)));
+    }
+
+    @Test
+    void cancelLostRaceDoesNotRestoreStockTwice() {
+        when(orders.find("order-1")).thenReturn(orderWith("AWAITING_PAYMENT"));
+        when(orders.updateStatusIfCurrent("order-1", "AWAITING_PAYMENT", "CANCELLED")).thenReturn(false);
+
+        AppException error = assertThrows(AppException.class, () -> service.cancel("user-1", "order-1"));
+
+        assertEquals(409, error.getStatus().value());
+        verifyNoInteractions(stock);
+    }
+
+    @Test
+    void adminCancellingPaidOrderRestoresStock() {
+        when(orders.find("order-1")).thenReturn(orderWith("PAID"));
+        when(orders.updateStatusIfCurrent("order-1", "PAID", "CANCELLED")).thenReturn(true);
+
+        service.updateStatus("order-1", "CANCELLED");
+
+        verify(stock).release(List.of(new StockService.StockLine("p-1", 2)));
+    }
+
+    @Test
+    void shippingAnOrderDoesNotTouchStock() {
+        when(orders.find("order-1")).thenReturn(orderWith("PROCESSING"));
+        when(orders.updateStatusIfCurrent("order-1", "PROCESSING", "SHIPPED")).thenReturn(true);
+
+        service.updateStatus("order-1", "SHIPPED");
+
+        verifyNoInteractions(stock);
+    }
 
     @Test
     void createsOrderWithServerPriceSnapshotAndClearsCart() throws Exception {
