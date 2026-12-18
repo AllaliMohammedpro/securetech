@@ -33,7 +33,10 @@ PY
 command_id=$(aws ssm send-command --instance-ids "$AWS_INSTANCE_ID" --document-name AWS-RunShellScript \
   --parameters file://ssm-parameters.json --comment "SecureTech release $GITHUB_SHA" --query Command.CommandId --output text)
 for ((attempt=1; attempt<=90; attempt++)); do
-  status=$(aws ssm get-command-invocation --command-id "$command_id" --instance-id "$AWS_INSTANCE_ID" --query Status --output text)
+  if ! status=$(aws ssm get-command-invocation --command-id "$command_id" --instance-id "$AWS_INSTANCE_ID" --query Status --output text); then
+    sleep 10
+    continue
+  fi
   case "$status" in
     Success) echo "EC2 deployment verified ($STAGING_MODE)."; exit 0 ;;
     Failed|Cancelled|TimedOut|Cancelling) echo "::error::EC2 deployment $status. Inspect SSM command $command_id."; exit 1 ;;
