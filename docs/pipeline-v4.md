@@ -14,7 +14,11 @@ Le workflow existant conserve la V2 et Trivy. Le staging V4 démarre aussi Prome
 
 Le premier scan local a signalé trois types d'alertes moyennes : source d'images HTTPS large dans la CSP, styles inline autorisés par la CSP et intégrité SRI absente sur une ressource externe. Le seuil Medium initialement choisi pendant la préparation a été remplacé par High pour ce staging. Ces risques sont conservés comme points de durcissement du frontend ; ils ne sont pas présentés comme corrigés.
 
-Le job conteneurs couvre ces contrôles, puis la publication GHCR est réservée aux push sur `develop-final`. Les PR ciblant `develop-final` sont maintenant écoutées. Cette décision suit la nouvelle branche commune choisie par l'équipe.
+Les contrôles V4 s'exécutent sur les push `feature/**`, `develop-final` et `main`, ainsi que sur les PR ciblant les branches d'intégration ou de publication. Le déclencheur historique `develop` est également conservé. La publication GHCR et le déploiement EC2 sont réservés aux push sur `main`, après réussite des contrôles. Les PR ciblant `main` ne déploient pas.
+
+Le workflow de l'équipe est `feature/*` → PR vers `develop-final` → PR vers `main`. L'équipe partage la V4 dès son intégration dans `develop-final`. Les développeurs peuvent tester et fusionner vers `develop-final` avec EC2 arrêtée. Le responsable du déploiement démarre EC2 avant une fusion vers `main` et attend que Systems Manager soit Online. Aucun démarrage automatique du serveur n'est configuré.
+
+La politique de confiance du rôle GitHub est versionnée dans `devops/aws/github-oidc-trust.json`. Pour appliquer cette même restriction dans le compte du projet : `aws iam update-assume-role-policy --role-name securetech-github-deploy --policy-document file://devops/aws/github-oidc-trust.json --profile securetech --region eu-north-1`.
 
 ## Dashboard 5W
 
@@ -35,9 +39,9 @@ Le 18 décembre 2026, le profil dédié `securetech` a été authentifié. La le
 
 Le staging privé a été créé : EC2 `i-07277e317483662c6`, `t3.small`, disque chiffré 20 Go, Stockholm, accès SSM sans port entrant. La prévisualisation du commit `6965172` a passé les vérifications HTTP, Prometheus et logs 5W sur EC2. Les tunnels utilisent 18080 pour le site et 13000 pour Grafana.
 
-Le bucket privé chiffré `securetech-preview-777772035783-eu-north-1` transporte les archives, expirées après un jour. Le rôle de l'instance peut lire le préfixe `previews/`. Le rôle `securetech-github-deploy` utilise OIDC, limité au dépôt et à la branche `develop-final`, pour déposer des archives et appeler SSM sur cette instance. Les variables GitHub `AWS_INSTANCE_ID`, `AWS_STAGING_BUCKET`, `AWS_DEPLOY_ROLE_ARN`, `AWS_STAGING_MODE` sont configurées.
+Le bucket privé chiffré `securetech-preview-777772035783-eu-north-1` transporte les archives, expirées après un jour. Le rôle de l'instance peut lire le préfixe `previews/`. Le rôle `securetech-github-deploy` utilise OIDC, limité au dépôt et à la branche `main`, pour déposer des archives et appeler SSM sur cette instance. Les variables GitHub `AWS_INSTANCE_ID`, `AWS_STAGING_BUCKET`, `AWS_DEPLOY_ROLE_ARN`, `AWS_STAGING_MODE` sont configurées.
 
-Après publication GHCR sur push dans `develop-final`, le job EC2 transfère les mêmes archives validées, vérifie leur empreinte et applique la release. Le premier essai était hors ligne ; après autorisation de l'utilisateur, le staging a été connecté au projet Firestore `securitetech`. L'identifiant est stocké dans le paramètre chiffré `/securetech/staging/firebase-service-account` et installé dans `/opt/securetech/secrets/firebase.json`, lisible par le backend UID 10001. La variable GitHub `AWS_STAGING_MODE` vaut désormais `cloud`.
+Après publication GHCR sur push dans `main`, le job EC2 transfère les mêmes archives validées, vérifie leur empreinte et applique la release. Le serveur actuel reste le staging privé existant ; ce changement de branche ne crée pas d'environnement de production supplémentaire. Le premier essai était hors ligne ; après autorisation de l'utilisateur, le staging a été connecté au projet Firestore `securitetech`. L'identifiant est stocké dans le paramètre chiffré `/securetech/staging/firebase-service-account` et installé dans `/opt/securetech/secrets/firebase.json`, lisible par le backend UID 10001. La variable GitHub `AWS_STAGING_MODE` vaut désormais `cloud`.
 
 La validation du catalogue via le tunnel a renvoyé 20 produits sur la première page, une suite de pagination, 11 marques et une URL d'image pour chacun des 20 produits. Le passage en mode cloud a nécessité de supprimer réellement la variable d'environnement `FIRESTORE_EMULATOR_HOST` : une chaîne vide était interprétée comme une adresse d'émulateur invalide par le SDK Google. Le rechargement de Nginx après remplacement du backend évite également de conserver son ancienne adresse Docker. Les autres parcours métier restent à vérifier séparément.
 

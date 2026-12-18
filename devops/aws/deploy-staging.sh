@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # Run from the checked-out release root on the EC2 staging host after GHCR login.
-: "${RELEASE_SHA:?Set the validated develop-final commit SHA}"
+: "${RELEASE_SHA:?Set the validated main commit SHA}"
 : "${GITHUB_REPOSITORY:?Set owner/repository}"
 : "${STAGING_JWT_SECRET:?Provide a staging key outside Git}"
 : "${GRAFANA_ADMIN_PASSWORD:?Provide a Grafana password outside Git}"

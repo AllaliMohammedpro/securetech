@@ -6,6 +6,7 @@ on:
       - 'feature/**'
       - develop
       - develop-final
+      - main
   pull_request:
     branches:
       - develop
@@ -386,7 +387,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Transmettre les images validées au job de publication
-        if: github.event_name == 'push' && github.ref == 'refs/heads/develop-final'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v7
         with:
           name: validated-images
@@ -397,7 +398,7 @@ jobs:
   publish-images:
     name: V3 - Publication GHCR
     needs: containers
-    if: github.event_name == 'push' && github.ref == 'refs/heads/develop-final'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -426,7 +427,7 @@ jobs:
   deploy-staging:
     name: V4 - Déploiement EC2 privé
     needs: publish-images
-    if: github.event_name == 'push' && github.ref == 'refs/heads/develop-final'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     concurrency:
