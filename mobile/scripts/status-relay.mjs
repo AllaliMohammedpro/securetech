@@ -1,8 +1,24 @@
+import { Buffer } from 'node:buffer';
 import { createServer } from 'node:http';
 import { isIPv4 } from 'node:net';
 
+const upstreamOrigin = 'http://127.0.0.1:8080';
 const statusPath = '/api/status';
-const upstreamUrl = 'http://127.0.0.1:8080' + statusPath;
+const collectionPath = '/api/products';
+const exactRoutes = new Set([statusPath, collectionPath, '/api/categories', '/api/products/brands']);
+const uuidSource = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
+const uuidPattern = new RegExp('^' + uuidSource + '$');
+const resourceRoute = new RegExp('^/api/(?:products|reviews)/' + uuidSource + '$');
+const boundedSearch = /^[^\p{Cc}<>]{1,50}$/u;
+const filterPattern = /^[\p{L}0-9 &'.-]{1,50}$/u;
+const pricePattern = /^(?:0|[1-9]\d{0,6})(?:\.\d{1,2})?$/;
+const publicErrors = new Map([
+  [400, 'Paramètres invalides'],
+  [404, 'Ressource indisponible'],
+  [429, 'Trop de requêtes'],
+  [503, 'Service temporairement indisponible'],
+]);
+const maxResponseBytes = 1024 * 1024;
 
 function isLocalAddress(address) {
   return typeof address === 'string' && isIPv4(address) &&
@@ -19,8 +35,48 @@ function sendJson(response, status, payload, extraHeaders) {
   response.end(JSON.stringify(payload));
 }
 
-async function readBackendStatus() {
-  const response = await fetch(upstreamUrl, {
+function validatePrice(value) {
+  return pricePattern.test(value) && Number(value) <= 1_000_000;
+}
+
+const queryValidators = new Map([
+  ['q', (value) => value.length <= 50 && value === value.trim() && boundedSearch.test(value)],
+  ['category', (value) => value === value.trim() && filterPattern.test(value)],
+  ['brand', (value) => value === value.trim() && filterPattern.test(value)],
+  ['minPrice', validatePrice],
+  ['maxPrice', validatePrice],
+  ['limit', (value) => /^(?:[1-9]|[1-4]\d|50)$/.test(value)],
+  ['cursor', (value) => uuidPattern.test(value)],
+]);
+
+function validatedQuery(rawQuery) {
+  if (rawQuery.length === 0 || rawQuery.length > 1024) {
+    return null;
+  }
+  try {
+    decodeURIComponent(rawQuery);
+  } catch {
+    return null;
+  }
+
+  const parameters = new URLSearchParams();
+  for (const [key, value] of new URLSearchParams(rawQuery)) {
+    const validate = queryValidators.get(key);
+    if (!validate?.(value) || parameters.has(key)) {
+      return null;
+    }
+    parameters.set(key, value);
+  }
+  if (parameters.size === 0 ||
+      (parameters.has('minPrice') && parameters.has('maxPrice') &&
+      Number(parameters.get('minPrice')) > Number(parameters.get('maxPrice')))) {
+    return null;
+  }
+  return parameters.toString();
+}
+
+async function readUpstream(path) {
+  const response = await fetch(upstreamOrigin + path, {
     method: 'GET',
     headers: { Accept: 'application/json' },
     redirect: 'error',
@@ -28,29 +84,56 @@ async function readBackendStatus() {
   });
 
   if (!response.ok) {
-    throw new Error('Backend unavailable');
+    await response.body?.cancel().catch(() => undefined);
+    return { status: response.status };
+  }
+  const contentType = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+  if (contentType !== 'application/json' || !response.body ||
+      Number(response.headers.get('content-length')) > maxResponseBytes) {
+    await response.body?.cancel().catch(() => undefined);
+    throw new Error('Unexpected response');
   }
 
-  const data = await response.json();
-  if (data?.application !== 'SecureTech' || data.status !== 'UP') {
-    throw new Error('Unexpected status');
+  const reader = response.body.getReader();
+  const chunks = [];
+  let length = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) {
+        break;
+      }
+      length += value.length;
+      if (length > maxResponseBytes) {
+        throw new Error('Response too large');
+      }
+      chunks.push(value);
+    }
+  } finally {
+    await reader.cancel().catch(() => undefined);
+    reader.releaseLock();
   }
 
-  return { application: 'SecureTech', status: 'UP' };
+  return { status: response.status, body: JSON.parse(Buffer.concat(chunks).toString('utf8')) };
 }
 
-export function createStatusRelay(allowedIP, readStatus = readBackendStatus) {
+export function createPublicRelay(allowedIP, readPublicData = readUpstream) {
   if (!isLocalAddress(allowedIP)) {
     throw new Error('RELAY_ALLOWED_IP doit être une adresse IPv4 privée ou de boucle locale.');
   }
 
-  const relay = createServer(
+  return createServer(
     { headersTimeout: 5000, requestTimeout: 6000, keepAliveTimeout: 2000 },
     async (request, response) => {
       if (request.socket.remoteAddress !== allowedIP) {
         return sendJson(response, 403, { error: 'Accès refusé' });
       }
-      if (request.url !== statusPath) {
+
+      const rawTarget = request.url ?? '';
+      const queryIndex = rawTarget.indexOf('?');
+      const path = queryIndex === -1 ? rawTarget : rawTarget.slice(0, queryIndex);
+      if (rawTarget.includes('#') || (!exactRoutes.has(path) && !resourceRoute.test(path)) ||
+          (queryIndex !== -1 && path !== collectionPath)) {
         return sendJson(response, 404, { error: 'Route indisponible' });
       }
       if (request.method !== 'GET') {
@@ -60,15 +143,31 @@ export function createStatusRelay(allowedIP, readStatus = readBackendStatus) {
         return sendJson(response, 400, { error: 'Corps de requête refusé' });
       }
 
+      const query = queryIndex === -1 ? '' : validatedQuery(rawTarget.slice(queryIndex + 1));
+      if (query === null) {
+        return sendJson(response, 400, { error: 'Paramètres invalides' });
+      }
+
       try {
-        const { application, status } = await readStatus();
-        sendJson(response, 200, { application, status });
+        const { status, body } = await readPublicData(path + (query ? '?' + query : ''));
+        if (publicErrors.has(status)) {
+          return sendJson(response, status, { error: publicErrors.get(status) });
+        }
+        if (status !== 200 || body === null || typeof body !== 'object') {
+          throw new Error('Unexpected response');
+        }
+        if (path === statusPath) {
+          if (body.application !== 'SecureTech' || body.status !== 'UP') {
+            throw new Error('Unexpected status');
+          }
+          return sendJson(response, 200, { application: body.application, status: body.status });
+        }
+        sendJson(response, 200, body);
       } catch {
         sendJson(response, 502, { error: 'Service de test indisponible' });
       }
     },
   );
-  return relay;
 }
 
 if (import.meta.main) {
@@ -86,13 +185,13 @@ if (import.meta.main) {
     process.exit(1);
   }
 
-  const relay = createStatusRelay(allowedIP);
+  const relay = createPublicRelay(allowedIP);
   relay.on('error', (error) => {
     console.error('Relais arrêté : ' + (error.code ?? 'erreur réseau'));
     process.exitCode = 1;
   });
   relay.listen(port, bindIP, () => {
-    console.log('Relais SecureTech : http://' + bindIP + ':' + port + statusPath);
+    console.log('Relais SecureTech en écoute sur http://' + bindIP + ':' + port);
     console.log('Adresse cliente autorisée : ' + allowedIP + '. Ctrl+C pour arrêter.');
   });
 }

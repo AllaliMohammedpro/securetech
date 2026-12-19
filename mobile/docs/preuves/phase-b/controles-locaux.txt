@@ -1,0 +1,50 @@
+> securetech-mobile@0.1.0 typecheck
+> tsc --noEmit
+
+
+> securetech-mobile@0.1.0 lint
+> eslint app src tests scripts
+
+
+> securetech-mobile@0.1.0 test
+> jest --runInBand
+
+
+Test Suites: 6 passed, 6 total
+Tests:       51 passed, 51 total
+Snapshots:   0 total
+Time:        4.48 s
+Ran all test suites.
+
+> securetech-mobile@0.1.0 test:relay
+> node --test scripts/status-relay.test.mjs
+
+✔ sert un statut JSON au client autorisé et supprime les champs étrangers (50.344571ms)
+✔ refuse les autres routes et les paramètres de requête sans appeler le backend (27.820237ms)
+✔ refuse POST, PUT, PATCH, DELETE, OPTIONS et HEAD sur la route autorisée (19.72369ms)
+✔ refuse un corps sur GET /api/status (6.142769ms)
+✔ refuse une adresse cliente différente même avec un en-tête X-Forwarded-For (4.147772ms)
+✔ masque le détail de l’erreur amont (5.147599ms)
+✔ rejette les adresses autorisées publiques ou les jokers (0.55488ms)
+✔ autorise uniquement les lectures de catalogue et transmet les paramètres validés (15.310429ms)
+✔ rejette les filtres incorrects, inconnus ou répétés avant Spring (28.767375ms)
+✔ protège les routes privées, les identifiants et les méthodes du catalogue (23.463139ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 311.073364
+
+Contrat REST validé par le client TypeScript via le relais
+Produits : 65 ; pages : 6
+Catégories : 12 ; marques : 9
+Fiche : HTTP 200 ; avis validés pour la fiche : 2
+Recherche avec filtres : 2 résultat(s)
+URL d’images autorisées : 65 / 65 (validation d’URL, sans accès au CDN)
+
+Exports Metro :
+_expo/static/js/android/entry-1ceebc0cdeb5be6b672a7f974d20451c.hbc (2.6MB)
+_expo/static/js/ios/entry-013e4d599a425f3bd18bfc7581c968f8.hbc (2.6MB)
