@@ -20,7 +20,7 @@ const publicErrors = new Map([
 ]);
 const maxResponseBytes = 1024 * 1024;
 
-function isLocalAddress(address) {
+export function isLocalAddress(address) {
   return typeof address === 'string' && isIPv4(address) &&
     /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|127\.)/.test(address);
 }

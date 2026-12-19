@@ -1,0 +1,16 @@
+SecureTech Phase C — Contrôles du 19 décembre 2026, après correction de la rotation
+Périmètre : Spring MockMvc, Firestore Emulator 127.0.0.1:18086, projet demo-securetech-refresh-regression, comptes fictifs.
+Suite backend Maven : 194 réussis, 0 échec, 0 erreur, 0 ignoré.
+Source : backend/target/surefire-reports/TEST-com.securetech.auth.RefreshRotationEmulatorTest.xml, sans corps ni en-têtes sensibles.
+
+OK | rotationPersistsCanonicalRevocation | HTTP 200 ; revoked canonique ; parent et successeur reliés.
+OK | consumedRefreshIsRejected | HTTP 401 sans JWT ni cookie neuf ; successeur refusé après révocation de famille.
+OK | concurrentRefreshCreatesOneSuccessor | Un HTTP 200, un HTTP 401 sans émission et un seul successeur ; famille révoquée.
+OK | legacyRevocationIsPreserved | Les trois formats historiques révoqués restent refusés ; écriture du champ canonique.
+OK | familyAndUserRevocationPersist | Périmètres de révocation vérifiés par relecture indépendante.
+OK | technicalFailureDoesNotIssueSession | HTTP 503 sans JWT, cookie neuf ni successeur.
+OK | expiredParentCannotRotateFromStaleRead | Expiration vérifiée dans la transaction ; aucun successeur.
+OK | logoutStillRevokesPresentedRefresh | HTTP 204 et expiration du cookie ; refresh refusé avec HTTP 401.
+OK | webRegistrationToLogoutContract | Inscription 201, connexion 200, refresh 200, profil 200, logout 204 et refresh révoqué 401.
+
+Frontend web sous Node.js 24 : Vitest 24/24, compilation Vite réussie.

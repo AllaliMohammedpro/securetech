@@ -1,0 +1,25 @@
+SecureTech Phase C — Contrôle du 19 décembre 2026, avant correction
+Backend de référence : 22f6159
+Périmètre : Spring Boot en boucle locale, émulateur Firestore demo-securetech-session, comptes fictifs.
+Source : sortie du contrôle local archivée dans securetech-runtime.local/phase-c-session/controle-session.txt.
+
+OK | autorité inconnue refusée par la validation TLS
+OK | TLS de confiance, liste des routes, méthodes et profil protégé
+OK | compte fictif, 403 avant confirmation, 401 mauvais mot de passe, login après confirmation
+OK | cookie HttpOnly/Secure/SameSite Strict, profil authentifié
+OBS | émission dès l’inscription et emailVerified=false au profil malgré le login confirmé
+OK | nouveau JWT et nouveau cookie émis au refresh
+ÉCHEC | Rejet du refresh remplacé : HTTP 200, attendu 401
+NON VALIDÉ | révocation de la famille après rejet d’un ancien refresh
+OBS | emailVerified=false sur refresh malgré la confirmation
+OK | logout 204, cookie supprimé et refresh sans cookie refusé
+OK | Révocation du refresh côté serveur après logout : HTTP 401, attendu 401
+OBS | JWT encore accepté immédiatement après logout (durée annoncée : 900 s à l’émission)
+
+Lecture en boucle locale de la collection refresh_tokens dans l’émulateur. Projection limitée aux deux champs de révocation, agrégée sans identifiant de document ni donnée de session.
+Ordre des champs : (revoked, isRevoked). « absent » signifie que le champ était absent.
+(false, absent) : 4 documents
+(false, true)   : 1 document
+(true, true)    : 1 document
+
+Le document avec revoked=false et isRevoked=true confirme la coexistence des deux états incompatibles. Le scénario concurrent reste à valider après correction.

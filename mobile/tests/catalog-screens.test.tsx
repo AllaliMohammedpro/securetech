@@ -28,6 +28,9 @@ const metrics = {
 };
 const fetchPage = jest.mocked(getProducts);
 
+// Load the native ScrollView module before timing the test body on a cold Jest cache.
+void jest.requireActual<typeof import('react-native')>('react-native').ScrollView;
+
 function openScreen(Screen: React.ComponentType) {
   return render(<SafeAreaProvider initialMetrics={metrics}><Screen /></SafeAreaProvider>);
 }

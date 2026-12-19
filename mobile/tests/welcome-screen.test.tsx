@@ -3,6 +3,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { WelcomeScreen } from '../src/features/status/WelcomeScreen';
 import { fetchBackendStatus, StatusError } from '../src/services/backend-status';
 
+jest.mock('expo-router', () => ({ Link: 'Text' }));
+
 jest.mock('../src/services/backend-status', () => ({
   ...jest.requireActual('../src/services/backend-status'),
   fetchBackendStatus: jest.fn(),
@@ -52,4 +54,18 @@ it('permet de réessayer après une erreur', async () => {
   await fireEvent.press(screen.getByRole('button', { name: 'Réessayer' }));
   expect(await screen.findByText('Connecté à SecureTech')).toBeOnTheScreen();
   expect(fetchStatus).toHaveBeenCalledTimes(2);
+});
+
+it('utilise uniquement HTTPS quand l’origine de diagnostic est configurée', async () => {
+  const previous = process.env.EXPO_PUBLIC_HTTPS_PROBE_URL;
+  process.env.EXPO_PUBLIC_HTTPS_PROBE_URL = 'https://192.168.1.10:18443';
+  fetchStatus.mockResolvedValue({ application: 'SecureTech', status: 'UP' });
+  try {
+    await renderScreen();
+    expect(await screen.findByText('Diagnostic HTTPS du serveur')).toBeOnTheScreen();
+    expect(fetchStatus).toHaveBeenCalledWith('https://192.168.1.10:18443', false, expect.anything());
+  } finally {
+    if (previous === undefined) delete process.env.EXPO_PUBLIC_HTTPS_PROBE_URL;
+    else process.env.EXPO_PUBLIC_HTTPS_PROBE_URL = previous;
+  }
 });

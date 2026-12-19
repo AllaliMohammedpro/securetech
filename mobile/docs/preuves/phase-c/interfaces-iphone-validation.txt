@@ -1,0 +1,6 @@
+Phase C — Validation manuelle des écrans Compte sur iPhone avec Expo Go
+Source : confirmation de Mohammed BELEFQIH, avec un compte fictif.
+Portée confirmée : inscription, confirmation e-mail, connexion, consultation du profil, modification du profil, récupération du mot de passe, restauration de session et déconnexion.
+Résultat déclaré : tous les parcours fonctionnent. La Phase C est validée sur iOS avec Expo Go.
+Le parcours complet sur Android reste à effectuer.
+Les codes du diagnostic de session sont conservés dans session-expo-go-iphone.txt.

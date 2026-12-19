@@ -1,0 +1,14 @@
+Phase C — session Expo Go sur iPhone, 19 décembre 2026
+Source : résultats du test manuel confirmés par Mohammed BELEFQIH.
+Périmètre : compte fictif confirmé, relais HTTPS temporaire, Spring Boot et Firestore Emulator en boucle locale.
+
+OK | Connexion : HTTP 200
+OK | Accès au profil : HTTP 200
+OK | Premier renouvellement : HTTP 200
+OK | Deuxième renouvellement : HTTP 200
+OK | Fermeture complète et réouverture d’Expo Go : effectuées
+OK | Restauration sans nouvelle connexion : HTTP 200
+OK | Déconnexion : HTTP 204
+OK | Renouvellement après déconnexion : HTTP 401
+
+La restauration démontre que le cookie de renouvellement a persisté sur cet appareil après fermeture. Le rejet du jeton remplacé a été vérifié séparément en boucle locale dans web-et-relais-session.txt.

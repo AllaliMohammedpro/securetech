@@ -1,3 +1,4 @@
+import { Link } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -28,12 +29,13 @@ const showroom = require('../../../assets/electronics-showroom.jpg');
 export function WelcomeScreen() {
   const [attempt, setAttempt] = useState(0);
   const [connection, setConnection] = useState<Connection>({ kind: 'loading' });
+  const probeAddress = __DEV__ ? process.env.EXPO_PUBLIC_HTTPS_PROBE_URL : undefined;
+  const address = probeAddress || process.env.EXPO_PUBLIC_API_URL;
 
   useEffect(() => {
     const request = new AbortController();
-    const address = process.env.EXPO_PUBLIC_API_URL;
 
-    void fetchBackendStatus(address, __DEV__, request.signal)
+    void fetchBackendStatus(address, __DEV__ && !probeAddress, request.signal)
       .then(() => {
         if (!request.signal.aborted) {
           setConnection({ kind: 'connected' });
@@ -49,7 +51,7 @@ export function WelcomeScreen() {
       });
 
     return () => request.abort();
-  }, [attempt]);
+  }, [address, attempt, probeAddress]);
 
   const isLoading = connection.kind === 'loading';
   const isConnected = connection.kind === 'connected';
@@ -75,7 +77,9 @@ export function WelcomeScreen() {
             </View>
           </View>
           <View style={styles.card}>
-            <Text accessibilityRole="header" style={styles.cardTitle}>Connexion au serveur</Text>
+            <Text accessibilityRole="header" style={styles.cardTitle}>
+              {probeAddress ? 'Diagnostic HTTPS du serveur' : 'Connexion au serveur'}
+            </Text>
             <View
               accessibilityLiveRegion="polite"
               style={[
@@ -102,6 +106,7 @@ export function WelcomeScreen() {
               onPress={verifyAgain}
               disabled={isLoading}
             />
+            {probeAddress && <Link href="/session-diagnostic" style={styles.detail}>Diagnostic de session</Link>}
           </View>
         </View>
       </ScrollView>

@@ -1,10 +1,11 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { AuthProvider } from '../src/features/account/AuthProvider';
 import { colors } from '../src/theme/theme';
 
 export default function RootLayout() {
   return (
-    <>
+    <AuthProvider>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.paper } }}>
         <Stack.Screen
@@ -20,8 +21,9 @@ export default function RootLayout() {
         />
         <Stack.Protected guard={__DEV__}>
           <Stack.Screen name="diagnostic" />
+          <Stack.Screen name="session-diagnostic" />
         </Stack.Protected>
       </Stack>
-    </>
+    </AuthProvider>
   );
 }

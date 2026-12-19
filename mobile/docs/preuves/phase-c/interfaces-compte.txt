@@ -1,0 +1,8 @@
+Phase C — Écrans Compte, validation locale du 19 décembre 2026.
+TypeScript et ESLint passent. Jest : 67 tests réussis, catalogue inclus.
+Relais HTTP et HTTPS : 14 tests réussis.
+Exports Expo iOS et Android réussis ; implémentations du diagnostic absentes des bundles.
+Parcours intégral du contrat via relais HTTPS, Firestore Emulator, Mailpit et pages web HTTPS sur Ubuntu.
+OK | Inscription 201 sans session, connexion non confirmée 403, renvoi 200 et confirmation via la page web HTTPS.
+OK | Connexion 200, cookie HttpOnly Secure, rotation, profil GET/PUT 200, logout 204 et refresh refusé 401.
+OK | Récupération Mailpit et page web HTTPS, nouveau mot de passe accepté. Valeurs sensibles absentes du journal Spring.

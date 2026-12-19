@@ -1,0 +1,22 @@
+Phase C — Web et relais de session, 19 décembre 2026
+Frontend React : 30 tests Vitest réussis et build Vite réussi.
+Navigateur Brave isolé, même origine localhost:5173, API Spring et Firestore Emulator en boucle locale.
+OK | Brave : écran de confirmation et aucun cookie à l’inscription.
+OK | Brave : login, profil protégé après rechargement et cookie HttpOnly/Secure/Strict rotatif.
+OK | Brave : déconnexion et renouvellement refusé.
+
+HTTPS en boucle locale avec un compte fictif distinct de celui de l’iPhone.
+OK | autorité inconnue refusée par la validation TLS
+OK | TLS de confiance, liste des routes, méthodes et profil protégé
+OK | connexion du compte fictif confirmé dans l’émulateur
+OK | cookie HttpOnly/Secure/SameSite Strict, profil authentifié
+OK | inscription sans JWT et profil confirmé
+OK | nouveau JWT et nouveau cookie émis au refresh
+OK | Rejet du refresh remplacé : HTTP 401, attendu 401
+OK | Révocation de la famille : HTTP 401, attendu 401
+OK | emailVerified=true après renouvellement
+OK | logout 204, cookie supprimé et refresh sans cookie refusé
+OK | Révocation du refresh côté serveur après logout : HTTP 401, attendu 401
+OBS | JWT encore accepté immédiatement après logout (durée annoncée : 900 s à l’émission)
+
+Relais HTTP et HTTPS : 14 tests réussis. Le port HTTPS réservé à l’iPhone retourne 403 depuis Ubuntu. Metro sert le diagnostic iOS et la bonne origine HTTPS.

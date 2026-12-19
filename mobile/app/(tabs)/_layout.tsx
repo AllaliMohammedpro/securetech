@@ -27,6 +27,10 @@ export default function TabsLayout() {
         title: 'Catégories',
         tabBarIcon: ({ color }) => <TabIcon color={color} symbol="☷" />,
       }} />
+      <Tabs.Screen name="compte" options={{
+        title: 'Compte',
+        tabBarIcon: ({ color }) => <TabIcon color={color} symbol="◎" />,
+      }} />
     </Tabs>
   );
 }

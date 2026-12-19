@@ -1,0 +1,9 @@
+Phase C · Confirmation et journalisation · 19 décembre 2026
+Avant : le rapport de rotation du 19 décembre montre la délivrance de session à l’inscription et emailVerified=false au profil et au refresh.
+Après : commits locaux b8fdfeb et b9dd621.
+Backend : 195 tests réussis, aucun ignoré ; neuf contrôles MockMvc/Firestore Emulator ; compilation Maven réussie.
+Frontend : 24 tests réussis, build Vite réussi. Le nouvel état après inscription reste à intégrer dans React.
+Parcours SMTP : Spring et Mailpit isolés sur la boucle locale, données de test.
+OK | SMTP local : confirmation reçue et lien accepté ; inscription sans session.
+OK | SMTP local : réinitialisation reçue et lien accepté ; nouveau mot de passe utilisable.
+OK | aucun des jetons, mots de passe ou cookies de la fixture dans les logs Spring.
