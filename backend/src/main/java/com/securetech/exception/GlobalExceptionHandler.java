@@ -24,7 +24,7 @@ import java.util.UUID;
  * Règles d'or AppSec :
  * 1. ZÉRO fuite de stack trace ou d'information interne (Firestore, Java, JVM).
  * 2. Format JSON standardisé avec identifiant de corrélation (correlationId) dans chaque réponse.
- * 3. Journalisation de l'exception complète côté serveur liée au correlationId pour analyse SecOps.
+ * 3. Journalisation du type d’erreur côté serveur lié au correlationId pour analyse SecOps.
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -88,7 +88,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(org.springframework.http.converter.HttpMessageNotReadableException.class)
     public ResponseEntity<ApiErrorResponse> handleHttpMessageNotReadable(org.springframework.http.converter.HttpMessageNotReadableException ex, HttpServletRequest request) {
         String correlationId = getOrCreateCorrelationId();
-        log.warn("[AppSec] Corps de requête malformé ou non lisible [{}] sur {} : {}", correlationId, request.getRequestURI(), ex.getMessage());
+        log.warn("[AppSec] Corps de requête malformé ou non lisible [{}] sur {}", correlationId, request.getRequestURI());
 
         ApiErrorResponse response = ApiErrorResponse.of(
                 HttpStatus.BAD_REQUEST.value(),
@@ -152,7 +152,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiErrorResponse> handleUnexpectedException(Exception ex, HttpServletRequest request) {
         String correlationId = getOrCreateCorrelationId();
-        log.error("[AppSec CRITIQUE] Exception inattendue [{}] sur {} : {}", correlationId, request.getRequestURI(), ex.getMessage(), ex);
+        log.error("[AppSec CRITIQUE] Exception inattendue [{}] sur {} : {}", correlationId, request.getRequestURI(), ex.getClass().getSimpleName());
 
         ApiErrorResponse response = ApiErrorResponse.of(
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),

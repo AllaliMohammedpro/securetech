@@ -13,4 +13,4 @@ logging:
   level:
     root: INFO
     com.securetech: DEBUG
-    org.springframework.security: DEBUG
+    org.springframework.security: INFO

@@ -17,7 +17,7 @@ import java.nio.charset.StandardCharsets;
  * Utilise l'adresse de l'administrateur : abdoachehrour@gmail.com
  * Règle d'or AppSec & Résilience :
  * - Mode asynchrone non-bloquant
- * - Journalisation de secours avec URL de confirmation en environnement local/dev
+ * - Journalisation des résultats d’envoi sans données du message
  * - Protection anti-crash si le serveur SMTP externe est temporairement indisponible
  */
 @Service
@@ -45,15 +45,8 @@ public class EmailService {
     public void sendVerificationEmail(String recipientEmail, String recipientName, String rawToken) {
         String verificationUrl = verificationBaseUrl + "?token=" + rawToken;
 
-        log.info("================================================================================");
-        log.info("[EMAIL SERVICE] Envoi de l'email de vérification SecureTech");
-        log.info("De     : {}", fromEmail);
-        log.info("Pour   : {} ({})", recipientEmail, recipientName);
-        log.info("Lien   : {}", verificationUrl);
-        log.info("================================================================================");
-
         if (mailSender == null) {
-            log.warn("[EMAIL SERVICE] JavaMailSender non configuré. Le lien ci-dessus peut être utilisé directement.");
+            log.warn("[EMAIL SERVICE] Service SMTP indisponible pour la confirmation.");
             return;
         }
 
@@ -69,21 +62,17 @@ public class EmailService {
             helper.setText(htmlBody, true);
 
             mailSender.send(message);
-            log.info("[EMAIL SERVICE] Email de vérification transmis avec succès via SMTP à {}", recipientEmail);
+            log.info("[EMAIL SERVICE] Message de confirmation remis au serveur SMTP.");
         } catch (Exception e) {
-            log.error("[EMAIL SERVICE] Échec de l'envoi SMTP (vérifiez les identifiants ou mot de passe d'application Google) : {}", e.getMessage());
-            log.warn("[EMAIL SERVICE] Lien de secours utilisable pour validation : {}", verificationUrl);
+            log.error("[EMAIL SERVICE] Échec SMTP pendant la confirmation.");
         }
     }
 
-    /** Email de réinitialisation. Sans serveur SMTP configuré, le lien est simplement journalisé (email simulé). */
     public void sendPasswordResetEmail(String recipientEmail, String recipientName, String rawToken) {
         String resetUrl = resetBaseUrl + "?token=" + rawToken;
 
-        log.info("[EMAIL SERVICE] Réinitialisation de mot de passe demandée pour {} — lien : {}", recipientEmail, resetUrl);
-
         if (mailSender == null) {
-            log.warn("[EMAIL SERVICE] JavaMailSender non configuré : email simulé, utilisez le lien journalisé ci-dessus.");
+            log.warn("[EMAIL SERVICE] Service SMTP indisponible pour la réinitialisation.");
             return;
         }
 
@@ -100,8 +89,7 @@ public class EmailService {
                     + "<p>Si vous n'êtes pas à l'origine de cette demande, ignorez cet email : votre mot de passe reste inchangé.</p>", true);
             mailSender.send(message);
         } catch (Exception e) {
-            log.error("[EMAIL SERVICE] Échec de l'envoi SMTP de l'email de réinitialisation : {}", e.getMessage());
-            log.warn("[EMAIL SERVICE] Lien de secours : {}", resetUrl);
+            log.error("[EMAIL SERVICE] Échec SMTP pendant la réinitialisation.");
         }
     }
 
