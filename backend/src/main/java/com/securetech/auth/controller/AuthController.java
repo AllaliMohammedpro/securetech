@@ -70,7 +70,9 @@ public class AuthController {
         String clientIp = extractClientIp(httpRequest);
         AuthResult result = authService.register(request, clientIp);
 
-        setRefreshTokenCookie(httpResponse, result.rawRefreshToken());
+        if (result.rawRefreshToken() != null) {
+            setRefreshTokenCookie(httpResponse, result.rawRefreshToken());
+        }
         return ResponseEntity.status(HttpStatus.CREATED).body(result.response());
     }
 

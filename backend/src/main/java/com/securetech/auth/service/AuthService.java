@@ -158,16 +158,17 @@ public class AuthService {
             emailService.sendVerificationEmail(normalizedEmail, newUser.getFirstName(), rawVerificationToken);
         }
 
-        // 7. Génération des tokens
-        String accessToken = jwtService.generateAccessToken(userId, normalizedEmail, "ROLE_CLIENT");
-        String rawRefreshToken = generateSecureTokenString();
-        createAndSaveRefreshToken(userId, rawRefreshToken, UUID.randomUUID().toString(), clientIp, null);
-
-        // 8. Piste d'audit
         auditLogRepository.logSecurityEvent("AUTH_REGISTER_SUCCESS", userId, userId, clientIp,
                 Map.of("email", normalizedEmail, "role", "ROLE_CLIENT"));
 
         UserDto userDto = new UserDto(userId, normalizedEmail, newUser.getFirstName(), newUser.getLastName(), "ROLE_CLIENT", false);
+        if (requireVerificationForLogin) {
+            return new AuthResult(new AuthResponse(null, null, 0, userDto), null);
+        }
+
+        String accessToken = jwtService.generateAccessToken(userId, normalizedEmail, "ROLE_CLIENT");
+        String rawRefreshToken = generateSecureTokenString();
+        createAndSaveRefreshToken(userId, rawRefreshToken, UUID.randomUUID().toString(), clientIp, null);
         AuthResponse authResponse = AuthResponse.of(accessToken, jwtService.getExpirationMinutes() * 60, userDto);
 
         return new AuthResult(authResponse, rawRefreshToken);
@@ -231,7 +232,11 @@ public class AuthService {
         }
 
         // 5. Vérification de validation de l'adresse email
-        if (requireVerificationForLogin && !user.isEmailVerified() && !"ROLE_ADMIN".equalsIgnoreCase(user.getRole())) {
+        if (requireVerificationForLogin) {
+            user = userRepository.findForAuthentication(user.getId())
+                    .orElseThrow(() -> new BusinessRuleException("Identifiants de connexion invalides.", HttpStatus.UNAUTHORIZED));
+        }
+        if (requireVerificationForLogin && !EmailVerificationPolicy.permits(user)) {
             auditLogRepository.logSecurityEvent("AUTH_LOGIN_BLOCKED_UNVERIFIED_EMAIL", user.getId(), user.getId(), clientIp, Map.of());
             throw new BusinessRuleException("Votre adresse email n'est pas encore vérifiée. Veuillez cliquer sur le lien envoyé à votre adresse.", HttpStatus.FORBIDDEN);
         }
@@ -281,6 +286,15 @@ public class AuthService {
             throw rejectRefreshReuse(existingTokenDoc, clientIp);
         }
 
+        UserDocument user = userRepository.findForAuthentication(existingTokenDoc.getUserId())
+                .orElseThrow(() -> new BusinessRuleException("Utilisateur associé au jeton introuvable.", HttpStatus.UNAUTHORIZED));
+        if ("DISABLED".equalsIgnoreCase(user.getStatus()) || "DELETED".equalsIgnoreCase(user.getStatus())) {
+            throw new BusinessRuleException("Ce compte est inactif.", HttpStatus.FORBIDDEN);
+        }
+        if (requireVerificationForLogin && !EmailVerificationPolicy.permits(user)) {
+            throw new BusinessRuleException("Votre adresse email n'est pas encore vérifiée.", HttpStatus.FORBIDDEN);
+        }
+
         // Génération du nouveau jeton pour la rotation
         String newRawRefreshToken = generateSecureTokenString();
         String newTokenHash = FirestoreRefreshTokenRepository.hashToken(newRawRefreshToken);
@@ -308,16 +322,12 @@ public class AuthService {
             throw new BusinessRuleException("Jeton de rafraîchissement invalide ou expiré.", HttpStatus.UNAUTHORIZED);
         }
 
-        // Récupération des informations utilisateur pour le nouveau JWT
-        UserDocument user = userRepository.findById(existingTokenDoc.getUserId())
-                .orElseThrow(() -> new BusinessRuleException("Utilisateur associé au jeton introuvable.", HttpStatus.UNAUTHORIZED));
-
         String newAccessToken = jwtService.generateAccessToken(user.getId(), user.getEmail(), user.getRole());
 
         auditLogRepository.logSecurityEvent("TOKEN_ROTATED", user.getId(), user.getId(), clientIp,
                 Map.of("familyId", existingTokenDoc.getFamilyId()));
 
-        UserDto userDto = new UserDto(user.getId(), user.getEmail(), user.getFirstName(), user.getLastName(), user.getRole());
+        UserDto userDto = new UserDto(user.getId(), user.getEmail(), user.getFirstName(), user.getLastName(), user.getRole(), user.isEmailVerified());
         AuthResponse authResponse = AuthResponse.of(newAccessToken, jwtService.getExpirationMinutes() * 60, userDto);
 
         return new AuthResult(authResponse, newRawRefreshToken);

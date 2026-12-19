@@ -170,6 +170,7 @@ public class UserServiceImpl implements UserService {
                 user.getPhoneNumber(),
                 user.getRole(),
                 user.getStatus(),
+                user.isEmailVerified(),
                 createdStr,
                 lastLoginStr
         );

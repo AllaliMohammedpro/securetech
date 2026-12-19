@@ -14,6 +14,10 @@ import com.securetech.auth.repository.FirestoreRefreshTokenRepository.RotationRe
 import com.securetech.auth.service.RateLimiterService;
 import com.securetech.config.FirestoreConfig;
 import jakarta.mail.Session;
+import jakarta.mail.Part;
+import jakarta.mail.Multipart;
+import java.util.regex.Pattern;
+import com.securetech.security.JwtService;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.BeforeEach;
@@ -72,6 +76,8 @@ class RefreshRotationEmulatorTest {
     private MockMvc mvc;
     @Autowired
     private ObjectMapper json;
+    @Autowired
+    private JwtService jwt;
 
     private record Fixture(String raw, RefreshTokenDocument token) {
         DocumentReference ref(Firestore firestore) {
@@ -219,7 +225,8 @@ class RefreshRotationEmulatorTest {
 
     @Test
     void webRegistrationToLogoutContract() throws Exception {
-        doReturn(new MimeMessage((Session) null)).when(mailSender).createMimeMessage();
+        var message = new MimeMessage((Session) null);
+        doReturn(message).when(mailSender).createMimeMessage();
         String email = UUID.randomUUID() + "@example.test";
         String password = "Aa7!" + UUID.randomUUID();
         var registration = mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
@@ -229,8 +236,32 @@ class RefreshRotationEmulatorTest {
         assertEquals(201, registration.getStatus());
         String userId = json.readTree(registration.getContentAsByteArray()).path("user").path("id").asText();
         assertFalse(userId.isBlank());
-        // Préparer un compte confirmé dans l'émulateur, sans envoyer de message externe.
-        firestore.collection("users").document(userId).update("emailVerified", true).get();
+        assertFalse(registration.containsHeader(HttpHeaders.SET_COOKIE));
+        assertFalse(json.readTree(registration.getContentAsByteArray()).hasNonNull("accessToken"));
+
+        byte[] credentials = json.writeValueAsBytes(Map.of("email", email, "password", password));
+        refused(mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                .content(credentials)).andReturn().getResponse(), 403);
+        Fixture previousSession = session(userId, UUID.randomUUID().toString());
+        repository.save(previousSession.token());
+        refused(submit("/api/auth/refresh", previousSession).getResponse(), 403);
+        assertEquals(1, family(previousSession).size());
+        assertFalse(persistedRevocation(previousSession));
+
+        String oldAccess = jwt.generateAccessToken(userId, email, "ROLE_CLIENT");
+        assertEquals(401, mvc.perform(get("/api/users/profile")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + oldAccess)).andReturn().getResponse().getStatus());
+
+        var resentMessage = new MimeMessage((Session) null);
+        doReturn(resentMessage).when(mailSender).createMimeMessage();
+        assertEquals(200, mvc.perform(post("/api/auth/resend-verification").contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsBytes(Map.of("email", email))))
+                .andReturn().getResponse().getStatus());
+        assertNotNull(mailToken(message));
+        String verification = mailToken(resentMessage);
+        assertNotNull(verification);
+        assertEquals(200, mvc.perform(get("/api/auth/verify-email").param("token", verification))
+                .andReturn().getResponse().getStatus());
 
         var login = mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsBytes(Map.of("email", email, "password", password))))
@@ -241,13 +272,34 @@ class RefreshRotationEmulatorTest {
         assertEquals(200, renewed.getStatus());
         String access = json.readTree(renewed.getContentAsByteArray()).path("accessToken").asText();
         assertFalse(access.isBlank());
+        assertTrue(json.readTree(renewed.getContentAsByteArray()).path("user").path("emailVerified").asBoolean());
         var profile = mvc.perform(get("/api/users/profile").header(HttpHeaders.AUTHORIZATION, "Bearer " + access))
                 .andReturn().getResponse();
         assertEquals(200, profile.getStatus());
-        assertTrue(userId.equals(json.readTree(profile.getContentAsByteArray()).path("id").asText()));
+        var profileBody = json.readTree(profile.getContentAsByteArray());
+        assertTrue(userId.equals(profileBody.path("id").asText()));
+        assertTrue(profileBody.path("emailVerified").asBoolean());
         String activeRefresh = renewed.getCookie("refreshToken").getValue();
         assertEquals(204, submit("/api/auth/logout", activeRefresh).getResponse().getStatus());
         refused(submit("/api/auth/refresh", activeRefresh).getResponse(), 401);
+    }
+
+    private String mailToken(Part part) throws Exception {
+        Object content = part.getContent();
+        if (content instanceof Multipart multipart) {
+            for (int i = 0; i < multipart.getCount(); i++) {
+                String candidate = mailToken(multipart.getBodyPart(i));
+                if (candidate != null) {
+                    return candidate;
+                }
+            }
+        } else if (content instanceof String body) {
+            var match = Pattern.compile("[?]token=([a-f0-9]{64})").matcher(body);
+            if (match.find()) {
+                return match.group(1);
+            }
+        }
+        return null;
     }
 
     private Fixture fixture() throws Exception {

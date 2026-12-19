@@ -81,6 +81,14 @@ public class FirestoreUserRepository {
     }
 
     public Optional<UserDocument> findById(String id) {
+        return findById(id, true);
+    }
+
+    public Optional<UserDocument> findForAuthentication(String id) {
+        return findById(id, false);
+    }
+
+    private Optional<UserDocument> findById(String id, boolean allowMemoryFallback) {
         if (FirestoreConfig.isOfflineMode()) {
             return Optional.ofNullable(memoryUsers.get(id));
         }
@@ -98,6 +106,9 @@ public class FirestoreUserRepository {
             Thread.currentThread().interrupt();
             throw new AppException("Interruption de la requête Firestore.", HttpStatus.INTERNAL_SERVER_ERROR);
         } catch (Exception e) {
+            if (!allowMemoryFallback) {
+                throw new AppException("Vérification du compte temporairement indisponible.", HttpStatus.SERVICE_UNAVAILABLE);
+            }
             log.warn("[AppSec] Firestore indisponible pour findById, bascule sur la mémoire locale.");
             return Optional.ofNullable(memoryUsers.get(id));
         }

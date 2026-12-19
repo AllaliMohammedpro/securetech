@@ -1,6 +1,10 @@
 package com.securetech.security;
 
+import com.securetech.auth.repository.FirestoreUserRepository;
+import com.securetech.auth.service.EmailVerificationPolicy;
+import com.securetech.exception.AppException;
 import com.securetech.security.CurrentUser.UserPrincipal;
+import org.springframework.beans.factory.annotation.Value;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -28,8 +32,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
 
-    public JwtAuthenticationFilter(JwtService jwtService) {
+    private final FirestoreUserRepository userRepository;
+    private final boolean requireEmailVerification;
+
+    public JwtAuthenticationFilter(JwtService jwtService, FirestoreUserRepository userRepository,
+            @Value("${securetech.mail.require-for-login:true}") boolean requireEmailVerification) {
         this.jwtService = jwtService;
+        this.userRepository = userRepository;
+        this.requireEmailVerification = requireEmailVerification;
     }
 
     @Override
@@ -44,7 +54,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             if (!token.isEmpty() && SecurityContextHolder.getContext().getAuthentication() == null) {
                 Optional<UserPrincipal> principalOpt = jwtService.extractUserPrincipal(token);
 
-                if (principalOpt.isPresent()) {
+                if (principalOpt.isPresent() && permitsAuthentication(principalOpt.get())) {
                     UserPrincipal principal = principalOpt.get();
                     String role = principal.role().startsWith("ROLE_") ? principal.role() : "ROLE_" + principal.role();
 
@@ -61,5 +71,18 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         filterChain.doFilter(request, response);
+    }
+
+    private boolean permitsAuthentication(UserPrincipal principal) {
+        if (!requireEmailVerification) {
+            return true;
+        }
+        try {
+            return userRepository.findForAuthentication(principal.id())
+                    .filter(EmailVerificationPolicy::permits)
+                    .isPresent();
+        } catch (AppException unavailable) {
+            return false;
+        }
     }
 }
