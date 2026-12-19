@@ -455,3 +455,29 @@ jobs:
           aws-region: eu-north-1
       - name: Déployer les images validées et vérifier le monitoring
         run: bash devops/aws/deploy-from-ci.sh
+
+  # Informatif uniquement : aucun job ne dépend de lui et il ne modifie aucun résultat.
+  ai-analysis:
+    name: Analyse IA - Résumé des rapports (informatif)
+    needs: [security-gate, containers]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Récupérer les rapports de sécurité (jamais le rapport Gitleaks)
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: '{sonarqube-reports,dependency-check-reports,trivy-reports,zap-reports}'
+          path: reports-in
+
+      - name: Résumer les alertes avec Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          JOB_RESULTS: ${{ toJSON(needs) }}
+        run: python3 devops/security/ai_report.py reports-in
