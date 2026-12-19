@@ -1,19 +1,24 @@
 package com.securetech.auth.model;
 
 import com.google.cloud.Timestamp;
+import com.google.cloud.firestore.annotation.IgnoreExtraProperties;
+import com.google.cloud.firestore.annotation.PropertyName;
 
 /**
  * Modèle de jeton de rafraîchissement stocké dans '/refresh_tokens'.
  * Règle d'or AppSec : Le jeton brut n'est JAMAIS stocké en clair.
  * Seul le hash cryptographique SHA-256 est persisté en base.
  */
+@IgnoreExtraProperties
 public class RefreshTokenDocument {
+
+    public static final String REVOKED_FIELD = "revoked";
 
     private String id;
     private String userId;
     private String tokenHash; // SHA-256 du refresh token envoyé au client
     private String familyId; // Identifiant de la session pour la détection de rejeu
-    private boolean isRevoked;
+    private boolean revoked;
     private Timestamp expiresAt;
     private Timestamp createdAt;
     private String replacedByTokenHash; // Chaînage de rotation
@@ -29,7 +34,7 @@ public class RefreshTokenDocument {
         this.userId = userId;
         this.tokenHash = tokenHash;
         this.familyId = familyId;
-        this.isRevoked = isRevoked;
+        this.revoked = isRevoked;
         this.expiresAt = expiresAt;
         this.createdAt = createdAt;
         this.replacedByTokenHash = replacedByTokenHash;
@@ -49,8 +54,11 @@ public class RefreshTokenDocument {
     public String getFamilyId() { return familyId; }
     public void setFamilyId(String familyId) { this.familyId = familyId; }
 
-    public boolean isRevoked() { return isRevoked; }
-    public void setRevoked(boolean revoked) { isRevoked = revoked; }
+    @PropertyName(REVOKED_FIELD)
+    public boolean isRevoked() { return revoked; }
+
+    @PropertyName(REVOKED_FIELD)
+    public void setRevoked(boolean revoked) { this.revoked = revoked; }
 
     public Timestamp getExpiresAt() { return expiresAt; }
     public void setExpiresAt(Timestamp expiresAt) { this.expiresAt = expiresAt; }

@@ -208,8 +208,7 @@ class AuthServiceSecurityTest {
 
         authService.logout(rawToken, "192.168.1.1");
 
-        verify(refreshTokenRepository).save(doc);
-        assertEquals(true, doc.isRevoked());
+        verify(refreshTokenRepository).revokeToken(doc.getId());
         verify(auditLogRepository).logSecurityEvent(eq("AUTH_LOGOUT"), eq("user-123"), eq("user-123"), eq("192.168.1.1"), any());
     }
 }

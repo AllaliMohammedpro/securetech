@@ -9,6 +9,7 @@ import com.securetech.auth.model.RefreshTokenDocument;
 import com.securetech.auth.model.UserDocument;
 import com.securetech.auth.repository.FirestoreAuditLogRepository;
 import com.securetech.auth.repository.FirestoreRefreshTokenRepository;
+import com.securetech.auth.repository.FirestoreRefreshTokenRepository.RotationResult;
 import com.securetech.auth.repository.FirestoreUserRepository;
 import com.securetech.exception.AppException;
 import com.securetech.exception.BusinessRuleException;
@@ -271,16 +272,13 @@ public class AuthService {
         RefreshTokenDocument existingTokenDoc = tokenDocOpt.get();
 
         // Vérification d'expiration
-        if (existingTokenDoc.getExpiresAt().compareTo(Timestamp.now()) < 0) {
+        if (existingTokenDoc.getExpiresAt() == null || existingTokenDoc.getExpiresAt().compareTo(Timestamp.now()) <= 0) {
             throw new BusinessRuleException("Le jeton de rafraîchissement a expiré. Veuillez vous reconnecter.", HttpStatus.UNAUTHORIZED);
         }
 
         // Vérification de réutilisation (Reuse Detection)
         if (existingTokenDoc.isRevoked()) {
-            refreshTokenRepository.revokeFamily(existingTokenDoc.getFamilyId());
-            auditLogRepository.logSecurityEvent("TOKEN_REUSE_DETECTED", null, existingTokenDoc.getUserId(), clientIp,
-                    Map.of("familyId", existingTokenDoc.getFamilyId()));
-            throw new BusinessRuleException("Suspicion de vol de session : jeton déjà consommé. Session révoquée.", HttpStatus.UNAUTHORIZED);
+            throw rejectRefreshReuse(existingTokenDoc, clientIp);
         }
 
         // Génération du nouveau jeton pour la rotation
@@ -302,7 +300,13 @@ public class AuthService {
         );
 
         // Rotation atomique en base
-        refreshTokenRepository.rotateToken(existingTokenDoc, newTokenDoc);
+        RotationResult rotation = refreshTokenRepository.rotateToken(existingTokenDoc, newTokenDoc);
+        if (rotation == RotationResult.REVOKED) {
+            throw rejectRefreshReuse(existingTokenDoc, clientIp);
+        }
+        if (rotation != RotationResult.ROTATED) {
+            throw new BusinessRuleException("Jeton de rafraîchissement invalide ou expiré.", HttpStatus.UNAUTHORIZED);
+        }
 
         // Récupération des informations utilisateur pour le nouveau JWT
         UserDocument user = userRepository.findById(existingTokenDoc.getUserId())
@@ -319,12 +323,18 @@ public class AuthService {
         return new AuthResult(authResponse, newRawRefreshToken);
     }
 
+    private BusinessRuleException rejectRefreshReuse(RefreshTokenDocument token, String clientIp) {
+        refreshTokenRepository.revokeFamily(token.getFamilyId());
+        auditLogRepository.logSecurityEvent("TOKEN_REUSE_DETECTED", null, token.getUserId(), clientIp,
+                Map.of("familyId", token.getFamilyId()));
+        return new BusinessRuleException("Suspicion de vol de session : jeton déjà consommé. Session révoquée.", HttpStatus.UNAUTHORIZED);
+    }
+
     public void logout(String rawRefreshToken, String clientIp) {
         if (rawRefreshToken != null && !rawRefreshToken.trim().isEmpty()) {
             String tokenHash = FirestoreRefreshTokenRepository.hashToken(rawRefreshToken.trim());
             refreshTokenRepository.findByTokenHash(tokenHash).ifPresent(tokenDoc -> {
-                tokenDoc.setRevoked(true);
-                refreshTokenRepository.save(tokenDoc);
+                refreshTokenRepository.revokeToken(tokenDoc.getId());
                 auditLogRepository.logSecurityEvent("AUTH_LOGOUT", tokenDoc.getUserId(), tokenDoc.getUserId(), clientIp, Map.of());
             });
         }

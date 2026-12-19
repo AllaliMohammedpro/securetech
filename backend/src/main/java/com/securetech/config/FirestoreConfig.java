@@ -14,8 +14,6 @@ import org.springframework.context.annotation.Configuration;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.net.InetSocketAddress;
-import java.net.Socket;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
@@ -24,7 +22,7 @@ import java.util.Date;
  * Configuration AppSec pour Google Cloud Firestore.
  * - Mode Émulateur en DEV et TEST (séparation étanche, zéro coût, test des règles).
  * - Mode Compte de Service (Service Account) en PROD via variable d'environnement GOOGLE_APPLICATION_CREDENTIALS ou fichier clé local.
- * - Mode Hors-Ligne Résilient : En environnement CI/CD ou lorsque Firestore est hors-ligne,
+ * - Mode Hors-Ligne Résilient : En environnement CI/CD sans configuration Firestore,
  *   garantit l'instanciation propre du client sans fuite de secrets ni plantage du contexte.
  */
 @Configuration
@@ -59,24 +57,13 @@ public class FirestoreConfig {
         // 1. Priorité Émulateur (Dev / Test local)
         if (emulatorHost != null && !emulatorHost.trim().isEmpty()) {
             String host = emulatorHost.trim();
-            if (isHostReachable(host)) {
-                log.info("[AppSec] Connexion Firestore configurée sur l'ÉMULATEUR LOCAL avec privilèges Admin/Owner : {}", host);
-                GoogleCredentials emulatorCredentials = GoogleCredentials.create(
-                        new AccessToken("owner", Date.from(Instant.now().plus(365, ChronoUnit.DAYS)))
-                );
-                optionsBuilder.setEmulatorHost(host)
-                        .setCredentials(emulatorCredentials);
-                offlineMode = false;
-                return optionsBuilder.build().getService();
-            } else {
-                log.warn("[AppSec] Émulateur Firestore introuvable ou non démarré sur {} : activation du mode hors-ligne résilient pour la CI/CD.", host);
-                offlineMode = true;
-                GoogleCredentials offlineCredentials = GoogleCredentials.create(
-                        new AccessToken("ci-offline-owner", Date.from(Instant.now().plus(365, ChronoUnit.DAYS)))
-                );
-                optionsBuilder.setCredentials(offlineCredentials);
-                return optionsBuilder.build().getService();
-            }
+            log.info("[AppSec] Connexion Firestore configurée sur l'ÉMULATEUR LOCAL avec privilèges Admin/Owner : {}", host);
+            GoogleCredentials emulatorCredentials = GoogleCredentials.create(
+                    new AccessToken("owner", Date.from(Instant.now().plus(365, ChronoUnit.DAYS)))
+            );
+            optionsBuilder.setEmulatorHost(host).setCredentials(emulatorCredentials);
+            offlineMode = false;
+            return optionsBuilder.build().getService();
         }
 
         // 2. Mode Compte de Service (Service Account) explicite ou détection automatique de la clé
@@ -117,20 +104,6 @@ public class FirestoreConfig {
             optionsBuilder.setCredentials(offlineCredentials);
         }
         return optionsBuilder.build().getService();
-    }
-
-    private boolean isHostReachable(String hostAndPort) {
-        try {
-            String[] parts = hostAndPort.split(":");
-            String host = parts[0];
-            int port = Integer.parseInt(parts[1]);
-            try (Socket socket = new Socket()) {
-                socket.connect(new InetSocketAddress(host, port), 250);
-                return true;
-            }
-        } catch (Exception e) {
-            return false;
-        }
     }
 
     @Bean
