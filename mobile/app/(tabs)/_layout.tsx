@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router';
 import { Text, type ColorValue } from 'react-native';
+import { usePurchase } from '../../src/features/purchase/PurchaseProvider';
 import { colors } from '../../src/theme/theme';
 
 function TabIcon({ symbol, color }: { symbol: string; color: ColorValue }) {
@@ -7,6 +8,8 @@ function TabIcon({ symbol, color }: { symbol: string; color: ColorValue }) {
 }
 
 export default function TabsLayout() {
+  const { data } = usePurchase();
+  const count = data.lines.reduce((sum, line) => sum + line.quantity, 0);
   return (
     <Tabs screenOptions={{
       headerShown: false,
@@ -26,6 +29,11 @@ export default function TabsLayout() {
       <Tabs.Screen name="categories" options={{
         title: 'Catégories',
         tabBarIcon: ({ color }) => <TabIcon color={color} symbol="☷" />,
+      }} />
+      <Tabs.Screen name="panier" options={{
+        title: 'Panier',
+        tabBarBadge: count || undefined,
+        tabBarIcon: ({ color }) => <TabIcon color={color} symbol="▤" />,
       }} />
       <Tabs.Screen name="compte" options={{
         title: 'Compte',

@@ -5,7 +5,14 @@ import { join } from 'node:path';
 import { isLocalAddress } from './status-relay.mjs';
 
 const spring = "http://127.0.0.1:18444";
-const accountSpring = "http://127.0.0.1:18448";
+const accountSpring = 'http://127.0.0.1:18448';
+const purchaseSpring = 'http://127.0.0.1:18460';
+const cartRoute = '/api/cart';
+const cartItemsRoute = '/api/cart/items';
+const ordersRoute = '/api/orders';
+const itemId = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
+const orderPath = /^\/api\/orders\/(?:[A-Za-z0-9]{20}|[a-f0-9]{64})$/;
+const idempotencyPattern = /^[A-Za-z0-9-]{16,128}$/;
 const statusRoute = '/api/status';
 const loginRoute = '/api/auth/login';
 const refreshRoute = '/api/auth/refresh';
@@ -20,17 +27,18 @@ const methods = new Map([
   [logoutRoute, 'POST'],
   [profileRoute, 'GET'],
 ]);
-const safeStatuses = new Set([400, 401, 403, 404, 409, 423, 429, 503]);
+const safeStatuses = new Set([400, 401, 403, 404, 409, 423, 422, 429, 500, 503]);
 const maxBody = 2048;
 const maxReply = 64 * 1024;
 const refreshPattern = /^[0-9a-f]{64}$/;
 
-function answer(res, status, data, cookie) {
+function answer(res, status, data, cookie, retryAfter) {
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
     ...(cookie ? { 'Set-Cookie': cookie } : {}),
+    ...(retryAfter ? { 'Retry-After': retryAfter } : {}),
   });
   res.end(status === 204 ? undefined : JSON.stringify(data));
 }
@@ -88,6 +96,23 @@ async function jsonPayload(req, length, path, accountEnabled, loginEmail) {
   try {
     const data = JSON.parse(buffer.toString('utf8'));
     if (!data || Array.isArray(data) || typeof data !== 'object') return null;
+    if (path === cartItemsRoute) {
+      const { productId, quantity } = data;
+      if (Object.keys(data).length !== 2 || typeof productId !== 'string' || !itemId.test(productId) ||
+          !Number.isInteger(quantity) || quantity < 1 || quantity > 99) return null;
+      return JSON.stringify({ productId, quantity });
+    }
+    if (path === ordersRoute) {
+      const address = data.shippingAddress;
+      if (Object.keys(data).length !== 1 || !address || typeof address !== 'object' || Array.isArray(address)) return null;
+      const required = { recipient: 100, line1: 180, city: 100, postalCode: 24, countryCode: 2 };
+      if (Object.keys(address).some(key => !Object.hasOwn(required, key) && key !== 'line2') ||
+          Object.entries(required).some(([key, limit]) =>
+            typeof address[key] !== 'string' || !address[key].trim() || address[key].length > limit) ||
+          !/^[A-Z]{2}$/.test(address.countryCode) ||
+          (address.line2 !== undefined && (typeof address.line2 !== 'string' || address.line2.length > 180))) return null;
+      return JSON.stringify({ shippingAddress: address });
+    }
     const name = value => typeof value === 'string' && value.trim().length >= 2 && value.length <= 50;
     if (path === profileRoute) {
       const { firstName, lastName, phoneNumber } = data;
@@ -121,7 +146,7 @@ async function readSpring(path, options, upstream = spring) {
   const verificationError = response.status === 403 && (path === loginRoute || path === refreshRoute);
   if ((!response.ok && !verificationError) || response.status === 204) {
     await response.body?.cancel().catch(() => undefined);
-    return { status: response.status, cookies: response.headers.getSetCookie() };
+    return { status: response.status, cookies: response.headers.getSetCookie(), retryAfter: response.headers.get('retry-after') };
   }
   if (!response.body || Number(response.headers.get('content-length')) > maxReply ||
       response.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') {
@@ -151,7 +176,15 @@ async function readSpring(path, options, upstream = spring) {
   };
 }
 
-export function createSessionRelay({ key, cert, allowedIP, origin, sessionEnabled = false, accountEnabled = false, loginEmail, requestUpstream = (path, options) => readSpring(path, options, accountEnabled ? accountSpring : spring) }) {
+function purchaseMethods(path) {
+  if (path === cartRoute) return ['GET'];
+  if (path === cartItemsRoute) return ['PUT', 'DELETE'];
+  if (path === ordersRoute) return ['GET', 'POST'];
+  if (orderPath.test(path)) return ['GET', 'DELETE'];
+  return null;
+}
+
+export function createSessionRelay({ key, cert, allowedIP, origin, sessionEnabled = false, accountEnabled = false, purchaseEnabled = false, loginEmail, requestUpstream = (path, options) => readSpring(path, options, purchaseEnabled ? purchaseSpring : accountEnabled ? accountSpring : spring) }) {
   if (!isLocalAddress(allowedIP)) throw new Error('Une seule IPv4 privée est requise');
   return createServer({
     key, cert, minVersion: 'TLSv1.2', headersTimeout: 4000, requestTimeout: 6000,
@@ -161,19 +194,36 @@ export function createSessionRelay({ key, cert, allowedIP, origin, sessionEnable
       return answer(res, 403, { error: 'Accès refusé' });
     }
 
-    const path = req.url ?? '';
+    const target = req.url ?? '';
+    const queryIndex = target.indexOf('?');
+    const path = queryIndex === -1 ? target : target.slice(0, queryIndex);
+    const purchase = sessionEnabled && purchaseEnabled ? purchaseMethods(path) : null;
+    let upstreamPath = path;
+    if (queryIndex !== -1) {
+      if (!purchase || path !== cartItemsRoute || req.method !== 'DELETE') {
+        return answer(res, 404, { error: 'Route indisponible' });
+      }
+      const query = new URLSearchParams(target.slice(queryIndex + 1));
+      const id = query.get('productId');
+      if ([...query].length !== 1 || !id || !itemId.test(id)) return answer(res, 400, { error: 'Produit invalide' });
+      upstreamPath += '?productId=' + encodeURIComponent(id);
+    } else if (purchase && path === cartItemsRoute && req.method === 'DELETE') {
+      return answer(res, 400, { error: 'Produit manquant' });
+    }
     const accountRoute = sessionEnabled && accountEnabled && (accountPosts.has(path) || (path === profileRoute && req.method === 'PUT'));
-    const method = accountRoute ? (path === profileRoute ? 'PUT' : 'POST') : methods.get(path);
-    if (!method || (!sessionEnabled && path !== statusRoute)) {
+    const fallback = accountRoute ? (path === profileRoute ? 'PUT' : 'POST') : methods.get(path);
+    const allowed = purchase ?? (fallback ? [fallback] : []);
+    const method = req.method;
+    if (!allowed.length || (!sessionEnabled && path !== statusRoute)) {
       return answer(res, 404, { error: 'Route indisponible' });
     }
-    if (req.method !== method) {
-      res.setHeader('Allow', method);
+    if (!method || !allowed.includes(method)) {
+      res.setHeader('Allow', allowed.join(', '));
       return answer(res, 405, { error: 'Méthode refusée' });
     }
-
     const length = lengthOf(req);
-    const acceptsBody = path === loginRoute || accountRoute;
+    const creating = path === ordersRoute && method === 'POST';
+    const acceptsBody = path === loginRoute || accountRoute || creating || (path === cartItemsRoute && method === 'PUT');
     if (length < 0 || (acceptsBody ? length > maxBody : length !== 0)) {
       return answer(res, length > maxBody ? 413 : 400, { error: 'Corps refusé' });
     }
@@ -190,7 +240,7 @@ export function createSessionRelay({ key, cert, allowedIP, origin, sessionEnable
         const cookie = requestCookie(req.headers.cookie);
         if (!cookie) return answer(res, 401, { error: 'Session absente' });
         headers.Cookie = cookie;
-      } else if (path === profileRoute) {
+      } else if (path === profileRoute || purchase) {
         const authorization = req.headers.authorization;
         if (!authorization || authorization.length > 4096 ||
             !/^Bearer [A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(authorization)) {
@@ -199,14 +249,19 @@ export function createSessionRelay({ key, cert, allowedIP, origin, sessionEnable
         headers.Authorization = authorization;
       }
 
-      const { status, cookies = [], data } = await requestUpstream(path, { method, headers, body });
+      if (creating) {
+        const key = req.headers['idempotency-key'];
+        if (typeof key !== 'string' || !idempotencyPattern.test(key)) return answer(res, 400, { error: 'Clé de commande invalide' });
+        headers['Idempotency-Key'] = key;
+      }
+      const { status, cookies = [], data, retryAfter } = await requestUpstream(upstreamPath, { method, headers, body });
       if (safeStatuses.has(status)) {
         const code = status === 403 && typeof data?.message === 'string' &&
           data.message.startsWith("Votre adresse email n'est pas encore vérifiée.")
           ? 'EMAIL_VERIFICATION_REQUIRED' : undefined;
-        return answer(res, status, { error: 'Requête refusée par le service', ...(code && { code }) });
+        return answer(res, status, { error: 'Requête refusée par le service', ...(code && { code }) }, undefined, status === 429 && /^\d{1,5}$/.test(retryAfter ?? '') ? retryAfter : undefined);
       }
-      if (status !== (path === logoutRoute ? 204 : path === registerRoute ? 201 : 200)) throw new Error('Unexpected status');
+      if (status !== (path === logoutRoute ? 204 : path === registerRoute || creating ? 201 : 200)) throw new Error('Unexpected status');
 
       let cookie;
       if (path === loginRoute || path === refreshRoute || path === logoutRoute) {
@@ -236,6 +291,7 @@ if (import.meta.main) {
   const loopback = bindIP === '127.0.0.1' && allowedIP === '127.0.0.1';
   const loginEmail = process.env.SECURETECH_SESSION_TEST_EMAIL;
   const accountEnabled = process.env.SECURETECH_ACCOUNT_PROBE === '1';
+  const purchaseEnabled = accountEnabled && process.env.SECURETECH_PURCHASE_PROBE === '1';
   const phoneSession = process.env.SECURETECH_SESSION_LAN === '1' &&
     !bindIP?.startsWith('127.') && !allowedIP?.startsWith('127.') &&
     bindIP !== allowedIP && (accountEnabled || /^mobile-lab-[0-9a-f]{12}@example\.test$/.test(loginEmail ?? ''));
@@ -250,7 +306,7 @@ if (import.meta.main) {
     const relay = createSessionRelay({
       key: readFileSync(join(tlsDir, 'server.key')),
       cert: readFileSync(join(tlsDir, 'server.pem')),
-      allowedIP, origin, sessionEnabled, accountEnabled, loginEmail,
+      allowedIP, origin, sessionEnabled, accountEnabled, purchaseEnabled, loginEmail,
     });
     relay.on('error', () => {
       console.error('Impossible de démarrer le relais HTTPS.');

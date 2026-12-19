@@ -15,9 +15,9 @@ const cert = readFileSync(join(directory, 'server.pem'));
 const refresh = `refreshToken=${'a'.repeat(64)}`;
 const cookie = `${refresh}; Path=/; Max-Age=86400; Secure; HttpOnly; SameSite=Strict`;
 
-async function start(context, sessionEnabled, requestUpstream, loginEmail) {
+async function start(context, sessionEnabled, requestUpstream, loginEmail, purchaseEnabled = false) {
   const server = createSessionRelay({
-    key, cert, allowedIP: '127.0.0.1', sessionEnabled, requestUpstream, loginEmail,
+    key, cert, allowedIP: '127.0.0.1', sessionEnabled, requestUpstream, loginEmail, purchaseEnabled,
   });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -103,4 +103,41 @@ test('le mode iPhone accepte uniquement le compte fictif et limite le corps de c
   assert.equal((await makeRequest('/api/auth/register', 'POST')).statusCode, 404);
   assert.equal((await makeRequest('/api/auth/refresh', 'GET')).statusCode, 405);
   assert.equal(forwarded, 1);
+});
+
+test('le mode achat limite méthodes, requêtes, corps et en-têtes au contrat', async context => {
+  const calls = [];
+  const send = await start(context, true, (path, options) => {
+    calls.push({ path, ...options });
+    return { status: options.method === 'POST' ? 201 : 200, data: {} };
+  }, undefined, true);
+  const bearer = { Authorization: 'Bearer a.b.c', Cookie: refresh, 'X-Forwarded-For': '192.168.1.10' };
+  const product = '0c6d9d7a-1ec3-4a86-b99c-8fe248b81947';
+  const checkout = { shippingAddress: {
+    recipient: 'Test Client', line1: 'Adresse fictive', city: 'Rabat', postalCode: '10000', countryCode: 'MA',
+  } };
+  const key = 'fixture-attempt-1';
+  function write(path, method, obj, extra = {}) {
+    const body = JSON.stringify(obj);
+    return send(path, method, {
+      ...bearer, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body), ...extra,
+    }, body);
+  }
+
+  assert.equal((await send('/api/cart', 'GET')).statusCode, 401);
+  assert.equal((await send('/api/cart', 'DELETE', bearer)).statusCode, 405);
+  assert.equal((await send('/api/orders/admin', 'GET', bearer)).statusCode, 404);
+  assert.equal((await send('/api/payments', 'POST', bearer)).statusCode, 404);
+  assert.equal((await send('/api/orders/' + 'a'.repeat(64) + '/status', 'PATCH', bearer)).statusCode, 404);
+  assert.equal((await send('/api/cart/items?productId=' + product + '&productId=' + product, 'DELETE', bearer)).statusCode, 400);
+  assert.equal((await write('/api/cart/items', 'PUT', { productId: product, quantity: 100 })).statusCode, 400);
+  assert.equal((await write('/api/cart/items', 'PUT', { productId: product, quantity: 2, price: 1 })).statusCode, 400);
+  assert.equal((await write('/api/orders', 'POST', checkout)).statusCode, 400);
+  assert.equal((await write('/api/orders', 'POST', { ...checkout, totalMinor: 1 }, { 'Idempotency-Key': key })).statusCode, 400);
+  assert.equal((await write('/api/orders', 'POST', checkout, { 'Idempotency-Key': key })).statusCode, 201);
+  assert.equal((await send('/api/cart/items?productId=' + product, 'DELETE', bearer)).statusCode, 200);
+  assert.deepEqual(calls.map(call => call.headers), [
+    { Accept: 'application/json', 'Content-Type': 'application/json', Authorization: 'Bearer a.b.c', 'Idempotency-Key': key },
+    { Accept: 'application/json', Authorization: 'Bearer a.b.c' },
+  ]);
 });

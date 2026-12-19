@@ -99,7 +99,7 @@ export function useCatalog(filters: Filters, limit = 12) {
   };
 }
 
-export function useResource<T>(loader: (signal: AbortSignal) => Promise<T>) {
+export function useResource<T>(loader: (signal: AbortSignal) => Promise<T>, errorMessage = catalogErrorMessage) {
   const [state, setState] = useState<{
     loader: typeof loader;
     attempt: number;
@@ -118,19 +118,20 @@ export function useResource<T>(loader: (signal: AbortSignal) => Promise<T>) {
       },
       (error: unknown) => {
         if (!request.signal.aborted) {
-          setState({ loader, attempt, data: null, error: catalogErrorMessage(error) });
+          setState({ loader, attempt, data: null, error: errorMessage(error) });
         }
       },
     );
     return () => request.abort();
-  }, [loader, attempt]);
+  }, [loader, attempt, errorMessage]);
 
+  const reload = useCallback(() => setAttempt((previous) => previous + 1), []);
   const current = state?.loader === loader ? state : null;
   const loading = current?.attempt !== attempt;
   return {
     data: current?.data ?? null,
     loading,
     error: !loading ? current?.error ?? null : null,
-    reload: () => setAttempt((previous) => previous + 1),
+    reload,
   };
 }

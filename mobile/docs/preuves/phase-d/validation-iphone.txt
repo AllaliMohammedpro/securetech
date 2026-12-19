@@ -1,0 +1,7 @@
+Phase D — Validation manuelle iPhone avec Expo Go
+Source : confirmation de Mohammed BELEFQIH.
+Parcours confirmés : catalogue, panier, quantités, adresse de livraison, création
+de commandes, historique, détail, annulation et isolation des comptes.
+Résultat déclaré : Phase D validée sur iPhone avec les données fictives du laboratoire
+unifié Spring Boot et Firestore Emulator.
+Les contrôles automatisés et leurs statuts figurent dans controle-local.txt.

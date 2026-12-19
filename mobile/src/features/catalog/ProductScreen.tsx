@@ -1,7 +1,11 @@
-import { useCallback } from 'react';
-import { useLocalSearchParams } from 'expo-router';
+import { useCallback, useRef, useState } from 'react';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { ActionButton } from '../../components/ActionButton';
+import { useOptionalPurchase } from '../purchase/PurchaseProvider';
+import { purchaseError } from '../purchase/purchase-api';
+import type { Product } from './contracts';
 import { colors, spacing } from '../../theme/theme';
 import { getProduct, getReviews } from './catalog-api';
 import { Feedback, SectionTitle, formatPrice } from './catalog-ui';
@@ -53,6 +57,7 @@ export function ProductScreen() {
                 {product.data.stock > 0 ? 'En stock' : 'Rupture de stock'}
               </Text>
               <Text style={styles.description}>{product.data.description}</Text>
+              <AddToCart product={product.data} />
             </View>
             <View style={styles.reviews}>
               <SectionTitle title="Avis clients" />
@@ -83,6 +88,39 @@ export function ProductScreen() {
         )}
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+function AddToCart({ product }: { product: Product }) {
+  const purchase = useOptionalPurchase();
+  const router = useRouter();
+  const [result, setResult] = useState<{ revision: number; text: string }>();
+  const [busy, setBusy] = useState(false);
+  const pending = useRef(false);
+  if (!purchase) return null;
+
+  function onAdd() {
+    if (!purchase || pending.current) return;
+    if (!purchase.signedIn) {
+      router.push('/compte');
+      return;
+    }
+    pending.current = true;
+    setBusy(true);
+    setResult(undefined);
+    const revision = purchase.revision;
+    void purchase.store.add(product)
+      .then(() => setResult({ revision, text: 'Ajouté au panier.' }))
+      .catch(error => setResult({ revision, text: purchaseError(error) }))
+      .finally(() => { pending.current = false; setBusy(false); });
+  }
+
+  return (
+    <>
+      <ActionButton label={product.stock === 0 ? 'Article indisponible' : busy ? 'Ajout en cours…' : 'Ajouter au panier'}
+        disabled={product.stock === 0 || busy} onPress={onAdd} />
+      {result?.revision === purchase.revision && <Text accessibilityLiveRegion="polite" style={styles.meta}>{result.text}</Text>}
+    </>
   );
 }
 

@@ -1,0 +1,16 @@
+Phase D — résultats locaux, 19 décembre 2026
+Avant : 20 résultats sur la première page de l’instance catalogue, 0 sur l’instance Compte.
+Après : un seul Spring Boot et un seul projet Firestore Emulator dédié, 65 produits chargés.
+Contrôle via HTTPS en boucle locale, deux comptes fictifs, sans valeurs de jeton, de clé, d’adresse ou d’identifiant.
+OK | UUID du catalogue commun ; ajout, modification, retrait, quantités invalides, panier isolé et accès sans JWT refusés.
+OK | Rupture 409 sans retrait ; prix falsifié refusé ; Spring utilise le nouveau prix ; deux soumissions, une seule commande et un seul retrait.
+OBS | Réponses du test concurrent : 201, 201
+ÉCART | Même clé et adresse différente : HTTP 201, commande initiale renvoyée, aucun second retrait. Le backend ne rejette pas la divergence.
+OK | Historique par compte, détail et annulation tiers 404, annulation propriétaire, remise en stock unique.
+OK | Clé, jetons, mots de passe et données de livraison absents du journal Spring du contrôle.
+
+Régressions : 80 Jest, 15 tests de relais, 197 tests Maven (aucun ignoré). TypeScript et ESLint réussis.
+
+Tests de pannes injectées : échec de réservation sans création, échec de création avec restitution et échec de vidage suivi d’un rejeu sans création supplémentaire.
+
+La validation manuelle iPhone a été confirmée ultérieurement. Voir validation-iphone.txt.

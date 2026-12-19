@@ -15,7 +15,7 @@ export type Registration = Credentials & Pick<ProfileInput, 'firstName' | 'lastN
 export type Session = { accessToken: string; user: Profile };
 
 export class AuthFailure extends Error {
-  constructor(readonly status?: number, readonly verificationRequired = false) {
+  constructor(readonly status?: number, readonly verificationRequired = false, readonly retryAfter?: number) {
     super('La demande de session a échoué.');
   }
 }
@@ -45,11 +45,11 @@ function session(data: unknown, registration = false): Session | null {
   return { accessToken: token, user };
 }
 
-export function createAuthApi(configuredOrigin: string | undefined) {
+export function createSessionTransport(configuredOrigin: string | undefined) {
   const origin = parseApiOrigin(configuredOrigin, false);
 
-  async function request(path: string, options: {
-    method?: 'POST' | 'PUT'; cookie?: true; token?: string; body?: object;
+  return async function request(path: string, options: {
+    method?: 'POST' | 'PUT' | 'DELETE'; cookie?: true; token?: string; body?: object; idempotencyKey?: string;
   } = {}) {
     if (!origin) throw new AuthFailure();
     const controller = new AbortController();
@@ -64,6 +64,7 @@ export function createAuthApi(configuredOrigin: string | undefined) {
           Accept: 'application/json',
           ...(options.body && { 'Content-Type': 'application/json' }),
           ...(options.token && { Authorization: `Bearer ${options.token}` }),
+          ...(options.idempotencyKey && { 'Idempotency-Key': options.idempotencyKey }),
         },
         body: options.body ? JSON.stringify(options.body) : undefined,
       });
@@ -71,8 +72,10 @@ export function createAuthApi(configuredOrigin: string | undefined) {
       const json = response.headers.get('content-type')?.split(';')[0].trim() === 'application/json';
       if (!response.ok) {
         const detail = json && response.status === 403 ? await response.json().catch(() => null) : null;
+        const rawDelay = response.headers.get('retry-after');
+        const retryAfter = response.status === 429 && rawDelay && /^\d{1,5}$/.test(rawDelay) ? Number(rawDelay) : undefined;
         throw new AuthFailure(response.status, detail?.code === 'EMAIL_VERIFICATION_REQUIRED' ||
-          (typeof detail?.message === 'string' && detail.message.startsWith("Votre adresse email n'est pas encore vérifiée.")));
+          (typeof detail?.message === 'string' && detail.message.startsWith("Votre adresse email n'est pas encore vérifiée.")), retryAfter);
       }
       if (!json) throw new AuthFailure();
       return await response.json() as unknown;
@@ -81,8 +84,11 @@ export function createAuthApi(configuredOrigin: string | undefined) {
     } finally {
       clearTimeout(timeout);
     }
-  }
+  };
+}
 
+export function createAuthApi(configuredOrigin: string | undefined) {
+  const request = createSessionTransport(configuredOrigin);
   return {
     login: async (body: Credentials) => session(await request('/api/auth/login', { method: 'POST', cookie: true, body })),
     register: async (body: Registration) => session(await request('/api/auth/register', { method: 'POST', cookie: true, body }), true),
@@ -97,6 +103,11 @@ export function createAuthApi(configuredOrigin: string | undefined) {
 }
 
 export type AuthApi = ReturnType<typeof createAuthApi>;
+
+export function configuredSessionOrigin() {
+  return __DEV__ ? process.env.EXPO_PUBLIC_AUTH_API_ORIGIN || process.env.EXPO_PUBLIC_HTTPS_PROBE_URL
+    : process.env.EXPO_PUBLIC_AUTH_API_ORIGIN;
+}
 
 export function authWebUrl(configuredOrigin: string | undefined, path: '/login' | '/forgot-password') {
   const origin = parseApiOrigin(configuredOrigin, false);

@@ -22,6 +22,10 @@ export function createSessionManager(api: AuthApi) {
 
   function accept(next: Session, expected: number) {
     if (revision !== expected) throw new AuthFailure(401);
+    if (state.kind === 'signedIn' && state.user.id !== next.user.id) {
+      clear({ kind: 'guest' });
+      throw new AuthFailure(401);
+    }
     access = next.accessToken;
     publish({ kind: 'signedIn', user: next.user });
     return next;
@@ -44,17 +48,17 @@ export function createSessionManager(api: AuthApi) {
     return renewing;
   }
 
-  async function authorized(operation: (token: string) => Promise<Profile>) {
+  async function authorized<T>(operation: (token: string) => Promise<T>, retry = true) {
     const expected = revision;
     const original = access;
     if (!original || closing || state.kind === 'closing') throw new AuthFailure(401);
-    let result: Profile;
+    let result: T;
     try {
       result = await operation(original);
     } catch (error) {
       if (!(error instanceof AuthFailure) || error.status !== 401 || revision !== expected) throw error;
       if (access === original) await refresh();
-      if (!access || revision !== expected) throw new AuthFailure(401);
+      if (!retry || !access || revision !== expected) throw new AuthFailure(401);
       try {
         result = await operation(access);
       } catch (retryError) {
@@ -63,7 +67,6 @@ export function createSessionManager(api: AuthApi) {
       }
     }
     if (revision !== expected) throw new AuthFailure(401);
-    publish({ kind: 'signedIn', user: result });
     return result;
   }
 
@@ -84,7 +87,8 @@ export function createSessionManager(api: AuthApi) {
       if (revision !== expected) throw new AuthFailure(401);
       if (next) {
         revision++;
-        accept(next, revision);
+        access = next.accessToken;
+        publish({ kind: 'signedIn', user: next.user });
       }
       return next;
     }).finally(() => { authenticating = null; });
@@ -104,14 +108,23 @@ export function createSessionManager(api: AuthApi) {
     return closing;
   }
 
+  async function loadProfile(operation: (token: string) => Promise<Profile>) {
+    const expected = revision;
+    const user = await authorized(operation);
+    if (revision === expected) publish({ kind: 'signedIn', user });
+    return user;
+  }
+
   return {
     state: () => state,
     subscribe(listener: () => void) { observers.add(listener); return () => { observers.delete(listener); }; },
     restore,
+    sessionRevision: () => revision,
+    authorized,
     login: (data: Credentials) => authenticate(() => api.login(data)),
     register: (data: Registration) => authenticate(() => api.register(data)),
-    profile: () => authorized(api.profile),
-    updateProfile: (data: ProfileInput) => authorized(token => api.updateProfile(token, data)),
+    profile: () => loadProfile(api.profile),
+    updateProfile: (data: ProfileInput) => loadProfile(token => api.updateProfile(token, data)),
     resend: api.resend,
     forgot: api.forgot,
     logout,

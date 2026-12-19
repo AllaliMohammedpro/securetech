@@ -2,7 +2,7 @@ import { Buffer } from 'node:buffer';
 import { createServer } from 'node:http';
 import { isIPv4 } from 'node:net';
 
-const upstreamOrigin = 'http://127.0.0.1:8080';
+const upstreamOrigin = process.env.SECURETECH_PURCHASE_PROBE === '1' ? 'http://127.0.0.1:18460' : 'http://127.0.0.1:8080';
 const statusPath = '/api/status';
 const collectionPath = '/api/products';
 const exactRoutes = new Set([statusPath, collectionPath, '/api/categories', '/api/products/brands']);
