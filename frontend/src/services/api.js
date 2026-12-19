@@ -8,21 +8,84 @@ import axios from 'axios';
  * 3. Intercepteur de réponse pour capturer les erreurs uniformes et le correlationId.
  */
 
-// Stockage en mémoire du jeton d'accès JWT
 let inMemoryAccessToken = null;
-
-export const setAccessToken = (token) => {
-  inMemoryAccessToken = token;
-};
+let refreshInFlight = null;
+let authInFlight = null;
+let logoutInFlight = null;
+let sessionVersion = 0;
+let refreshAllowed = true;
 
 export const getAccessToken = () => inMemoryAccessToken;
 
-export const clearAccessToken = () => {
+const baseURL = import.meta.env.VITE_API_BASE_URL || '/api';
+const sessionConfig = { withCredentials: true, timeout: 30000 };
+const sessionPaths = new Set(['/auth/login', '/auth/register', '/auth/refresh', '/auth/logout']);
+
+export function refreshSession() {
+  if (!refreshAllowed || authInFlight || logoutInFlight) {
+    return Promise.reject(new Error('Session inactive.'));
+  }
+  if (refreshInFlight) return refreshInFlight;
+
+  const version = sessionVersion;
+  refreshInFlight = axios.post(baseURL + '/auth/refresh', undefined, sessionConfig)
+    .then(({ data }) => {
+      if (version !== sessionVersion || typeof data?.accessToken !== 'string' || !data.accessToken) {
+        throw new Error('Session expirée.');
+      }
+      inMemoryAccessToken = data.accessToken;
+      return data;
+    })
+    .catch((error) => {
+      if (version === sessionVersion) {
+        sessionVersion++;
+        refreshAllowed = false;
+        inMemoryAccessToken = null;
+        window.dispatchEvent(new CustomEvent('auth:expired'));
+      }
+      throw error;
+    })
+    .finally(() => { refreshInFlight = null; });
+  return refreshInFlight;
+}
+
+export function submitAuthentication(path, payload) {
+  if (authInFlight || logoutInFlight) {
+    return Promise.reject(new Error('Une opération de session est en cours.'));
+  }
+
+  authInFlight = (async () => {
+    await Promise.allSettled([refreshInFlight]);
+    if (logoutInFlight) throw new Error('Session fermée.');
+    const { data } = await api.post(path, payload);
+    if (logoutInFlight) {
+      throw new Error('La session a changé.');
+    }
+    if (typeof data?.accessToken === 'string' && data.accessToken) {
+      sessionVersion++;
+      refreshAllowed = true;
+      inMemoryAccessToken = data.accessToken;
+    }
+    return data;
+  })().finally(() => { authInFlight = null; });
+  return authInFlight;
+}
+
+export function logoutSession() {
+  if (logoutInFlight) return logoutInFlight;
+  sessionVersion++;
+  refreshAllowed = false;
   inMemoryAccessToken = null;
-};
+
+  // Attendre le dernier Set-Cookie avant de demander sa révocation.
+  logoutInFlight = Promise.allSettled([refreshInFlight, authInFlight])
+    .then(() => api.post('/auth/logout'))
+    .finally(() => { logoutInFlight = null; });
+  return logoutInFlight;
+}
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
+  baseURL,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
@@ -34,6 +97,8 @@ const api = axios.create({
 // Intercepteur de requête : injection de l'Access Token en mémoire
 api.interceptors.request.use(
   (config) => {
+    config._sessionVersion = sessionVersion;
+    config._sentToken = inMemoryAccessToken;
     if (inMemoryAccessToken) {
       config.headers.Authorization = `Bearer ${inMemoryAccessToken}`;
     }
@@ -49,31 +114,21 @@ api.interceptors.response.use(
     const originalRequest = error.config;
     const correlationId = error.response?.headers?.['x-correlation-id'] || error.response?.data?.correlationId;
 
-    // Ne pas boucler si l'erreur 401 provient déjà de l'endpoint de refresh ou de login
     if (
       error.response?.status === 401 &&
-      !originalRequest._retry &&
-      !originalRequest.url.includes('/auth/login') &&
-      !originalRequest.url.includes('/auth/refresh')
+      originalRequest && !originalRequest._retry &&
+      !sessionPaths.has(originalRequest.url?.split('?')[0]) &&
+      originalRequest._sessionVersion === sessionVersion &&
+      refreshAllowed && !authInFlight && !logoutInFlight
     ) {
       originalRequest._retry = true;
-      try {
-        // Tentative de renouvellement silencieux via le cookie HttpOnly
-        const refreshResponse = await axios.post(
-          `${import.meta.env.VITE_API_BASE_URL || '/api'}/auth/refresh`,
-          {},
-          { withCredentials: true }
-        );
-
-        const newAccessToken = refreshResponse.data.accessToken;
-        setAccessToken(newAccessToken);
-        originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-        return api(originalRequest);
-      } catch (refreshError) {
-        clearAccessToken();
-        window.dispatchEvent(new CustomEvent('auth:expired'));
-        return Promise.reject(refreshError);
+      if (!inMemoryAccessToken || originalRequest._sentToken === inMemoryAccessToken) {
+        await refreshSession();
       }
+      if (originalRequest._sessionVersion !== sessionVersion || !inMemoryAccessToken) {
+        throw new Error('Session expirée.');
+      }
+      return api(originalRequest);
     }
 
     // Normalisation du message en cas de problème de connectivité ou timeout

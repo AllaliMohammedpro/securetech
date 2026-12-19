@@ -1,83 +1,57 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import api, { setAccessToken, clearAccessToken } from '../services/api';
+import { getAccessToken, logoutSession, refreshSession, submitAuthentication } from '../services/api';
 
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Déconnexion propre
   const logout = useCallback(async () => {
+    setUser(null);
     try {
-      await api.post('/auth/logout');
+      await logoutSession();
     } catch {
-      // Ignorer l'erreur côté serveur pour garantir la déconnexion locale
-    } finally {
-      clearAccessToken();
-      setUser(null);
-      setIsAuthenticated(false);
-    }
-  }, []);
-
-  // Renouvellement silencieux de session au chargement initial de l'application
-  const initAuth = useCallback(async () => {
-    try {
-      const response = await api.post('/auth/refresh');
-      if (response.data && response.data.accessToken) {
-        setAccessToken(response.data.accessToken);
-        setUser(response.data.user);
-        setIsAuthenticated(true);
-      }
-    } catch {
-      // L'utilisateur n'a pas de session active valide, état non authentifié normal
-      clearAccessToken();
-      setUser(null);
-      setIsAuthenticated(false);
-    } finally {
-      setIsLoading(false);
+      // La session locale est déjà fermée.
     }
   }, []);
 
   useEffect(() => {
-    initAuth();
-
-    // Écoute de l'événement d'expiration de session émis par l'intercepteur Axios
-    const handleExpired = () => {
-      logout();
-    };
-
+    let active = true;
+    const handleExpired = () => setUser(null);
     window.addEventListener('auth:expired', handleExpired);
-    return () => window.removeEventListener('auth:expired', handleExpired);
-  }, [initAuth, logout]);
 
-  // Connexion
-  const login = async (credentials) => {
-    const response = await api.post('/auth/login', credentials);
-    const { accessToken, user: userData } = response.data;
-    setAccessToken(accessToken);
-    setUser(userData);
-    setIsAuthenticated(true);
-    return userData;
-  };
+    void refreshSession()
+      .then((data) => {
+        if (active && data.accessToken === getAccessToken()) {
+          setUser(data.user);
+        }
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
 
-  // Inscription
-  const register = async (userData) => {
-    const response = await api.post('/auth/register', userData);
-    const { accessToken, user: registeredUser } = response.data;
-    setAccessToken(accessToken);
-    setUser(registeredUser);
-    setIsAuthenticated(true);
-    return registeredUser;
-  };
+    return () => {
+      active = false;
+      window.removeEventListener('auth:expired', handleExpired);
+    };
+  }, []);
+
+  async function authenticate(path, payload) {
+    const data = await submitAuthentication(path, payload);
+    if (data.accessToken && data.accessToken === getAccessToken()) {
+      setUser(data.user);
+    }
+    return data.user;
+  }
 
   const value = {
     user,
-    isAuthenticated,
+    isAuthenticated: user !== null,
     isLoading,
-    login,
-    register,
+    login: (credentials) => authenticate('/auth/login', credentials),
+    register: (userData) => authenticate('/auth/register', userData),
     logout,
     isAdmin: user?.role === 'ROLE_ADMIN',
     isClient: user?.role === 'ROLE_CLIENT',
