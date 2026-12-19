@@ -1,0 +1,77 @@
+services:
+  backend:
+    image: ${BACKEND_IMAGE:?Set the backend image built by this pipeline}
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: test,v4
+      FIRESTORE_EMULATOR_HOST: 127.0.0.1:8085
+      JWT_SECRET: ${STAGING_JWT_SECRET:?Generate a staging JWT key}
+      INITIAL_ADMIN_EMAIL: ""
+      INITIAL_ADMIN_PASSWORD: ""
+      MAIL_HOST: 127.0.0.1
+      MAIL_PORT: '1'
+      GEMINI_API_KEY: ""
+      JAVA_TOOL_OPTIONS: '-Xms64m -Xmx384m'
+    volumes:
+      - audit-logs:/app/logs
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  frontend:
+    image: ${FRONTEND_IMAGE:?Set the frontend image built by this pipeline}
+    restart: unless-stopped
+    depends_on: [backend]
+    ports: ["127.0.0.1:${STAGING_PORT:-18080}:8080"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  prometheus:
+    image: prom/prometheus:v3.8.0
+    restart: unless-stopped
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=7d"]
+    volumes:
+      - ./devops/monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+  loki-storage-init:
+    image: alpine:3.24
+    user: '0:0'
+    command: ["chown", "10001:10001", "/loki"]
+    volumes:
+      - loki-data:/loki
+  loki:
+    image: grafana/loki:3.6.0
+    restart: unless-stopped
+    command: ["-config.file=/etc/loki/config.yml"]
+    depends_on:
+      loki-storage-init:
+        condition: service_completed_successfully
+    volumes:
+      - ./devops/monitoring/loki/config.yml:/etc/loki/config.yml:ro
+      - loki-data:/loki
+  alloy:
+    image: grafana/alloy:v1.12.0
+    restart: unless-stopped
+    command: ["run", "--storage.path=/var/lib/alloy", "/etc/alloy/config.alloy"]
+    volumes:
+      - ./devops/monitoring/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - audit-logs:/logs:ro
+      - alloy-data:/var/lib/alloy
+    depends_on: [loki]
+  grafana:
+    image: grafana/grafana:12.3.0
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Generate a Grafana password}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    ports: ["127.0.0.1:${GRAFANA_PORT:-13000}:3000"]
+    volumes:
+      - ./devops/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./devops/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on: [prometheus, loki]
+volumes:
+  audit-logs:
+  prometheus-data:
+  loki-data:
+  alloy-data:
+  grafana-data:

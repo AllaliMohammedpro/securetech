@@ -1,0 +1,12 @@
+local.file_match "audit" {
+  path_targets = [{"__path__" = "/logs/audit*.json", "job" = "securetech-audit"}]
+}
+loki.source.file "audit" {
+  targets    = local.file_match.audit.targets
+  forward_to = [loki.write.local.receiver]
+}
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

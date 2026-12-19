@@ -1,0 +1,483 @@
+name: CI V4 - Sécurité, DAST et observabilité
+
+on:
+  push:
+    branches:
+      - 'feature/**'
+      - develop
+      - develop-final
+      - main
+  pull_request:
+    branches:
+      - develop
+      - develop-final
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend - Build et tests
+    env:
+      MAIL_HOST: 127.0.0.1
+      MAIL_PORT: '1'
+      GEMINI_API_KEY: ''
+      FIRESTORE_EMULATOR_HOST: 127.0.0.1:8085
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Installer Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+
+      - name: Compiler le backend
+        run: ./mvnw --batch-mode --no-transfer-progress -DskipTests package
+
+      - name: Exécuter les tests backend
+        run: ./mvnw --batch-mode --no-transfer-progress test
+
+      - name: Conserver le backend et les rapports de tests
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-build
+          path: backend/target/
+          retention-days: 7
+          if-no-files-found: warn
+
+  frontend:
+    name: Frontend - Build et tests
+    needs: backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Installer Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Installer les dépendances frontend
+        run: npm ci
+
+      - name: Compiler le frontend
+        run: npm run build
+
+      - name: Exécuter les tests frontend
+        run: npm run test:coverage
+
+      - name: Conserver la couverture frontend
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-coverage
+          path: frontend/coverage/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Conserver le frontend construit
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-dist
+          path: frontend/dist/
+          retention-days: 7
+          if-no-files-found: error
+
+  gitleaks:
+    name: Gitleaks - Secrets
+    needs: frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Récupérer tout l'historique de la branche
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Installer Gitleaks et vérifier son empreinte
+        run: |
+          python3 devops/security/download_tool.py gitleaks-linux "$RUNNER_TEMP/gitleaks.tar.gz"
+          mkdir -p "$RUNNER_TEMP/gitleaks-bin" reports/gitleaks
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP/gitleaks-bin" gitleaks
+
+      - name: Rechercher les secrets dans l'historique
+        run: >-
+          "$RUNNER_TEMP/gitleaks-bin/gitleaks" git .
+          --log-opts=HEAD --redact=100 --no-banner
+          --report-format=json --report-path=reports/gitleaks/gitleaks.json
+          --exit-code=1
+
+      - name: Conserver le rapport avec les secrets masqués
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gitleaks-report
+          path: reports/gitleaks/
+          retention-days: 7
+          if-no-files-found: warn
+
+  sonarqube:
+    name: SonarQube - SAST et Quality Gate
+    needs: gitleaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le code et son historique
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Installer Java 21 pour le serveur d'analyse
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Installer Node.js 24 pour l'analyse React
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: frontend/.nvmrc
+          package-manager-cache: false
+
+      - name: Récupérer le backend compilé
+        uses: actions/download-artifact@v8
+        with:
+          name: backend-build
+          path: backend/target/
+
+      - name: Récupérer la couverture frontend
+        uses: actions/download-artifact@v8
+        with:
+          name: frontend-coverage
+          path: frontend/coverage/
+
+      - name: Démarrer SonarQube temporaire, analyser et vérifier le Quality Gate
+        run: |
+          if (( $(sysctl -n vm.max_map_count) < 524288 )); then
+            sudo sysctl -w vm.max_map_count=524288
+          fi
+          if (( $(sysctl -n fs.file-max) < 131072 )); then
+            sudo sysctl -w fs.file-max=131072
+          fi
+          sudo prlimit --pid "$$" --nofile=131072:131072
+          ulimit -n
+          python3 devops/security/sonarqube_ci.py
+
+      - name: Conserver les résultats SonarQube
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: sonarqube-reports
+          path: reports/sonarqube/
+          retention-days: 7
+          if-no-files-found: warn
+
+  dependency-check:
+    name: Dependency-Check - Dependances et CVE
+    needs: sonarqube
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Installer Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+
+      - name: Installer Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Installer les paquets nécessaires à l'inventaire npm
+        working-directory: frontend
+        run: npm ci
+
+      - name: Identifier le cache quotidien NVD
+        id: cache-date
+        run: echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Restaurer la base de vulnérabilités
+        id: dependency-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: .tools/dependency-check-data
+          key: ${{ runner.os }}-dc-13.0.0-${{ steps.cache-date.outputs.date }}
+          restore-keys: |
+            ${{ runner.os }}-dc-13.0.0-
+
+      - name: Analyser les dépendances Maven et npm
+        working-directory: backend
+        run: ./mvnw --batch-mode --no-transfer-progress -Psecurity dependency-check:check
+
+      - name: Conserver les rapports de dépendances
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: dependency-check-reports
+          path: backend/target/dependency-check-report.*
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Conserver la base après une analyse terminée, même si une CVE bloque
+        if: ${{ always() && steps.dependency-cache.outputs.cache-hit != 'true' && hashFiles('backend/target/dependency-check-report.json') != '' }}
+        uses: actions/cache/save@v6
+        with:
+          path: .tools/dependency-check-data
+          key: ${{ steps.dependency-cache.outputs.cache-primary-key }}
+
+  security-gate:
+    name: Security Gate V2
+    if: always()
+    needs: [backend, frontend, gitleaks, sonarqube, dependency-check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Récupérer le contrôle final
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Vérifier les scénarios de blocage
+        run: python3 -m unittest discover -s devops/security -p 'test_*.py' -v
+
+      - name: Exiger le succès de tous les contrôles
+        env:
+          JOB_RESULTS: ${{ toJSON(needs) }}
+        run: python3 devops/security/security_gate.py
+
+  containers:
+    name: V4 - Conteneurs, ZAP et monitoring
+    needs: security-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      BACKEND_IMAGE: securetech-backend:${{ github.sha }}
+      FRONTEND_IMAGE: securetech-frontend:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: backend-build
+          path: backend/target/
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: frontend-dist
+          path: frontend/dist/
+
+      - name: Construire et exporter les deux images
+        run: |
+          for app in backend frontend; do
+            docker build --pull --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+              --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "securetech-$app:$GITHUB_SHA" "$app"
+          done
+          mkdir -p images reports/trivy
+          docker save -o images/backend.tar "$BACKEND_IMAGE"
+          docker save -o images/frontend.tar "$FRONTEND_IMAGE"
+
+      - name: Refuser les vulnérabilités critiques dans les images
+        run: |
+          status=0
+          for app in backend frontend; do
+            docker run --rm \
+              -v "$PWD/images:/images:ro" -v "$PWD/reports/trivy:/reports" \
+              -v securetech-trivy-cache:/root/.cache/trivy \
+              ghcr.io/aquasecurity/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb \
+              image --input "/images/$app.tar" --no-progress \
+              --scanners vuln --severity HIGH,CRITICAL --exit-code 0 \
+              --format json --output "/reports/$app.json" || status=1
+            if ! jq -e '(.Results | type == "array") and ([.Results[].Vulnerabilities[]? | select(.Severity == "CRITICAL")] | length == 0)' "reports/trivy/$app.json"; then
+              echo "::error::Image $app : vulnérabilité critique ou rapport illisible."
+              status=1
+            fi
+          done
+          exit "$status"
+
+      - name: Conserver les rapports Trivy
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: trivy-reports
+          path: reports/trivy/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Vérifier le staging V4, les 5W et le baseline ZAP
+        run: |
+          STAGING_JWT_SECRET=$(openssl rand -base64 64 | tr -d '\n')
+          GRAFANA_ADMIN_PASSWORD=$(openssl rand -hex 32)
+          echo "::add-mask::$STAGING_JWT_SECRET"
+          echo "::add-mask::$GRAFANA_ADMIN_PASSWORD"
+          export STAGING_JWT_SECRET GRAFANA_ADMIN_PASSWORD
+          cleanup() {
+            docker compose -f compose.v4.yml logs --no-color > staging.log 2>&1 || true
+            docker compose -f compose.v4.yml down --volumes --remove-orphans
+          }
+          trap cleanup EXIT
+          docker compose -f compose.v4.yml up -d
+          bash devops/scripts/check-staging.sh
+          python3 devops/scripts/check-monitoring.py
+          mkdir -p reports/zap
+          chmod 777 reports/zap
+          zap_status=0
+          docker run --rm --network host -v "$PWD/reports/zap:/zap/wrk:rw" \
+            ghcr.io/zaproxy/zaproxy:stable zap-baseline.py \
+            -t http://127.0.0.1:18080 -m 1 -J zap.json -r zap.html || zap_status=$?
+          if (( zap_status > 2 )); then exit "$zap_status"; fi
+          python3 devops/security/zap_gate.py reports/zap/zap.json
+
+      - name: Conserver le rapport DAST
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: zap-reports
+          path: reports/zap/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Conserver les logs du staging
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: staging-logs
+          path: staging.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Transmettre les images validées au job de publication
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: validated-images
+          path: images/
+          retention-days: 1
+          if-no-files-found: error
+
+  publish-images:
+    name: V3 - Publication GHCR
+    needs: containers
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: validated-images
+          path: images/
+
+      - name: Publier les images scannées sous le SHA du commit
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          repository=${GITHUB_REPOSITORY,,}
+          for app in backend frontend; do
+            docker load --input "images/$app.tar"
+            remote="ghcr.io/$repository/$app:$GITHUB_SHA"
+            docker tag "securetech-$app:$GITHUB_SHA" "$remote"
+            docker push "$remote"
+          done
+
+  deploy-staging:
+    name: V4 - Déploiement EC2 privé
+    needs: publish-images
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: securetech-ec2-staging
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_INSTANCE_ID: ${{ vars.AWS_INSTANCE_ID }}
+      AWS_STAGING_BUCKET: ${{ vars.AWS_STAGING_BUCKET }}
+      STAGING_MODE: ${{ vars.AWS_STAGING_MODE || 'offline' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: validated-images
+          path: images/
+      - name: Authentification temporaire AWS par OIDC
+        uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: eu-north-1
+      - name: Déployer les images validées et vérifier le monitoring
+        run: bash devops/aws/deploy-from-ci.sh
+
+  # Informatif uniquement : aucun job ne dépend de lui et il ne modifie aucun résultat.
+  ai-analysis:
+    name: Analyse IA - Résumé des rapports (informatif)
+    needs: [security-gate, containers]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Récupérer les rapports de sécurité (jamais le rapport Gitleaks)
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: '{sonarqube-reports,dependency-check-reports,trivy-reports,zap-reports}'
+          path: reports-in
+
+      - name: Résumer les alertes avec Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          JOB_RESULTS: ${{ toJSON(needs) }}
+        run: python3 devops/security/ai_report.py reports-in

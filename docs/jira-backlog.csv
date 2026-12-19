@@ -1,0 +1,1133 @@
+﻿Issue Type,Summary,Description,Priority,Status,Epic Name,Epic Link,Labels,Labels,Labels,Labels
+Epic,"Module 1 - Comptes, accès et administration","Personne 1. Inscription, connexion JWT, rôles CLIENT et ADMIN, profil, administration des utilisateurs. Rôle transversal : livrer en premier le squelette commun (projet Spring Boot, projet React, connexion à la base, gestion des erreurs, Swagger), car les autres modules en dépendent dès la première semaine.
+
+Responsable : Personne 1",Medium,To Do,"Module 1 - Comptes, accès et administration",,,,,
+Epic,"Module 2 - Catalogue, recherche et avis","Personne 2. Produits (liste paginée, détail), recherche et filtres (catégorie, prix, marque), avis clients, CRUD produits réservé à l'admin, et les écrans web correspondants. Sécurité : requêtes typées sur la recherche, nettoyage XSS des avis, validation des entrées.
+
+Responsable : Personne 2",Medium,To Do,"Module 2 - Catalogue, recherche et avis",,,,,
+Epic,"Module 3 - Panier, commandes et stock","Personne 3. Panier, validation de commande avec paiement simulé, historique par utilisateur, gestion du stock, suivi admin. Sécurité : contrôle d'accès aux objets, prix recalculés côté serveur, contrôle du stock, limitation des abus, aucune donnée bancaire réelle.
+
+Responsable : Personne 3",Medium,To Do,"Module 3 - Panier, commandes et stock",,,,,
+Epic,Application mobile (React Native),"Application React Native consommant la même API REST : connexion, catalogue, recherche, panier, commandes, profil. Sécurité selon l'OWASP Mobile Top 10.
+
+Responsable : Équipe (module 4)",Medium,To Do,Application mobile (React Native),,,,,
+Epic,Pipeline DevSecOps - Pratiques Tier 1,"Les 11 pratiques DevSecOps Tier 1 (Prates et Pereira, 2025), obligatoires. Pour chacune : outil, intégration dans la pipeline, détection, résultat, action corrective, preuve.
+
+Responsable : Équipe (module 4)",Medium,To Do,Pipeline DevSecOps - Pratiques Tier 1,,,,,
+Epic,Pratiques Tier 2 (bonus),"Pratiques optionnelles donnant un bonus si elles sont réellement intégrées à la pipeline, automatisées et analysées.
+
+Responsable : Équipe (module 4)",Medium,To Do,Pratiques Tier 2 (bonus),,,,,
+Epic,"Threat model, documentation et rapport","Threat model STRIDE, diagrammes, rapport technique, démonstration et preuves d'implémentation.
+
+Responsable : Équipe (module 4)",Medium,To Do,"Threat model, documentation et rapport",,,,,
+Epic,Option IA - Assistant de recommandation,"Chatbot de recommandation s'appuyant sur le catalogue public. Risques OWASP LLM à traiter si l'option est retenue.
+
+Responsable : Personne 2 (option, si non attribuée)",Medium,To Do,Option IA - Assistant de recommandation,,,,,
+Story,F1.1 Inscription d'un utilisateur,"Objectif :
+Permettre à un visiteur de créer un compte client.
+
+Critères d'acceptation :
+- POST /api/auth/register crée un compte avec le rôle CLIENT
+- L'e-mail est unique (une inscription en double est refusée)
+- Le mot de passe respecte la politique (longueur, complexité)
+- Le rôle ne peut pas être imposé par la requête (anti mass assignment)
+
+Sécurité :
+Mot de passe haché avant stockage ; réponse d'erreur générique pour ne pas révéler si un e-mail existe.
+
+Références OWASP : A04, A07, API3
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,backend,
+Story,F1.2 Connexion avec émission d'un JWT,"Objectif :
+Authentifier un utilisateur et lui remettre un access token.
+
+Critères d'acceptation :
+- POST /api/auth/login renvoie un access token signé
+- Identifiants invalides : réponse 401 générique
+- Compte suspendu ou désactivé : connexion refusée
+
+Sécurité :
+Token à durée de vie courte, signature robuste, algorithme imposé.
+
+Références OWASP : A07, API2
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,backend,
+Story,F1.3 Rôles CLIENT et ADMIN,"Objectif :
+Distinguer les droits d'un client et d'un administrateur.
+
+Critères d'acceptation :
+- Deux rôles : ROLE_CLIENT et ROLE_ADMIN
+- Le rôle est porté par le token et relu côté serveur
+- Un compte administrateur initial est créé depuis des variables d'environnement
+
+Sécurité :
+Aucun mot de passe administrateur en dur dans le code.
+
+Références OWASP : A01, API5
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,backend,
+Story,F1.4 Consultation et modification du profil,"Objectif :
+Permettre à un utilisateur connecté de voir et modifier son profil.
+
+Critères d'acceptation :
+- GET et PUT sur le profil de l'utilisateur courant
+- Un utilisateur ne peut accéder qu'à son propre profil
+- Seuls les champs autorisés sont modifiables
+
+Sécurité :
+L'identifiant vient du token, jamais de la requête (anti BOLA).
+
+Références OWASP : A01, API1, API3
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,backend,
+Story,F1.5 Changement de mot de passe,"Objectif :
+Permettre de changer son mot de passe de façon sûre.
+
+Critères d'acceptation :
+- L'ancien mot de passe est exigé
+- Le nouveau respecte la politique de mot de passe
+- Les sessions existantes sont invalidées après le changement
+
+Sécurité :
+Aucun mot de passe n'apparaît dans les journaux.
+
+Références OWASP : A07, A09
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,backend,
+Story,F1.6 API d'administration des utilisateurs,"Objectif :
+Permettre à un administrateur de gérer les comptes.
+
+Critères d'acceptation :
+- Lister (paginé), consulter, changer le rôle, activer ou désactiver un compte
+- Accès réservé au rôle ADMIN (403 pour un client, 401 sans token)
+- Impossible de rétrograder ou désactiver le dernier administrateur
+- Chaque action est enregistrée dans le journal d'audit
+
+Sécurité :
+Contrôle d'accès côté serveur avec @PreAuthorize.
+
+Références OWASP : A01, API5
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,backend,
+Story,F1.7 Squelette commun du projet,"Objectif :
+Fournir la base technique dont dépendent les trois modules.
+
+Critères d'acceptation :
+- Projet Spring Boot et projet React qui démarrent
+- Connexion à Firestore (émulateur en développement)
+- Gestionnaire global d'erreurs avec identifiant de corrélation
+- Swagger/OpenAPI disponible en développement
+
+Sécurité :
+Aucune stack trace dans les réponses d'erreur.
+
+Références OWASP : A02, A10
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,backend,transversal
+Story,F1.8 Refresh token et déconnexion avec invalidation,"Objectif :
+Prolonger la session sans allonger la durée de vie de l'access token.
+
+Critères d'acceptation :
+- Un refresh token permet d'obtenir un nouvel access token
+- La déconnexion invalide le refresh token
+- Un refresh token déjà utilisé est détecté et sa famille révoquée
+
+Sécurité :
+Rotation des refresh tokens.
+
+Références OWASP : A07, API2
+
+Responsable : Personne 1",Medium,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,backend,
+Story,F1.9 Vérification de l'adresse e-mail,"Objectif :
+Vérifier que l'adresse e-mail appartient bien à l'utilisateur.
+
+Critères d'acceptation :
+- Un jeton de vérification est généré à l'inscription
+- Le lien de vérification active le compte
+- En développement, l'envoi est simulé (pas de SMTP requis)
+
+Sécurité :
+Jeton à usage unique et à durée limitée.
+
+Références OWASP : A07
+
+Responsable : Personne 1",Medium,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,backend,
+Story,F1.10 Réinitialisation de mot de passe par e-mail (simulé),"Objectif :
+Permettre de retrouver l'accès à un compte.
+
+Critères d'acceptation :
+- Demande de réinitialisation sans révéler si l'e-mail existe
+- Jeton à usage unique, durée limitée
+- Nouveau mot de passe conforme à la politique
+
+Sécurité :
+Réponse identique que le compte existe ou non.
+
+Références OWASP : A07
+
+Responsable : Personne 1",Low,To Do,,"Module 1 - Comptes, accès et administration",personne-1,module-1,backend,
+Story,"F1.11 Pages inscription, connexion et profil (web)","Objectif :
+Fournir les écrans d'authentification et de profil.
+
+Critères d'acceptation :
+- Formulaires avec validation côté client
+- Messages d'erreur clairs sans détail technique
+- Page de profil modifiable
+
+Sécurité :
+Aucune donnée sensible affichée ou journalisée côté navigateur.
+
+Références OWASP : A07
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,frontend,
+Story,F1.12 Espace admin de gestion des utilisateurs (web),"Objectif :
+Fournir la console d'administration des comptes.
+
+Critères d'acceptation :
+- Liste filtrable par rôle et statut
+- Changement de rôle et de statut avec confirmation
+- Écran visible uniquement pour un administrateur
+
+Sécurité :
+Le masquage de l'écran ne remplace pas le contrôle côté serveur.
+
+Références OWASP : A01
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,frontend,
+Story,F1.13 Routes protégées selon le rôle et gestion du token,"Objectif :
+Protéger les pages selon l'état de connexion et le rôle.
+
+Critères d'acceptation :
+- Redirection vers la connexion si non authentifié
+- Page 403 si le rôle est insuffisant
+- Renouvellement silencieux du token via un intercepteur
+
+Sécurité :
+Le token n'est pas exposé dans l'URL.
+
+Références OWASP : A01, A07
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,frontend,
+Task,S1.1 Hachage des mots de passe avec BCrypt,"Objectif :
+Stocker les mots de passe de façon irréversible.
+
+Critères d'acceptation :
+- BCrypt avec un coût supérieur ou égal à 12
+- Test unitaire vérifiant que le hash n'est jamais le mot de passe
+
+Références OWASP : A04, M10
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,securite,
+Task,S1.2 Tokens à durée de vie courte et vérification complète,"Objectif :
+Limiter l'impact d'un token volé ou falsifié.
+
+Critères d'acceptation :
+- Access token valide au plus 30 minutes
+- Vérification de exp, iss, aud et de la signature
+- Tests : token expiré, falsifié et malformé renvoient 401
+
+Références OWASP : A07, API2
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,securite,tests
+Task,S1.3 Limitation des tentatives de connexion,"Objectif :
+Freiner la force brute sur la connexion.
+
+Critères d'acceptation :
+- Blocage temporaire après plusieurs échecs
+- Réponse 429 avec délai d'attente
+- Test automatisé du déclenchement
+
+Références OWASP : A07, API4
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,securite,tests
+Task,S1.4 Contrôle d'accès par rôle côté serveur,"Objectif :
+Empêcher toute élévation de privilège.
+
+Critères d'acceptation :
+- Endpoints admin protégés par @PreAuthorize
+- Tests négatifs : un CLIENT reçoit 403 sur les routes admin
+
+Références OWASP : A01, API5
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,securite,tests
+Task,S1.5 Configuration Spring Security en deny-by-default,"Objectif :
+Refuser par défaut toute route non déclarée publique.
+
+Critères d'acceptation :
+- Liste explicite des routes publiques
+- Toute autre route exige une authentification
+- API sans session ; CSRF désactivé de façon justifiée
+
+Références OWASP : A02
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,securite,
+Task,S1.6 CORS restrictif,"Objectif :
+N'autoriser que les origines connues.
+
+Critères d'acceptation :
+- Origines autorisées listées explicitement, pas de *
+- Configurable par variable d'environnement
+
+Références OWASP : A02, API8
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,securite,
+Task,S1.7 Politique de mot de passe et messages génériques,"Objectif :
+Éviter l'énumération de comptes.
+
+Critères d'acceptation :
+- Mêmes messages pour e-mail inconnu et mot de passe erroné
+- Règles de complexité appliquées à l'inscription et au changement
+
+Références OWASP : A07
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,securite,
+Task,S1.8 Journalisation des événements d'authentification,"Objectif :
+Tracer les événements de sécurité sans fuite de données.
+
+Critères d'acceptation :
+- Succès, échecs et actions admin journalisés
+- Identifiant de corrélation sur chaque requête
+- Aucun mot de passe ni token dans les logs
+
+Références OWASP : A09
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,securite,
+Task,S1.9 En-têtes de sécurité HTTP,"Objectif :
+Durcir les réponses HTTP.
+
+Critères d'acceptation :
+- HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy
+- Test vérifiant leur présence
+
+Références OWASP : A02
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,securite,
+Task,S1.10 Mobile : stockage sécurisé du token,"Objectif :
+Protéger le token sur le téléphone.
+
+Critères d'acceptation :
+- Token stocké dans Keychain (iOS) ou Keystore (Android)
+- Aucun token dans le stockage non chiffré
+
+Références OWASP : M9, M1
+
+Responsable : Personne 1",High,To Do,,"Module 1 - Comptes, accès et administration",personne-1,module-1,securite,mobile
+Task,S1.11 Règles Firestore en deny-by-default,"Objectif :
+Interdire tout accès direct des clients à la base.
+
+Critères d'acceptation :
+- firestore.rules refuse toute lecture et écriture client
+- Seul le back-end (SDK Admin) accède aux données
+
+Références OWASP : A01, A02
+
+Responsable : Personne 1",High,Done,,"Module 1 - Comptes, accès et administration",personne-1,module-1,securite,
+Story,F2.1 Liste paginée des produits et détail d'un produit,"Objectif :
+Afficher le catalogue de façon performante et bornée.
+
+Critères d'acceptation :
+- GET /api/products public, pagination par curseur
+- Taille de page plafonnée à 50
+- GET /api/products/{id} renvoie 404 si le produit est introuvable ou l'identifiant mal formé
+
+Sécurité :
+Identifiant contrôlé (UUID) avant tout accès à la base.
+
+Références OWASP : A01, A05, API4
+
+Responsable : Personne 2",High,In Progress,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,backend,
+Story,F2.2 Recherche par préfixe et filtres,"Objectif :
+Permettre de retrouver un produit par nom, catégorie, marque et prix.
+
+Critères d'acceptation :
+- Paramètres q, category, brand, minPrice, maxPrice
+- Recherche par préfixe du nom (Firestore n'a pas de recherche plein texte)
+- Prix minimum supérieur au maximum : 400
+- Filtres invalides : 400 sans fuite d'information
+
+Sécurité :
+Requêtes typées de l'API Firestore, aucune concaténation de chaîne. État : bug en cours, la plage de préfixe est rejetée par l'émulateur Firestore.
+
+Références OWASP : A05, M4
+
+Responsable : Personne 2",High,In Progress,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,backend,
+Story,F2.3 Avis clients,"Objectif :
+Permettre à un client connecté de noter et commenter un produit.
+
+Critères d'acceptation :
+- POST et GET /api/products/{id}/reviews
+- Note entière de 1 à 5, commentaire de longueur bornée
+- Un seul avis par client et par produit
+- Moyenne et nombre d'avis mis à jour sur le produit
+
+Sécurité :
+Commentaire nettoyé contre le XSS stocké avant stockage ; auteur pris dans le token.
+
+Références OWASP : A05, API3
+
+Responsable : Personne 2",High,To Do,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,backend,
+Story,F2.4 CRUD produits réservé à l'ADMIN,"Objectif :
+Permettre à l'administrateur de gérer le catalogue.
+
+Critères d'acceptation :
+- POST, PUT et DELETE sur /api/admin/products
+- 201 à la création, 204 à la suppression
+- 401 sans token, 403 pour un CLIENT
+- Validation : prix strictement positif, stock non négatif, image en https
+
+Sécurité :
+Contrôle d'accès côté serveur ; texte nettoyé (balises HTML supprimées) ; prix stocké en centimes.
+
+Références OWASP : A01, A05, API5
+
+Responsable : Personne 2",High,In Progress,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,backend,
+Story,F2.5 Gestion des catégories et marques,"Objectif :
+Maintenir une liste cohérente de catégories et de marques.
+
+Critères d'acceptation :
+- Liste des catégories et marques exposée en lecture
+- Création et modification réservées à l'ADMIN
+
+Références OWASP : A01
+
+Responsable : Personne 2",Medium,To Do,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,backend,
+Story,F2.6 Images produits,"Objectif :
+Associer une image à un produit.
+
+Critères d'acceptation :
+- URL https validée (version minimale, déjà en place)
+- Upload contrôlé en option
+
+Références OWASP : A05
+
+Responsable : Personne 2",Low,To Do,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,backend,
+Story,"F2.7 Accueil, catalogue, recherche, filtres et fiche produit (web)","Objectif :
+Fournir les écrans de consultation du catalogue.
+
+Critères d'acceptation :
+- Page d'accueil et liste paginée
+- Barre de recherche et filtres catégorie, marque, prix
+- Fiche produit avec prix, stock et avis
+
+Sécurité :
+Aucun HTML brut injecté (pas de dangerouslySetInnerHTML).
+
+Références OWASP : A05
+
+Responsable : Personne 2",High,To Do,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,frontend,
+Story,F2.8 Formulaire d'avis (web),"Objectif :
+Permettre de déposer un avis depuis la fiche produit.
+
+Critères d'acceptation :
+- Visible uniquement pour un utilisateur connecté
+- Validation de la note et de la longueur du commentaire
+- Affichage de l'erreur si un avis existe déjà
+
+Sécurité :
+Texte affiché échappé.
+
+Références OWASP : A05
+
+Responsable : Personne 2",High,To Do,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,frontend,
+Story,F2.9 Espace admin de gestion des produits (web),"Objectif :
+Fournir l'écran de gestion du catalogue pour l'administrateur.
+
+Critères d'acceptation :
+- Liste, création, modification et suppression de produits
+- Écran accessible uniquement avec le rôle ADMIN
+- Messages d'erreur de validation affichés
+
+Sécurité :
+Le contrôle côté serveur reste la référence.
+
+Références OWASP : A01
+
+Responsable : Personne 2",High,To Do,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,frontend,
+Task,S2.1 Requêtes typées Firestore sans concaténation,"Objectif :
+Éviter toute injection dans la recherche (équivalent des requêtes paramétrées en SQL).
+
+Critères d'acceptation :
+- Utilisation exclusive de whereEqualTo, whereGreaterThanOrEqualTo, whereLessThan
+- Test avec payload d'injection : jamais d'erreur 500 ni de fuite
+
+Références OWASP : A05, M4
+
+Responsable : Personne 2",High,In Progress,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,securite,tests
+Task,S2.2 Nettoyage anti-XSS et échappement à l'affichage,"Objectif :
+Empêcher le XSS stocké dans produits et avis.
+
+Critères d'acceptation :
+- InputSanitizer supprime les balises et caractères de contrôle à l'entrée
+- Le front n'injecte jamais de HTML brut
+- Tests avec <script> et <img onerror>
+
+Références OWASP : A05
+
+Responsable : Personne 2",High,In Progress,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,securite,tests
+Task,S2.3 Validation stricte des entrées,"Objectif :
+Rejeter toute entrée hors des limites attendues.
+
+Critères d'acceptation :
+- Bean Validation sur tous les DTO
+- Listes blanches sur catégorie, marque et filtres
+- Prix, stock et URL contrôlés
+
+Références OWASP : A05, API3
+
+Responsable : Personne 2",High,In Progress,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,securite,
+Task,S2.4 Pagination bornée,"Objectif :
+Éviter l'abus de ressources.
+
+Critères d'acceptation :
+- Limite maximale de 50 résultats par page
+- Valeurs aberrantes ramenées à la limite
+
+Références OWASP : API4
+
+Responsable : Personne 2",High,In Progress,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,securite,
+Task,S2.5 DTO dédiés contre le mass assignment,"Objectif :
+Empêcher la modification de champs réservés.
+
+Critères d'acceptation :
+- ProductRequest limité aux champs modifiables
+- Note moyenne, identifiant et dates non modifiables par le client
+
+Références OWASP : API3
+
+Responsable : Personne 2",High,In Progress,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,securite,
+Task,S2.6 Écriture produits réservée à l'ADMIN avec test négatif,"Objectif :
+Prouver que seul l'administrateur modifie le catalogue.
+
+Critères d'acceptation :
+- Test automatisé : 401 sans token, 403 pour un CLIENT sur POST, PUT et DELETE
+- Écriture sur /api/products refusée
+
+Références OWASP : A01, API5
+
+Responsable : Personne 2",High,In Progress,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,securite,tests
+Task,S2.7 Contrôle des identifiants de ressources,"Objectif :
+Rejeter les identifiants malformés avant d'interroger la base.
+
+Critères d'acceptation :
+- Format UUID obligatoire pour le détail, la modification et la suppression
+- Un curseur invalide est ignoré
+
+Références OWASP : A01, A05
+
+Responsable : Personne 2",High,In Progress,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,securite,
+Task,S2.8 Upload d'images sécurisé (si retenu),"Objectif :
+Sécuriser l'envoi de fichiers.
+
+Critères d'acceptation :
+- Contrôle du type et de la taille
+- Renommage du fichier
+- Stockage hors de la racine web
+
+Références OWASP : A05, A06
+
+Responsable : Personne 2",Low,To Do,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,securite,
+Task,Index composites Firestore du catalogue,"Objectif :
+Permettre les recherches filtrées en production.
+
+Critères d'acceptation :
+- Index sur catégorie, marque, nom et prix dans firestore.indexes.json
+
+Responsable : Personne 2",Medium,Done,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,backend,
+Task,Tests unitaires et de sécurité du catalogue,"Objectif :
+Prouver le comportement et la sécurité de l'API produits.
+
+Critères d'acceptation :
+- ProductServiceTest et ProductApiSecurityTest
+- 18 tests sur 19 passent ; reste le test d'injection lié au bug de recherche par préfixe
+- Supprimer le fichier de diagnostic ScratchPrefixTest avant le commit
+
+Responsable : Personne 2",High,In Progress,,"Module 2 - Catalogue, recherche et avis",personne-2,module-2,tests,
+Story,F3.1 Panier,"Objectif :
+Permettre au client de composer son panier.
+
+Critères d'acceptation :
+- Ajouter, modifier la quantité, supprimer, vider
+- Quantité strictement positive et bornée
+- Le panier appartient à l'utilisateur connecté
+
+Sécurité :
+Prix lu côté serveur, jamais fourni par le client.
+
+Références OWASP : A01, API1, API6
+
+Responsable : Personne 3",High,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,backend,
+Story,F3.2 Validation de commande avec paiement simulé,"Objectif :
+Transformer le panier en commande.
+
+Critères d'acceptation :
+- Total recalculé côté serveur
+- Paiement simulé, aucune donnée bancaire
+- Stock vérifié et décrémenté de façon atomique
+- Double soumission sans double commande (idempotence)
+
+Sécurité :
+Aucune carte bancaire stockée ni journalisée.
+
+Références OWASP : A04, A06, API6
+
+Responsable : Personne 3",High,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,backend,
+Story,F3.3 Historique des commandes par utilisateur,"Objectif :
+Afficher les commandes passées du client.
+
+Critères d'acceptation :
+- Liste des commandes de l'utilisateur connecté uniquement
+- Détail d'une commande refusé si elle appartient à un autre utilisateur
+
+Sécurité :
+Vérification du propriétaire sur chaque ressource.
+
+Références OWASP : A01, API1
+
+Responsable : Personne 3",High,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,backend,
+Story,F3.4 Gestion du stock,"Objectif :
+Garder un stock cohérent.
+
+Critères d'acceptation :
+- Décrément à la validation de commande
+- Refus si le stock est insuffisant
+- Jamais de stock négatif, même en cas d'accès concurrents
+
+Sécurité :
+Transaction Firestore et verrouillage optimiste.
+
+Références OWASP : A06, API6
+
+Responsable : Personne 3",High,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,backend,
+Story,F3.5 Suivi admin des commandes et statuts,"Objectif :
+Permettre à l'administrateur de suivre et faire avancer les commandes.
+
+Critères d'acceptation :
+- Liste des commandes réservée à l'ADMIN
+- Statuts : EN_ATTENTE, PAYÉE, EXPÉDIÉE, LIVRÉE, ANNULÉE
+- Transitions de statut contrôlées côté serveur
+
+Références OWASP : A01, API5
+
+Responsable : Personne 3",High,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,backend,
+Story,F3.6 Annulation de commande et réintégration du stock,"Objectif :
+Permettre l'annulation d'une commande.
+
+Critères d'acceptation :
+- Annulation autorisée seulement dans certains statuts
+- Le stock est réintégré
+
+Références OWASP : A06
+
+Responsable : Personne 3",Medium,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,backend,
+Story,F3.7 Notification e-mail simulée de confirmation,"Objectif :
+Confirmer la commande au client.
+
+Critères d'acceptation :
+- E-mail simulé envoyé après paiement
+- Aucune donnée sensible dans le message
+
+Responsable : Personne 3",Low,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,backend,
+Story,"F3.8 Panier, validation de commande et confirmation (web)","Objectif :
+Fournir le parcours d'achat.
+
+Critères d'acceptation :
+- Page panier modifiable
+- Récapitulatif avec total fourni par le serveur
+- Page de confirmation
+
+Sécurité :
+Le total affiché n'est jamais envoyé comme source de vérité.
+
+Références OWASP : A06
+
+Responsable : Personne 3",High,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,frontend,
+Story,F3.9 Historique des commandes (web),"Objectif :
+Fournir l'écran de suivi des commandes du client.
+
+Critères d'acceptation :
+- Liste et détail des commandes du client connecté
+
+Références OWASP : A01
+
+Responsable : Personne 3",High,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,frontend,
+Story,F3.10 Espace admin de suivi des commandes (web),"Objectif :
+Fournir l'écran de gestion des commandes pour l'administrateur.
+
+Critères d'acceptation :
+- Liste des commandes et changement de statut
+- Accessible uniquement avec le rôle ADMIN
+
+Références OWASP : A01
+
+Responsable : Personne 3",High,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,frontend,
+Task,S3.1 Un client ne voit que ses propres commandes,"Objectif :
+Empêcher l'accès aux commandes des autres (BOLA).
+
+Critères d'acceptation :
+- Vérification du propriétaire sur chaque lecture
+- Test : un client reçoit 403 ou 404 sur la commande d'un autre
+
+Références OWASP : A01, API1
+
+Responsable : Personne 3",High,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,securite,tests
+Task,S3.2 Prix et total recalculés côté serveur,"Objectif :
+Empêcher la manipulation de prix.
+
+Critères d'acceptation :
+- Prix lus dans le catalogue au moment de la commande
+- Test : un prix envoyé par le client est ignoré
+
+Références OWASP : A06, API6
+
+Responsable : Personne 3",High,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,securite,tests
+Task,S3.3 Contrôle du stock et concurrence,"Objectif :
+Éviter la survente.
+
+Critères d'acceptation :
+- Quantités strictement positives et bornées
+- Transaction Firestore et verrouillage optimiste (champ version)
+- Test de commandes simultanées
+
+Références OWASP : A06, API6
+
+Responsable : Personne 3",High,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,securite,tests
+Task,S3.4 Limitation des abus d'API,"Objectif :
+Protéger les flux sensibles.
+
+Critères d'acceptation :
+- Rate limiting sur le panier et la validation de commande
+- Réponse 429 au-delà du seuil
+
+Références OWASP : API4, API6
+
+Responsable : Personne 3",High,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,securite,
+Task,S3.5 Aucune donnée bancaire réelle,"Objectif :
+Ne manipuler que des données de paiement simulées.
+
+Critères d'acceptation :
+- Aucun numéro de carte stocké ni journalisé
+- Paiement simulé clairement identifié
+
+Références OWASP : A04, M6
+
+Responsable : Personne 3",High,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,securite,
+Task,S3.6 Transitions de statut contrôlées côté serveur,"Objectif :
+Imposer un cycle de vie valide aux commandes.
+
+Critères d'acceptation :
+- Machine à états : transitions interdites refusées
+- Changement de statut réservé à l'ADMIN
+
+Références OWASP : A06, API5
+
+Responsable : Personne 3",High,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,securite,
+Task,S3.7 Idempotence de la validation de commande,"Objectif :
+Éviter les doubles commandes.
+
+Critères d'acceptation :
+- Clé d'idempotence ou contrôle équivalent
+- Test : deux soumissions identiques créent une seule commande
+
+Références OWASP : A06
+
+Responsable : Personne 3",High,To Do,,"Module 3 - Panier, commandes et stock",personne-3,module-3,securite,tests
+Task,S3.8 Gestion sûre des erreurs,"Objectif :
+Ne divulguer aucune information interne.
+
+Critères d'acceptation :
+- Gestionnaire global d'erreurs hérité du socle
+- Pas de stack trace dans les réponses
+
+Références OWASP : A10, A02
+
+Responsable : Personne 3",High,Done,,"Module 3 - Panier, commandes et stock",personne-3,module-3,securite,
+Story,"F4.1 Application React Native : connexion, catalogue, panier, commandes, profil","Objectif :
+Fournir l'application mobile consommant la même API.
+
+Critères d'acceptation :
+- Parcours clés : connexion, catalogue, recherche, panier, commandes, profil
+- Remplacer le squelette Flutter vide du dossier mobile/
+- Appels uniquement en HTTPS vers l'API
+
+Sécurité :
+Voir le ticket de sécurité mobile.
+
+Références OWASP : M3, M5, M9
+
+Responsable : Équipe (module 4)",High,To Do,,Application mobile (React Native),equipe,mobile,,
+Task,F4.2 Valider avec l'enseignant que les écrans admin restent web,"Objectif :
+Confirmer le périmètre mobile.
+
+Critères d'acceptation :
+- Réponse de l'enseignant consignée dans le rapport
+
+Responsable : Équipe (module 4)",Medium,To Do,,Application mobile (React Native),equipe,mobile,,
+Task,Sécurité mobile OWASP Mobile Top 10 (M1 à M10),"Objectif :
+Couvrir les risques mobiles pertinents.
+
+Critères d'acceptation :
+- Stockage sécurisé du token (Keychain, Keystore)
+- Communication TLS
+- Validation des entrées
+- Build release, dépendances auditées
+
+Références OWASP : M1 à M10
+
+Responsable : Équipe (module 4)",High,To Do,,Application mobile (React Native),equipe,mobile,securite,
+Task,Tier 1 #1 SAST (SonarQube),"Objectif :
+Détecter les vulnérabilités dans le code source.
+
+Critères d'acceptation :
+- Analyse à chaque push ou PR
+- Quality Gate bloquante
+- Au moins une vulnérabilité détectée puis corrigée, avec preuve
+
+Références OWASP : A05, A02
+
+Responsable : Équipe (module 4)",High,Done,,Pipeline DevSecOps - Pratiques Tier 1,equipe,tier1,pipeline,
+Task,Tier 1 #2 DAST (OWASP ZAP),"Objectif :
+Tester l'application en cours d'exécution.
+
+Critères d'acceptation :
+- Scan baseline sur l'environnement de test
+- Rapport HTML archivé
+- Alertes triées et corrigées
+
+Sécurité :
+Prérequis : Dockerfiles et Docker Compose.
+
+Références OWASP : A01 à A10
+
+Responsable : Équipe (module 4)",High,To Do,,Pipeline DevSecOps - Pratiques Tier 1,equipe,tier1,pipeline,
+Task,Tier 1 #3 Tests de sécurité automatisés,"Objectif :
+Prouver les protections par des tests exécutés en CI.
+
+Critères d'acceptation :
+- Tests de contrôle d'accès, d'injection, de validation et de XSS
+- Couverture mesurée avec JaCoCo
+- Tests négatifs (accès interdit, IDOR)
+
+Références OWASP : A01, A05
+
+Responsable : Équipe (module 4)",High,In Progress,,Pipeline DevSecOps - Pratiques Tier 1,equipe,tier1,pipeline,tests
+Task,Tier 1 #4 Vulnerability scanning,"Objectif :
+Détecter les vulnérabilités des dépendances, secrets et images.
+
+Critères d'acceptation :
+- Dependency-Check et Gitleaks en CI (faits)
+- Trivy sur l'image Docker (à faire)
+- Échec du build au-delà d'un seuil de sévérité
+
+Références OWASP : A03
+
+Responsable : Équipe (module 4)",High,In Progress,,Pipeline DevSecOps - Pratiques Tier 1,equipe,tier1,pipeline,
+Task,Tier 1 #5 Continuous monitoring,"Objectif :
+Surveiller l'application en exploitation.
+
+Critères d'acceptation :
+- Actuator et Micrometer exposés
+- Prometheus et Grafana
+- Alertes sur échecs d'authentification et erreurs
+
+Références OWASP : A09
+
+Responsable : Équipe (module 4)",High,To Do,,Pipeline DevSecOps - Pratiques Tier 1,equipe,tier1,pipeline,
+Task,Tier 1 #6 Continuous integration (GitHub Actions),"Objectif :
+Automatiser build, tests et analyses.
+
+Critères d'acceptation :
+- Workflow ci-v2.yml exécuté à chaque commit
+- Logs de pipeline et statut visibles
+
+Références OWASP : A08
+
+Responsable : Équipe (module 4)",High,Done,,Pipeline DevSecOps - Pratiques Tier 1,equipe,tier1,pipeline,
+Task,Tier 1 #7 Threat modelling (STRIDE),"Objectif :
+Identifier les menaces dès la conception.
+
+Critères d'acceptation :
+- Diagramme de flux de données versionné dans docs/threat-model
+- Menaces STRIDE et contre-mesures
+- Étendre le modèle au catalogue et aux commandes
+
+Références OWASP : A06
+
+Responsable : Équipe (module 4)",High,In Progress,,Pipeline DevSecOps - Pratiques Tier 1,equipe,tier1,pipeline,documentation
+Task,Tier 1 #8 Shift-left security,"Objectif :
+Contrôler la sécurité avant même la CI.
+
+Critères d'acceptation :
+- Hook pre-commit Gitleaks installé
+- Checklist Secure Coding
+- Exigences de sécurité définies dès le départ
+
+Références OWASP : A02
+
+Responsable : Équipe (module 4)",High,In Progress,,Pipeline DevSecOps - Pratiques Tier 1,equipe,tier1,pipeline,
+Task,Tier 1 #9 Collaboration entre équipes,"Objectif :
+Partager la responsabilité de la sécurité.
+
+Critères d'acceptation :
+- Revues croisées entre modules
+- Tickets de sécurité liés aux alertes des outils
+- Preuves : historique des tickets et des revues
+
+Responsable : Équipe (module 4)",High,To Do,,Pipeline DevSecOps - Pratiques Tier 1,equipe,tier1,pipeline,
+Task,"Tier 1 #10 Continuous deployment (Docker, Compose)","Objectif :
+Déployer automatiquement si tous les contrôles passent.
+
+Critères d'acceptation :
+- Images Docker construites et scannées
+- Déploiement de test via Docker Compose
+- Promotion automatique après succès des contrôles
+
+Références OWASP : A08
+
+Responsable : Équipe (module 4)",High,To Do,,Pipeline DevSecOps - Pratiques Tier 1,equipe,tier1,pipeline,
+Task,Tier 1 #11 Code review,"Objectif :
+Imposer une relecture avant fusion.
+
+Critères d'acceptation :
+- Pull requests obligatoires, branches protégées
+- Au moins un relecteur et pipeline verte requise
+- CODEOWNERS et checklist sécurité
+
+Références OWASP : A08
+
+Responsable : Équipe (module 4)",High,To Do,,Pipeline DevSecOps - Pratiques Tier 1,equipe,tier1,pipeline,
+Task,"Dockerfiles et docker-compose (backend, frontend, émulateur)","Objectif :
+Conteneuriser l'application.
+
+Critères d'acceptation :
+- Dockerfile du backend et du frontend
+- docker-compose avec l'émulateur Firestore
+- Image exécutée sans utilisateur root
+
+Sécurité :
+Prérequis de ZAP, Trivy et du déploiement.
+
+Références OWASP : A02
+
+Responsable : Équipe (module 4)",High,To Do,,Pipeline DevSecOps - Pratiques Tier 1,equipe,pipeline,docker,
+Task,Mesure de l'impact des contrôles sur la durée de la pipeline,"Objectif :
+Analyser le coût des contrôles de sécurité.
+
+Critères d'acceptation :
+- Durée de chaque étape
+- Durée totale avec et sans contrôles
+- Optimisations : cache, parallélisation
+
+Responsable : Équipe (module 4)",Medium,To Do,,Pipeline DevSecOps - Pratiques Tier 1,equipe,pipeline,documentation,
+Task,Composante IA de la pipeline,"Objectif :
+Rendre la pipeline augmentée par IA.
+
+Critères d'acceptation :
+- Choisir une fonction : triage des alertes, revue de PR, génération de tests ou aide au threat modeling
+- Aucune donnée sensible envoyée au service d'IA
+- Décision humaine finale
+
+Références OWASP : LLM01, LLM02
+
+Responsable : Équipe (module 4)",High,To Do,,Pipeline DevSecOps - Pratiques Tier 1,equipe,pipeline,ia,
+Task,"Tier 2 : SCA (Dependency-Check, Dependency-Track)","Objectif :
+Pratique optionnelle, valorisée si réellement intégrée à la pipeline.
+
+Critères d'acceptation :
+- Objectif défini
+- Outil intégré à la pipeline et automatisé
+- Résultats analysés
+- Contribution à la sécurité documentée
+
+Sécurité :
+Une simple installation sans intégration n'est pas comptée.
+
+Responsable : Équipe (module 4)",High,To Do,,Pratiques Tier 2 (bonus),equipe,tier2,,
+Task,Tier 2 : Secrets management,"Objectif :
+Pratique optionnelle, valorisée si réellement intégrée à la pipeline.
+
+Critères d'acceptation :
+- Objectif défini
+- Outil intégré à la pipeline et automatisé
+- Résultats analysés
+- Contribution à la sécurité documentée
+
+Sécurité :
+Une simple installation sans intégration n'est pas comptée.
+
+Responsable : Équipe (module 4)",High,To Do,,Pratiques Tier 2 (bonus),equipe,tier2,,
+Task,Tier 2 : Logging centralisé (Loki ou ELK),"Objectif :
+Pratique optionnelle, valorisée si réellement intégrée à la pipeline.
+
+Critères d'acceptation :
+- Objectif défini
+- Outil intégré à la pipeline et automatisé
+- Résultats analysés
+- Contribution à la sécurité documentée
+
+Sécurité :
+Une simple installation sans intégration n'est pas comptée.
+
+Responsable : Équipe (module 4)",High,To Do,,Pratiques Tier 2 (bonus),equipe,tier2,,
+Task,"Tier 2 : Secure coding (checklist, ESLint security)","Objectif :
+Pratique optionnelle, valorisée si réellement intégrée à la pipeline.
+
+Critères d'acceptation :
+- Objectif défini
+- Outil intégré à la pipeline et automatisé
+- Résultats analysés
+- Contribution à la sécurité documentée
+
+Sécurité :
+Une simple installation sans intégration n'est pas comptée.
+
+Responsable : Équipe (module 4)",High,To Do,,Pratiques Tier 2 (bonus),equipe,tier2,,
+Task,"Tier 2 : Infrastructure as Code (Checkov, tfsec)","Objectif :
+Pratique optionnelle, valorisée si réellement intégrée à la pipeline.
+
+Critères d'acceptation :
+- Objectif défini
+- Outil intégré à la pipeline et automatisé
+- Résultats analysés
+- Contribution à la sécurité documentée
+
+Sécurité :
+Une simple installation sans intégration n'est pas comptée.
+
+Responsable : Équipe (module 4)",Medium,To Do,,Pratiques Tier 2 (bonus),equipe,tier2,,
+Task,Tier 2 : Configuration management (Ansible),"Objectif :
+Pratique optionnelle, valorisée si réellement intégrée à la pipeline.
+
+Critères d'acceptation :
+- Objectif défini
+- Outil intégré à la pipeline et automatisé
+- Résultats analysés
+- Contribution à la sécurité documentée
+
+Sécurité :
+Une simple installation sans intégration n'est pas comptée.
+
+Responsable : Équipe (module 4)",Medium,To Do,,Pratiques Tier 2 (bonus),equipe,tier2,,
+Task,Tier 2 : Penetration testing (Burp Suite),"Objectif :
+Pratique optionnelle, valorisée si réellement intégrée à la pipeline.
+
+Critères d'acceptation :
+- Objectif défini
+- Outil intégré à la pipeline et automatisé
+- Résultats analysés
+- Contribution à la sécurité documentée
+
+Sécurité :
+Une simple installation sans intégration n'est pas comptée.
+
+Responsable : Équipe (module 4)",Medium,To Do,,Pratiques Tier 2 (bonus),equipe,tier2,,
+Task,Tier 2 : Environment hardening (images non root),"Objectif :
+Pratique optionnelle, valorisée si réellement intégrée à la pipeline.
+
+Critères d'acceptation :
+- Objectif défini
+- Outil intégré à la pipeline et automatisé
+- Résultats analysés
+- Contribution à la sécurité documentée
+
+Sécurité :
+Une simple installation sans intégration n'est pas comptée.
+
+Responsable : Équipe (module 4)",Medium,To Do,,Pratiques Tier 2 (bonus),equipe,tier2,,
+Task,Tier 2 : Security policies / Policy as Code,"Objectif :
+Pratique optionnelle, valorisée si réellement intégrée à la pipeline.
+
+Critères d'acceptation :
+- Objectif défini
+- Outil intégré à la pipeline et automatisé
+- Résultats analysés
+- Contribution à la sécurité documentée
+
+Sécurité :
+Une simple installation sans intégration n'est pas comptée.
+
+Responsable : Équipe (module 4)",Low,To Do,,Pratiques Tier 2 (bonus),equipe,tier2,,
+Task,Tier 2 : IAM (Keycloak),"Objectif :
+Pratique optionnelle, valorisée si réellement intégrée à la pipeline.
+
+Critères d'acceptation :
+- Objectif défini
+- Outil intégré à la pipeline et automatisé
+- Résultats analysés
+- Contribution à la sécurité documentée
+
+Sécurité :
+Une simple installation sans intégration n'est pas comptée.
+
+Responsable : Équipe (module 4)",Low,To Do,,Pratiques Tier 2 (bonus),equipe,tier2,,
+Task,Schéma d'architecture de l'application,"Objectif :
+Documenter l'architecture demandée par le sujet.
+
+Critères d'acceptation :
+- Composants : web, mobile, API, back-end, Firestore
+- Flux de données et interfaces
+
+Responsable : Équipe (module 4)",High,To Do,,"Threat model, documentation et rapport",equipe,documentation,,
+Task,Rapport technique,"Objectif :
+Rédiger le rapport final.
+
+Critères d'acceptation :
+- Contexte, architecture, pipeline, outils, résultats
+- Vulnérabilités détectées et corrigées
+- Impact sur la performance, limites et perspectives
+
+Responsable : Équipe (module 4)",High,To Do,,"Threat model, documentation et rapport",equipe,documentation,,
+Task,Préparer la présentation et la démonstration,"Objectif :
+Préparer la soutenance.
+
+Critères d'acceptation :
+- Démonstration de l'application
+- Exécution de la pipeline en direct
+- Démonstration des 11 pratiques Tier 1
+
+Responsable : Équipe (module 4)",High,To Do,,"Threat model, documentation et rapport",equipe,documentation,,
+Task,Preuves d'implémentation,"Objectif :
+Rassembler les preuves exigées.
+
+Critères d'acceptation :
+- Rapports d'outils, captures, logs de pipeline, résultats de tests
+- Tableau : pratique, outil, intégration, détection, résultat, action corrective
+
+Responsable : Équipe (module 4)",High,To Do,,"Threat model, documentation et rapport",equipe,documentation,,
+Task,Documentation d'installation et d'utilisation,"Objectif :
+Permettre de lancer le projet.
+
+Critères d'acceptation :
+- Lancement de l'émulateur, du back-end et du front
+- Variables d'environnement documentées
+
+Responsable : Équipe (module 4)",High,To Do,,"Threat model, documentation et rapport",equipe,documentation,,
+Task,Cahier des charges aligné avec le projet,"Objectif :
+Faire correspondre le cahier à l'implémentation.
+
+Critères d'acceptation :
+- Firestore, Spring Boot 4.1, Java 17, React Native
+- Section d'état d'avancement
+
+Responsable : Équipe (module 4)",High,Done,,"Threat model, documentation et rapport",equipe,documentation,,
+Story,F2.10 Assistant de recommandation de produits,"Objectif :
+Recommander des produits à partir du catalogue public.
+
+Critères d'acceptation :
+- Le LLM n'accède qu'aux données publiques du catalogue
+- Aucun droit d'écriture ni de commande
+- Quotas par utilisateur
+
+Références OWASP : LLM01, LLM02, LLM06, LLM10
+
+Responsable : Personne 2 (option, si non attribuée)",Low,To Do,,Option IA - Assistant de recommandation,personne-2,ia,module-2,
+Task,"Risques OWASP LLM : prompt injection, fuite de données, sortie non fiable, quotas","Objectif :
+Traiter les risques si l'option est retenue.
+
+Critères d'acceptation :
+- Séparation instructions et données, tests d'injection
+- Sortie du LLM traitée comme non fiable
+- Aucun secret dans le prompt système
+
+Références OWASP : LLM01, LLM02, LLM05, LLM06, LLM07, LLM10
+
+Responsable : Personne 2 (option, si non attribuée)",Low,To Do,,Option IA - Assistant de recommandation,personne-2,ia,securite,

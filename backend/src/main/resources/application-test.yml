@@ -1,0 +1,20 @@
+# ==============================================================================
+# SECURETECH — Profil TEST
+# ==============================================================================
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+logging:
+  level:
+    root: WARN
+    com.securetech: INFO
+
+firebase:
+  emulator-host: ${FIRESTORE_EMULATOR_HOST:localhost:8085}
+
+securetech:
+  mail:
+    require-for-login: false

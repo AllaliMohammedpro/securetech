@@ -1,0 +1,388 @@
+/* ==========================================================================
+   SECURETECH — AUTH PAGES ADIDAS DESIGN SYSTEM
+   Faithful recreation of adidas.com account login & register pages:
+   - High-contrast monochrome palette: #000000, #ffffff, #f5f5f5, #ebedee, #767677
+   - Sharp 0px corners, flat minimalist inputs, zero heavy drop-shadows
+   - Bold uppercase typography (AdihausDIN / Helvetica / Inter inspired)
+   - Iconic split-screen: Clean Form + Adidas Club Perks Showcase
+   ========================================================================== */
+
+.adidas-auth-page {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+/* Top Announcement Ticker */
+.adidas-auth-ticker {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 8px 16px;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* Header with Sharp Black Logo */
+.adidas-auth-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+  border-bottom: 1px solid #ebedee;
+  background-color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .adidas-auth-header {
+    padding: 16px 20px;
+  }
+}
+
+.adidas-auth-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #000000;
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.adidas-auth-slogan {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #767677;
+}
+
+@media (max-width: 640px) {
+  .adidas-auth-slogan {
+    display: none;
+  }
+}
+
+/* Main Auth Container */
+.adidas-auth-main {
+  flex: 1;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 48px 24px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .adidas-auth-main {
+    padding: 28px 16px;
+  }
+}
+
+/* Split-Screen Grid: Form (Left) & Club Perks (Right) */
+.adidas-auth-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 60px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .adidas-auth-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* Left Column: Form Section */
+.adidas-form-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.adidas-form-title {
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0 0 12px 0;
+  color: #000000;
+}
+
+.adidas-form-subtitle {
+  font-size: 0.925rem;
+  color: #555555;
+  line-height: 1.5;
+  margin: 0 0 32px 0;
+}
+
+/* Field Group & Inputs (Sharp Adidas Style) */
+.adidas-input-group {
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.adidas-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 8px;
+}
+
+.adidas-input-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.adidas-input {
+  width: 100%;
+  padding: 15px 16px;
+  background-color: #ffffff;
+  border: 1px solid #767677;
+  border-radius: 0;
+  font-size: 0.925rem;
+  color: #000000;
+  outline: none;
+  transition: border-color 0.15s ease;
+  box-sizing: border-box;
+}
+
+.adidas-input:focus {
+  border: 2px solid #000000;
+  padding: 14px 15px; /* Compense la bordure de 2px */
+}
+
+.adidas-input::placeholder {
+  color: #999999;
+  text-transform: none;
+}
+
+.adidas-eye-btn {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #767677;
+  padding: 4px;
+}
+
+.adidas-eye-btn:hover {
+  color: #000000;
+}
+
+/* Remember Me Checkbox */
+.adidas-checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  color: #000000;
+  font-weight: 500;
+  margin-bottom: 24px;
+  user-select: none;
+}
+
+.adidas-checkbox {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #000000;
+  border-radius: 0;
+  accent-color: #000000;
+  cursor: pointer;
+}
+
+/* Giant Sharp Black Adidas Submit Button */
+.adidas-submit-btn {
+  width: 100%;
+  height: 52px;
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+  border-radius: 0;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+}
+
+.adidas-submit-btn:hover {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.adidas-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #767677;
+  border-color: #767677;
+  color: #ffffff;
+}
+
+/* Right Column: Adidas Club Perks Box */
+.adidas-club-box {
+  background-color: #f5f5f5;
+  padding: 36px 32px;
+  border-radius: 0;
+  border-left: 4px solid #000000;
+}
+
+@media (max-width: 640px) {
+  .adidas-club-box {
+    padding: 24px 20px;
+  }
+}
+
+.adidas-club-title {
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  margin: 0 0 12px 0;
+  color: #000000;
+}
+
+.adidas-club-text {
+  font-size: 0.875rem;
+  color: #555555;
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+}
+
+.adidas-club-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.adidas-club-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.875rem;
+  color: #1e1e1e;
+  line-height: 1.4;
+}
+
+.adidas-club-item strong {
+  color: #000000;
+}
+
+.adidas-club-check {
+  color: #000000;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Secondary Sharp Link Button */
+.adidas-secondary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 50px;
+  padding: 0 24px;
+  background-color: transparent;
+  color: #000000;
+  border: 1px solid #000000;
+  border-radius: 0;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.adidas-secondary-btn:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Alerts & Notifications (Clean Minimalist Banners) */
+.adidas-alert-error {
+  background-color: #fff1f2;
+  border: 1px solid #e32b2b;
+  border-left: 4px solid #e32b2b;
+  padding: 14px 16px;
+  color: #991b1b;
+  font-size: 0.8125rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.adidas-alert-success {
+  background-color: #f0fdf4;
+  border: 1px solid #10b981;
+  border-left: 4px solid #10b981;
+  padding: 14px 16px;
+  color: #065f46;
+  font-size: 0.8125rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* Password Strength Indicator */
+.adidas-strength-track {
+  height: 4px;
+  background-color: #ebedee;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.adidas-strength-fill {
+  height: 100%;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.adidas-strength-text {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 6px;
+}
+
+/* Footer (Monochrome Minimalist) */
+.adidas-auth-footer {
+  border-top: 1px solid #ebedee;
+  background-color: #000000;
+  color: #767677;
+  padding: 24px 48px;
+  font-size: 0.75rem;
+  text-align: center;
+}

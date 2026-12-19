@@ -1,0 +1,16 @@
+# ==============================================================================
+# SECURETECH — Profil PROD (Hardened)
+# ==============================================================================
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+firebase:
+  emulator-host: "" # Désactivation absolue de l'émulateur en production
+
+logging:
+  level:
+    root: WARN
+    com.securetech: INFO

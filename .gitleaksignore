@@ -1,0 +1,5 @@
+# Gitleaks ignore list for test mocks and example environment templates
+01bafee6eb843057a0e88d67977ee261cc4bb39a:backend/src/test/java/com/securetech/auth/JwtServiceTest.java:jwt:75
+01bafee6eb843057a0e88d67977ee261cc4bb39a:.env.example:generic-api-key:31
+01bafee6eb843057a0e88d67977ee261cc4bb39a:.env.example:generic-api-key:69
+
