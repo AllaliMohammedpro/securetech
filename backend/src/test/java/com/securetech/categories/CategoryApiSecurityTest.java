@@ -86,4 +86,19 @@ class CategoryApiSecurityTest {
                 .andExpect(status().isUnauthorized());
         mockMvc.perform(delete("/api/reviews/" + ID)).andExpect(status().isUnauthorized());
     }
+
+    @Test
+    @DisplayName("[SEC-P2-55] API4 : les lectures publiques des catégories et des avis sont limitées par adresse (429)")
+    void publicReadsAreRateLimited() throws Exception {
+        // Adresse dédiée à ce test : le quota (120 lectures par minute) ne gêne pas les autres tests.
+        org.springframework.test.web.servlet.request.RequestPostProcessor client = request -> {
+            request.setRemoteAddr("10.55.0.1");
+            return request;
+        };
+        for (int i = 0; i < 120; i++) {
+            mockMvc.perform(get("/api/categories").with(client)).andExpect(status().isOk());
+        }
+        mockMvc.perform(get("/api/categories").with(client)).andExpect(status().isTooManyRequests());
+        mockMvc.perform(get("/api/reviews/" + ID).with(client)).andExpect(status().isTooManyRequests());
+    }
 }

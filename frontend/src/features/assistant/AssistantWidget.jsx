@@ -180,7 +180,7 @@ export const AssistantWidget = () => {
             <Send size={18} />
           </button>
         </div>
-        <small>N'indiquez aucune donnée personnelle.</small>
+        <small>L'IA peut se tromper : vérifiez la fiche produit. N'indiquez aucune donnée personnelle.</small>
       </form>
     </section>
   );

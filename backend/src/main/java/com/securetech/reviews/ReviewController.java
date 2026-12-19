@@ -1,11 +1,13 @@
 package com.securetech.reviews;
 
 import com.securetech.exception.ResourceNotFoundException;
+import com.securetech.products.controller.PublicApiRateLimiter;
 import com.securetech.products.service.ProductService;
 import com.securetech.reviews.dto.CreateReviewRequest;
 import com.securetech.reviews.dto.ReviewListResponse;
 import com.securetech.reviews.dto.ReviewResponse;
 import com.securetech.security.CurrentUser;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -22,7 +24,7 @@ import java.util.regex.Pattern;
 /**
  * Avis clients. Garanties AppSec portées ici :
  * - identifiant produit contrôlé (UUID) avant tout accès à la base (S2.7) ;
- * - limitation de débit des écritures par utilisateur ;
+ * - limitation de débit des écritures par utilisateur et des lectures publiques par adresse (API4) ;
  * - note moyenne du produit rafraîchie après chaque écriture (affichée dans la liste du catalogue).
  */
 @RestController
@@ -37,16 +39,21 @@ public class ReviewController {
     private final ReviewRateLimiter rateLimiter;
     private final ProductService productService;
 
+    private final PublicApiRateLimiter readLimiter;
+
     public ReviewController(ReviewService service, CurrentUser currentUser,
-                            ReviewRateLimiter rateLimiter, ProductService productService) {
+                            ReviewRateLimiter rateLimiter, ProductService productService,
+                            PublicApiRateLimiter readLimiter) {
         this.service = service;
         this.currentUser = currentUser;
         this.rateLimiter = rateLimiter;
         this.productService = productService;
+        this.readLimiter = readLimiter;
     }
 
     @GetMapping("/{productId}")
-    public ReviewListResponse list(@PathVariable String productId) {
+    public ReviewListResponse list(@PathVariable String productId, HttpServletRequest request) {
+        readLimiter.check(request);
         return service.list(requireUuid(productId));
     }
 
