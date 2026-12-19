@@ -42,13 +42,14 @@ public class OrderService {
      * avec une clé d'idempotence (S3.7), rejouer la même requête renvoie la même commande sans second retrait.
      */
     public OrderResponse create(String userId, CreateOrderRequest request, String idempotencyKey) {
+        Map<String, String> shippingAddress = addressMap(request.shippingAddress());
         String orderId = null;
         if (idempotencyKey != null && !idempotencyKey.isBlank()) {
             String safeKey = idempotencyKey.trim();
             if (safeKey.length() > 128) throw new AppException("La clé d'idempotence est trop longue.", HttpStatus.BAD_REQUEST);
             orderId = digest(userId + ":" + safeKey);
             Map<String, Object> existing = orders.findIfExists(orderId);
-            if (existing != null) return view(existing);
+            if (existing != null) return replay(existing, shippingAddress);
         }
         CartResponse cart = carts.get(userId);
         if (cart.items().isEmpty()) throw new AppException("Le panier est vide.", HttpStatus.UNPROCESSABLE_ENTITY);
@@ -79,27 +80,36 @@ public class OrderService {
         Timestamp now = Timestamp.now();
         Map<String, Object> data = new HashMap<>();
         data.put("userId", userId); data.put("status", "AWAITING_PAYMENT"); data.put("currency", currency);
-        data.put("totalMinor", total); data.put("items", items); data.put("shippingAddress", addressMap(request.shippingAddress()));
+        data.put("totalMinor", total); data.put("items", items); data.put("shippingAddress", shippingAddress);
         data.put("createdAt", now); data.put("updatedAt", now);
         List<StockService.StockLine> lines = items.stream()
                 .map(i -> new StockService.StockLine((String) i.get("productId"), ((Number) i.get("quantity")).intValue())).toList();
         stock.reserve(lines);
-        String id;
+        String id = orderId;
+        boolean created = true;
         try {
             if (orderId == null) {
                 id = orders.create(data);
-            } else if (orders.createWithId(orderId, data)) {
-                id = orderId;
             } else {
-                stock.release(lines);
-                return view(orders.find(orderId));
+                created = orders.createWithId(orderId, data);
             }
         } catch (RuntimeException ex) {
             stock.release(lines);
             throw ex;
         }
+        if (!created) {
+            stock.release(lines);
+            return replay(orders.find(id), shippingAddress);
+        }
         carts.clear(userId);
         return view(orders.find(id));
+    }
+
+    private OrderResponse replay(Map<String, Object> existing, Map<String, String> shippingAddress) {
+        if (!shippingAddress.equals(existing.get("shippingAddress"))) {
+            throw new AppException("Cette clé correspond à une autre adresse de livraison.", HttpStatus.CONFLICT);
+        }
+        return view(existing);
     }
 
     public List<OrderResponse> list(String userId) { return orders.findByUser(userId).stream().map(this::view).toList(); }

@@ -16,6 +16,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.HttpStatus;
 
 import java.util.HashMap;
 import java.util.List;
@@ -75,6 +76,38 @@ class OrderServiceTest {
     }
 
     @Test
+    void purchaseStopsIfStockReservationFails() {
+        when(orders.findIfExists(anyString())).thenReturn(null);
+        var lines = List.of(new StockService.StockLine("p-1", 2));
+        when(carts.get("user-1")).thenReturn(new CartResponse(List.of(new CartItemResponse("p-1", 2, null)), null));
+        mockProduct("p-1", Map.of("price", 12.34, "stock", 5));
+        doThrow(new AppException("Stock indisponible.", HttpStatus.CONFLICT)).when(stock).reserve(lines);
+
+        assertEquals(HttpStatus.CONFLICT, assertThrows(AppException.class,
+                () -> service.create("user-1", request(), "key-1")).getStatus());
+        verify(orders, never()).createWithId(anyString(), anyMap());
+        verify(stock, never()).release(anyList());
+        verify(carts, never()).clear(anyString());
+    }
+
+    @Test
+    void retryAfterCartClearFailsReturnsTheAlreadyCreatedOrder() {
+        when(orders.findIfExists(anyString())).thenReturn(null, orderDocument());
+        when(carts.get("user-1")).thenReturn(new CartResponse(List.of(new CartItemResponse("p-1", 2, null)), null));
+        mockProduct("p-1", Map.of("price", 12.34, "stock", 5));
+        when(orders.createWithId(anyString(), anyMap())).thenReturn(true);
+        doThrow(new AppException("Panier indisponible.", HttpStatus.SERVICE_UNAVAILABLE)).when(carts).clear("user-1");
+
+        assertEquals(HttpStatus.SERVICE_UNAVAILABLE, assertThrows(AppException.class,
+                () -> service.create("user-1", request(), "key-1")).getStatus());
+        assertEquals("order-1", service.create("user-1", request(), "key-1").id());
+        verify(orders, times(1)).createWithId(anyString(), anyMap());
+        verify(stock, times(1)).reserve(anyList());
+        verify(stock, never()).release(anyList());
+        verify(carts, times(1)).clear("user-1");
+    }
+
+    @Test
     void sameIdempotencyKeyReturnsExistingOrderWithoutTouchingStock() {
         when(orders.findIfExists(anyString())).thenReturn(orderDocument());
 
@@ -84,6 +117,39 @@ class OrderServiceTest {
         verifyNoInteractions(stock);
         verify(orders, never()).create(anyMap());
         verify(orders, never()).createWithId(anyString(), anyMap());
+        verifyNoInteractions(carts);
+    }
+
+    @Test
+    void equivalentAddressReplaysAfterCartWasCleared() {
+        when(orders.findIfExists(anyString())).thenReturn(orderDocument());
+        var equivalent = new CreateOrderRequest(new ShippingAddressRequest(" Sam User ", " 10 Rue ", " ", "Rabat", "10000", "ma"));
+        assertEquals("order-1", service.create("user-1", equivalent, "key-1").id());
+        verifyNoInteractions(carts, stock);
+    }
+
+    @Test
+    void aDifferentAddressWithTheSameKeyReturnsConflictBeforeReadingCart() {
+        when(orders.findIfExists(anyString())).thenReturn(orderDocument());
+        assertEquals(HttpStatus.CONFLICT, assertThrows(AppException.class,
+                () -> service.create("user-1", otherAddress(), "key-1")).getStatus());
+        verifyNoInteractions(carts, stock);
+    }
+
+    @Test
+    void competingRequestWithDifferentAddressRestoresOnlyItsOwnReservation() {
+        when(orders.findIfExists(anyString())).thenReturn(null);
+        when(carts.get("user-1")).thenReturn(new CartResponse(List.of(new CartItemResponse("p-1", 2, null)), null));
+        mockProduct("p-1", Map.of("price", 12.34, "stock", 5));
+        when(orders.createWithId(anyString(), anyMap())).thenReturn(false);
+        when(orders.find(anyString())).thenReturn(orderDocument());
+
+        assertEquals(HttpStatus.CONFLICT, assertThrows(AppException.class,
+                () -> service.create("user-1", otherAddress(), "key-1")).getStatus());
+        var lines = List.of(new StockService.StockLine("p-1", 2));
+        verify(stock, times(1)).reserve(lines);
+        verify(stock, times(1)).release(lines);
+        verify(carts, never()).clear(anyString());
     }
 
     @Test
@@ -216,13 +282,18 @@ class OrderServiceTest {
         return new CreateOrderRequest(new ShippingAddressRequest("Sam User", "10 Rue", null, "Rabat", "10000", "MA"));
     }
 
+    private CreateOrderRequest otherAddress() {
+        return new CreateOrderRequest(new ShippingAddressRequest("Sam User", "22 Rue", null, "Rabat", "10000", "MA"));
+    }
+
     private Map<String,Object> orderDocument() {
         Map<String,Object> data = new HashMap<>();
         data.put("id", "order-1"); data.put("userId", "user-1"); data.put("status", "AWAITING_PAYMENT");
         data.put("currency", "MAD"); data.put("totalMinor", 2468L);
         data.put("items", List.of(Map.of("productId", "p-1", "name", "Phone", "quantity", 2,
                 "unitPriceMinor", 1234L, "lineTotalMinor", 2468L)));
-        data.put("shippingAddress", Map.of("recipient", "Sam User"));
+        data.put("shippingAddress", Map.of("recipient", "Sam User", "line1", "10 Rue", "city", "Rabat",
+                "postalCode", "10000", "countryCode", "MA"));
         return data;
     }
 }
