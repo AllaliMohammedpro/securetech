@@ -107,7 +107,7 @@ def dependency_check(root):
 
 
 def trivy(root):
-    reports = [(path, data) for name in ("backend.json", "frontend.json")
+    reports = [(path, data) for name in ("backend.json", "frontend.json", "edge.json")
                for path, data in load(root, name) if "Results" in data]
     if not reports:
         return None

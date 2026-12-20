@@ -1,0 +1,27 @@
+# Optional public HTTPS entry point; use after compose.v4.yml and compose.ec2.yml.
+services:
+  backend:
+    environment:
+      SECURETECH_SECURITY_COOKIE_SECURE: "true"
+      SERVER_FORWARD_HEADERS_STRATEGY: native
+      PAYMENT_SIMULATION_SECRET: ${PAYMENT_SIMULATION_SECRET:?Generate the simulation signing key outside Git}
+  edge:
+    image: ${EDGE_IMAGE:?Use the edge image scanned by this pipeline}
+    restart: unless-stopped
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?Set the public IPv4 address or owned domain}
+    ports:
+      - "0.0.0.0:80:8080"
+      - "0.0.0.0:443:8443"
+    volumes:
+      - edge-data:/data
+      - edge-config:/config
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on: [backend, frontend]
+volumes:
+  edge-data:
+  edge-config:
