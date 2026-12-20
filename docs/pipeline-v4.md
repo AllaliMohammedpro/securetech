@@ -20,6 +20,10 @@ Le workflow de l'équipe est `feature/*` → PR vers `develop-final` → PR vers
 
 La politique de confiance du rôle GitHub est versionnée dans `devops/aws/github-oidc-trust.json`. Pour appliquer cette même restriction dans le compte du projet : `aws iam update-assume-role-policy --role-name securetech-github-deploy --policy-document file://devops/aws/github-oidc-trust.json --profile securetech --region eu-north-1`.
 
+Le dépôt utilise le sujet OIDC immuable de GitHub : `repo:AllaliMohammedpro@210921598/securetech@1409311411:ref:refs/heads/main`. Les identifiants du propriétaire et du dépôt proviennent de l'API GitHub ; `use_immutable_subject` est activé sur ce dépôt créé en octobre 2026. La première authentification de publication a échoué parce que la politique AWS attendait encore l'ancien sujet sans identifiants. La correction conserve `StringEquals`, l'audience `sts.amazonaws.com` et la restriction exacte à `main`, sans joker ni clé AWS permanente.
+
+Avant de préparer un autre dépôt ou de changer sa politique, vérifier le sujet configuré via `GET /repos/{owner}/{repo}/actions/oidc/customization/sub`. GitHub utilise par défaut le format immuable pour les nouveaux dépôts depuis le 15 juillet 2026 : [référence officielle OIDC](https://docs.github.com/en/actions/reference/security/oidc). Le job EC2 échoué peut être relancé après correction de la politique, en réutilisant les archives d'images déjà validées du même commit.
+
 ## Dashboard 5W
 
 Le dashboard Grafana `securetech-v4` est provisionné automatiquement avec les deux sources de données. Il affiche disponibilité, débit HTTP, erreurs serveur et logs 5W. Le quand est l'horodatage du log. Les champs `who`, `what`, `where` et `why` sont extraits du JSON à la requête, sans créer de labels Loki par utilisateur.
