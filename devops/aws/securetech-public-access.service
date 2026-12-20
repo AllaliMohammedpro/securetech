@@ -1,0 +1,15 @@
+[Unit]
+Description=Refresh SecureTech public HTTPS access after EC2 startup
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+ConditionPathExists=/opt/securetech/public-access.env
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/securetech/current/devops/aws/refresh-public-access.sh
+TimeoutStartSec=600
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
