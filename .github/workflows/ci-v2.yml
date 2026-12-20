@@ -292,6 +292,7 @@ jobs:
     env:
       BACKEND_IMAGE: securetech-backend:${{ github.sha }}
       FRONTEND_IMAGE: securetech-frontend:${{ github.sha }}
+      EDGE_IMAGE: securetech-edge:${{ github.sha }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -307,20 +308,24 @@ jobs:
           name: frontend-dist
           path: frontend/dist/
 
-      - name: Construire et exporter les deux images
+      - name: Construire et exporter les images applicatives et HTTPS
         run: |
           for app in backend frontend; do
             docker build --pull --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
               --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "securetech-$app:$GITHUB_SHA" "$app"
           done
+          docker build --pull --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$EDGE_IMAGE" devops/edge
+          docker run --rm -e PUBLIC_HOST=example.com "$EDGE_IMAGE" caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
           mkdir -p images reports/trivy
           docker save -o images/backend.tar "$BACKEND_IMAGE"
           docker save -o images/frontend.tar "$FRONTEND_IMAGE"
+          docker save -o images/edge.tar "$EDGE_IMAGE"
 
       - name: Refuser les vulnérabilités critiques dans les images
         run: |
           status=0
-          for app in backend frontend; do
+          for app in backend frontend edge; do
             docker run --rm \
               -v "$PWD/images:/images:ro" -v "$PWD/reports/trivy:/reports" \
               -v securetech-trivy-cache:/root/.cache/trivy \
@@ -417,7 +422,7 @@ jobs:
           printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           trap 'docker logout ghcr.io' EXIT
           repository=${GITHUB_REPOSITORY,,}
-          for app in backend frontend; do
+          for app in backend frontend edge; do
             docker load --input "images/$app.tar"
             remote="ghcr.io/$repository/$app:$GITHUB_SHA"
             docker tag "securetech-$app:$GITHUB_SHA" "$remote"
@@ -425,7 +430,7 @@ jobs:
           done
 
   deploy-staging:
-    name: V4 - Déploiement EC2 privé
+    name: V4 - Déploiement EC2
     needs: publish-images
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -440,6 +445,8 @@ jobs:
       AWS_INSTANCE_ID: ${{ vars.AWS_INSTANCE_ID }}
       AWS_STAGING_BUCKET: ${{ vars.AWS_STAGING_BUCKET }}
       STAGING_MODE: ${{ vars.AWS_STAGING_MODE || 'offline' }}
+      PUBLIC_ACCESS: ${{ vars.AWS_PUBLIC_ACCESS || 'false' }}
+      PUBLIC_HOST: ${{ vars.AWS_PUBLIC_HOST }}
     steps:
       - uses: actions/checkout@v7
         with:

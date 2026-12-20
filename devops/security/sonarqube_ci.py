@@ -4,7 +4,7 @@ The server and its H2 database are disposable. No account or token is persisted.
 """
 
 import base64
-from datetime import date, timedelta
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -23,6 +23,13 @@ from download_tool import MANIFEST, download
 SERVER_URL = "http://127.0.0.1:9000"
 PROJECT_KEY = "securetech"
 GATE_NAME = "SecureTech V2"
+
+
+def token_expiration(now=None):
+    # Sonar takes a date, not a duration: tomorrow can be just seconds away.
+    # The disposable server is destroyed after the job; keep its token valid across UTC midnight.
+    now = now or datetime.now(timezone.utc)
+    return (now.astimezone(timezone.utc).date() + timedelta(days=2)).isoformat()
 
 
 def api(path, password=None, data=None, **params):
@@ -168,7 +175,7 @@ def main():
         configure_gate(password)
         token = api("user_tokens/generate", password, data={
             "name": "ci-analysis", "type": "PROJECT_ANALYSIS_TOKEN", "projectKey": PROJECT_KEY,
-            "expirationDate": (date.today() + timedelta(days=1)).isoformat(),
+            "expirationDate": token_expiration(),
         })["token"]
         print("::add-mask::" + token, flush=True)
         scanner_env = os.environ.copy()

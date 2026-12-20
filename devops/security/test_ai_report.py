@@ -68,6 +68,13 @@ class AiReportTest(unittest.TestCase):
         self.assertIn("sans IA : Gemini indisponible (TimeoutError)", summary)
         self.assertIn("CVE-1", summary)
 
+    def test_public_edge_image_alerts_are_also_collected(self):
+        write(self.root, "trivy-reports/edge.json", {"Results": [{"Vulnerabilities": [
+            {"Severity": "HIGH", "VulnerabilityID": "CVE-EDGE-TEST", "PkgName": "edge-package"}]}]})
+        findings = ai_report.collect(self.root)
+        self.assertTrue(any(item["image"] == "edge" and item["cve"] == "CVE-EDGE-TEST"
+                            for item in findings["Trivy"]))
+
     def test_unreadable_report_never_fails(self):
         write(self.root, "zap-reports/zap.json", "{pas du json")
         self.assertIsNone(ai_report.collect(self.root)["ZAP"])
