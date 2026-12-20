@@ -1,0 +1,8 @@
+Phase E — preuves locales, 19 décembre 2026
+Périmètre : une instance Spring Boot et Firestore Emulator, relais TLS, comptes et commandes fictifs.
+Avant correction, le rejeu divergent renvoyait 201 (preuve Phase D).
+OK | Commandes : concurrence dédupliquée, un retrait par compte, adresse équivalente après vidage 201, adresse différente 409.
+OK | Paiement simulé : montant serveur, clé répétée, tiers 404, échec, reprise réussie, statut PAID et annulation refusée.
+OK | Avis : livraison obligatoire, note et longueur, isolation du compte, doublon, affichage public et suppression.
+Contrôles : 85 Jest, 16 relais, 200 Maven, 30 React ; TypeScript, ESLint, Vite et Expo compatibles.
+Validation manuelle sur iPhone confirmée par Mohammed BELEFQIH. Voir validation-iphone.txt.

@@ -3,11 +3,15 @@ import { createContext, useContext, useEffect, useMemo, useSyncExternalStore, ty
 import { useAccountSession } from '../account/AuthProvider';
 import { AuthFailure } from '../account/auth-api';
 import { getProduct } from '../catalog/catalog-api';
+import { createPaymentApi } from './payment-api';
+import { createPaymentStore, type PaymentStore } from './payment-store';
 import { createPurchaseApi } from './purchase-api';
 import { createPurchaseStore, type PurchaseStore } from './purchase-store';
 
 type PurchaseSession = {
   store: PurchaseStore;
+  payments: PaymentStore;
+  authorized: <T>(operation: (token: string) => Promise<T>, retry?: boolean) => Promise<T>;
   revision: number;
   signedIn: boolean;
   orders: () => ReturnType<ReturnType<typeof createPurchaseApi>['orders']>;
@@ -35,11 +39,18 @@ export function PurchaseProvider({ children }: { children: ReactNode }) {
       product: getProduct,
       create: (address, key) => authorized(token => api.create(token, address, key), false),
     }, isCurrent, randomUUID);
+    const paymentApi = createPaymentApi();
+    const payments = createPaymentStore({
+      create: (id, key) => authorized(token => paymentApi.create(token, id, key), false),
+      get: id => authorized(token => paymentApi.get(token, id)),
+      complete: (id, outcome) => authorized(token => paymentApi.complete(token, id, outcome), false),
+      order: id => authorized(token => api.order(token, id)),
+    }, isCurrent, randomUUID);
     return {
-      signedIn, revision, store,
+      signedIn, revision, store, authorized, payments,
       orders: () => authorized(api.orders),
       order: id => authorized(token => api.order(token, id)),
-      cancel: id => authorized(token => api.cancel(token, id), false),
+      cancel: id => payments.cancel(id, () => authorized(token => api.cancel(token, id), false)),
     };
   }, [manager, revision, owner]);
 

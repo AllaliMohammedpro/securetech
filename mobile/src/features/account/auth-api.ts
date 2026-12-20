@@ -49,7 +49,7 @@ export function createSessionTransport(configuredOrigin: string | undefined) {
   const origin = parseApiOrigin(configuredOrigin, false);
 
   return async function request(path: string, options: {
-    method?: 'POST' | 'PUT' | 'DELETE'; cookie?: true; token?: string; body?: object; idempotencyKey?: string;
+    method?: 'POST' | 'PUT' | 'DELETE'; cookie?: true; token?: string; body?: object; idempotencyKey?: string; emptySuccess?: true;
   } = {}) {
     if (!origin) throw new AuthFailure();
     const controller = new AbortController();
@@ -68,7 +68,7 @@ export function createSessionTransport(configuredOrigin: string | undefined) {
         },
         body: options.body ? JSON.stringify(options.body) : undefined,
       });
-      if (response.ok && response.status === 204) return null;
+      if (response.ok && (response.status === 204 || (options.emptySuccess && response.status === 200))) return null;
       const json = response.headers.get('content-type')?.split(';')[0].trim() === 'application/json';
       if (!response.ok) {
         const detail = json && response.status === 403 ? await response.json().catch(() => null) : null;

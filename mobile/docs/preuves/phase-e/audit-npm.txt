@@ -1,0 +1,29 @@
+npm audit — 22 entrées, dont 22 modérées, 0 hautes, 0 critiques.
+@expo/fingerprint | moderate | transitive
+@jest/core | moderate | transitive
+@jest/expect | moderate | transitive
+@jest/globals | moderate | transitive
+@jest/reporters | moderate | transitive
+@jest/transform | moderate | transitive
+@react-native/jest-preset | moderate | directe
+babel-jest | moderate | transitive
+babel-plugin-istanbul | moderate | transitive
+expo | moderate | directe
+glob | moderate | transitive
+  Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal — https://github.com/advisories/GHSA-3g3m-2fjr-6pw4
+  Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern` — https://github.com/advisories/GHSA-qxr8-q827-836c
+  Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces — https://github.com/advisories/GHSA-c6wh-w8c3-cv3g
+jest | moderate | directe
+jest-circus | moderate | transitive
+jest-cli | moderate | transitive
+jest-config | moderate | transitive
+jest-expo | moderate | directe
+jest-resolve-dependencies | moderate | transitive
+jest-runner | moderate | transitive
+jest-runtime | moderate | transitive
+jest-snapshot | moderate | transitive
+minimatch | moderate | transitive
+  minimatch has potential denial of service via globparts amplification — https://github.com/advisories/GHSA-g3hv-75wg-m249
+  minimatch: minimatch.escape() output matches more or less than the literal input — https://github.com/advisories/GHSA-c859-jr93-m5j4
+test-exclude | moderate | transitive
+Aucune mise à jour automatique exécutée.

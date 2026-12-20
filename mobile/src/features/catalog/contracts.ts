@@ -136,22 +136,24 @@ export function parseReviews(data: unknown, productId: string): ReviewSummary {
       !numberBetween(data.averageRating, 0, 5)) {
     throw new ApiError('response');
   }
-  const reviews = data.reviews.map((entry: unknown): Review => {
-    if (!record(entry) || !text(entry.id, 300, 1) || entry.productId !== productId ||
-        !numberBetween(entry.rating, 1, 5) || !Number.isInteger(entry.rating) ||
-        !nullableText(entry.comment, 2000) || typeof entry.verifiedPurchase !== 'boolean' ||
-        !nullableText(entry.createdAt, 50) || !nullableText(entry.updatedAt, 50)) {
-      throw new ApiError('response');
-    }
-    return {
-      id: entry.id,
-      productId,
-      rating: entry.rating,
-      comment: entry.comment,
-      verifiedPurchase: entry.verifiedPurchase,
-      createdAt: entry.createdAt,
-      updatedAt: entry.updatedAt,
-    };
-  });
+  const reviews = data.reviews.map(entry => parseReview(entry, productId));
   return { productId, count: data.count, averageRating: data.averageRating, reviews };
+}
+
+export function parseReview(entry: unknown, productId: string): Review {
+  if (!record(entry) || !text(entry.id, 300, 1) || entry.productId !== productId ||
+      !numberBetween(entry.rating, 1, 5) || !Number.isInteger(entry.rating) ||
+      !nullableText(entry.comment, 2000) || typeof entry.verifiedPurchase !== 'boolean' ||
+      !nullableText(entry.createdAt, 50) || !nullableText(entry.updatedAt, 50)) {
+    throw new ApiError('response');
+  }
+  return {
+    id: entry.id,
+    productId,
+    rating: entry.rating,
+    comment: entry.comment,
+    verifiedPurchase: entry.verifiedPurchase,
+    createdAt: entry.createdAt,
+    updatedAt: entry.updatedAt,
+  };
 }

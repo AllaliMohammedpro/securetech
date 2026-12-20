@@ -15,9 +15,9 @@ const cert = readFileSync(join(directory, 'server.pem'));
 const refresh = `refreshToken=${'a'.repeat(64)}`;
 const cookie = `${refresh}; Path=/; Max-Age=86400; Secure; HttpOnly; SameSite=Strict`;
 
-async function start(context, sessionEnabled, requestUpstream, loginEmail, purchaseEnabled = false) {
+async function start(context, sessionEnabled, requestUpstream, loginEmail, purchaseEnabled = false, simulationEnabled = false) {
   const server = createSessionRelay({
-    key, cert, allowedIP: '127.0.0.1', sessionEnabled, requestUpstream, loginEmail, purchaseEnabled,
+    key, cert, allowedIP: '127.0.0.1', sessionEnabled, requestUpstream, loginEmail, purchaseEnabled, simulationEnabled,
   });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -140,4 +140,35 @@ test('le mode achat limite méthodes, requêtes, corps et en-têtes au contrat',
     { Accept: 'application/json', 'Content-Type': 'application/json', Authorization: 'Bearer a.b.c', 'Idempotency-Key': key },
     { Accept: 'application/json', Authorization: 'Bearer a.b.c' },
   ]);
+});
+
+test('le périmètre simulation accepte uniquement les mutations prévues', async context => {
+  const forwarded = [];
+  const send = await start(context, true, (path, { method, headers, body }) => {
+    forwarded.push({ path, method, headers, body });
+    if (path.endsWith('/mine') || method === 'DELETE') return { status: 204 };
+    return { status: path.endsWith('/complete') ? 200 : 201, data: {} };
+  }, undefined, true, true);
+  const headers = { Authorization: 'Bearer a.b.c', 'Idempotency-Key': 'fixture-payment-operation' };
+  const product = '/api/reviews/0c6d9d7a-1ec3-4a86-b99c-8fe248b81947';
+  const complete = '/api/payments/simulation/' + 'a'.repeat(64) + '/complete';
+  function write(path, data) {
+    const body = JSON.stringify(data);
+    return send(path, 'POST', { ...headers, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) }, body);
+  }
+  assert.equal((await send('/api/public/payments/webhook', 'POST', headers)).statusCode, 404);
+  assert.equal((await send(product + '/mine', 'GET')).statusCode, 401);
+  assert.equal((await send(product + '/mine', 'GET', headers)).statusCode, 204);
+  assert.equal((await write('/api/payments', { orderId: 'b'.repeat(64), method: 'SIMULATED', amountMinor: 1 })).statusCode, 400);
+  assert.equal((await write('/api/payments', { orderId: 'b'.repeat(64), method: 'CARD' })).statusCode, 400);
+  assert.equal((await write('/api/payments', { orderId: 'b'.repeat(64), method: 'SIMULATED' })).statusCode, 201);
+  assert.equal((await write(complete, { outcome: 'PAID' })).statusCode, 400);
+  assert.equal((await write(complete, { outcome: 'SUCCEEDED' })).statusCode, 200);
+  assert.equal((await write(product, { rating: 6 })).statusCode, 400);
+  assert.equal((await write(product, { rating: 4, comment: 'a'.repeat(2001) })).statusCode, 400);
+  assert.equal((await write(product, { rating: 4 })).statusCode, 201);
+  assert.equal((await send(product, 'DELETE', headers)).statusCode, 204);
+  assert.equal(forwarded.length, 5);
+  assert.equal(forwarded.filter(item => item.headers['Idempotency-Key']).length, 1);
+  assert.equal(forwarded.filter(item => item.headers.Cookie).length, 0);
 });

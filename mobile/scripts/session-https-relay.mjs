@@ -7,6 +7,11 @@ import { isLocalAddress } from './status-relay.mjs';
 const spring = "http://127.0.0.1:18444";
 const accountSpring = 'http://127.0.0.1:18448';
 const purchaseSpring = 'http://127.0.0.1:18460';
+const simulationSpring = 'http://127.0.0.1:18464';
+const paymentsRoute = '/api/payments';
+const paymentPath = /^\/api\/payments\/[a-f0-9]{64}$/;
+const completePath = /^\/api\/payments\/simulation\/[a-f0-9]{64}\/complete$/;
+const reviewPath = /^\/api\/reviews\/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 const cartRoute = '/api/cart';
 const cartItemsRoute = '/api/cart/items';
 const ordersRoute = '/api/orders';
@@ -113,6 +118,21 @@ async function jsonPayload(req, length, path, accountEnabled, loginEmail) {
           (address.line2 !== undefined && (typeof address.line2 !== 'string' || address.line2.length > 180))) return null;
       return JSON.stringify({ shippingAddress: address });
     }
+    if (path === paymentsRoute) {
+      if (Object.keys(data).length !== 2 || typeof data.orderId !== 'string' ||
+          !orderPath.test(ordersRoute + '/' + data.orderId) || data.method !== 'SIMULATED') return null;
+      return JSON.stringify({ orderId: data.orderId, method: 'SIMULATED' });
+    }
+    if (completePath.test(path)) {
+      if (Object.keys(data).length !== 1 || !['SUCCEEDED', 'FAILED'].includes(data.outcome)) return null;
+      return JSON.stringify({ outcome: data.outcome });
+    }
+    if (reviewPath.test(path)) {
+      if (!Object.keys(data).every(key => key === 'rating' || key === 'comment') ||
+          !Number.isInteger(data.rating) || data.rating < 1 || data.rating > 5 ||
+          (data.comment !== undefined && (typeof data.comment !== 'string' || data.comment.length > 2000))) return null;
+      return JSON.stringify({ rating: data.rating, ...(data.comment !== undefined && { comment: data.comment }) });
+    }
     const name = value => typeof value === 'string' && value.trim().length >= 2 && value.length <= 50;
     if (path === profileRoute) {
       const { firstName, lastName, phoneNumber } = data;
@@ -144,7 +164,7 @@ async function readSpring(path, options, upstream = spring) {
     signal: AbortSignal.timeout(4000),
   });
   const verificationError = response.status === 403 && (path === loginRoute || path === refreshRoute);
-  if ((!response.ok && !verificationError) || response.status === 204) {
+  if ((!response.ok && !verificationError) || response.status === 204 || (response.status === 200 && completePath.test(path))) {
     await response.body?.cancel().catch(() => undefined);
     return { status: response.status, cookies: response.headers.getSetCookie(), retryAfter: response.headers.get('retry-after') };
   }
@@ -184,7 +204,14 @@ function purchaseMethods(path) {
   return null;
 }
 
-export function createSessionRelay({ key, cert, allowedIP, origin, sessionEnabled = false, accountEnabled = false, purchaseEnabled = false, loginEmail, requestUpstream = (path, options) => readSpring(path, options, purchaseEnabled ? purchaseSpring : accountEnabled ? accountSpring : spring) }) {
+function simulationMethods(path) {
+  if (path === paymentsRoute || completePath.test(path)) return ['POST'];
+  if (paymentPath.test(path) || (path.endsWith('/mine') && reviewPath.test(path.slice(0, -5)))) return ['GET'];
+  if (reviewPath.test(path)) return ['POST', 'DELETE'];
+  return null;
+}
+
+export function createSessionRelay({ key, cert, allowedIP, origin, sessionEnabled = false, accountEnabled = false, purchaseEnabled = false, simulationEnabled = false, loginEmail, requestUpstream = (path, options) => readSpring(path, options, simulationEnabled ? simulationSpring : purchaseEnabled ? purchaseSpring : accountEnabled ? accountSpring : spring) }) {
   if (!isLocalAddress(allowedIP)) throw new Error('Une seule IPv4 privée est requise');
   return createServer({
     key, cert, minVersion: 'TLSv1.2', headersTimeout: 4000, requestTimeout: 6000,
@@ -198,6 +225,7 @@ export function createSessionRelay({ key, cert, allowedIP, origin, sessionEnable
     const queryIndex = target.indexOf('?');
     const path = queryIndex === -1 ? target : target.slice(0, queryIndex);
     const purchase = sessionEnabled && purchaseEnabled ? purchaseMethods(path) : null;
+    const simulation = sessionEnabled && simulationEnabled ? simulationMethods(path) : null;
     let upstreamPath = path;
     if (queryIndex !== -1) {
       if (!purchase || path !== cartItemsRoute || req.method !== 'DELETE') {
@@ -212,7 +240,7 @@ export function createSessionRelay({ key, cert, allowedIP, origin, sessionEnable
     }
     const accountRoute = sessionEnabled && accountEnabled && (accountPosts.has(path) || (path === profileRoute && req.method === 'PUT'));
     const fallback = accountRoute ? (path === profileRoute ? 'PUT' : 'POST') : methods.get(path);
-    const allowed = purchase ?? (fallback ? [fallback] : []);
+    const allowed = simulation ?? purchase ?? (fallback ? [fallback] : []);
     const method = req.method;
     if (!allowed.length || (!sessionEnabled && path !== statusRoute)) {
       return answer(res, 404, { error: 'Route indisponible' });
@@ -222,8 +250,9 @@ export function createSessionRelay({ key, cert, allowedIP, origin, sessionEnable
       return answer(res, 405, { error: 'Méthode refusée' });
     }
     const length = lengthOf(req);
-    const creating = path === ordersRoute && method === 'POST';
-    const acceptsBody = path === loginRoute || accountRoute || creating || (path === cartItemsRoute && method === 'PUT');
+    const creating = (path === ordersRoute || path === paymentsRoute) && method === 'POST';
+    const creatingReview = !!simulation && reviewPath.test(path) && method === 'POST';
+    const acceptsBody = path === loginRoute || accountRoute || creating || creatingReview || (!!simulation && completePath.test(path)) || (path === cartItemsRoute && method === 'PUT');
     if (length < 0 || (acceptsBody ? length > maxBody : length !== 0)) {
       return answer(res, length > maxBody ? 413 : 400, { error: 'Corps refusé' });
     }
@@ -240,7 +269,7 @@ export function createSessionRelay({ key, cert, allowedIP, origin, sessionEnable
         const cookie = requestCookie(req.headers.cookie);
         if (!cookie) return answer(res, 401, { error: 'Session absente' });
         headers.Cookie = cookie;
-      } else if (path === profileRoute || purchase) {
+      } else if (path === profileRoute || purchase || simulation) {
         const authorization = req.headers.authorization;
         if (!authorization || authorization.length > 4096 ||
             !/^Bearer [A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(authorization)) {
@@ -261,7 +290,7 @@ export function createSessionRelay({ key, cert, allowedIP, origin, sessionEnable
           ? 'EMAIL_VERIFICATION_REQUIRED' : undefined;
         return answer(res, status, { error: 'Requête refusée par le service', ...(code && { code }) }, undefined, status === 429 && /^\d{1,5}$/.test(retryAfter ?? '') ? retryAfter : undefined);
       }
-      if (status !== (path === logoutRoute ? 204 : path === registerRoute || creating ? 201 : 200)) throw new Error('Unexpected status');
+      if (status !== (path === logoutRoute || (simulation && reviewPath.test(path) && method === 'DELETE') ? 204 : path === registerRoute || creating || creatingReview ? 201 : 200) && !(simulation && method === 'GET' && path.endsWith('/mine') && status === 204)) throw new Error('Unexpected status');
 
       let cookie;
       if (path === loginRoute || path === refreshRoute || path === logoutRoute) {
@@ -274,6 +303,10 @@ export function createSessionRelay({ key, cert, allowedIP, origin, sessionEnable
           throw new Error('Unexpected status response');
         }
         return answer(res, 200, { application: 'SecureTech', status: 'UP' });
+      }
+      if (simulation && completePath.test(path) && status === 200) {
+        res.writeHead(200, { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+        return res.end();
       }
       return answer(res, status, data, cookie);
     } catch {
@@ -292,6 +325,7 @@ if (import.meta.main) {
   const loginEmail = process.env.SECURETECH_SESSION_TEST_EMAIL;
   const accountEnabled = process.env.SECURETECH_ACCOUNT_PROBE === '1';
   const purchaseEnabled = accountEnabled && process.env.SECURETECH_PURCHASE_PROBE === '1';
+  const simulationEnabled = purchaseEnabled && process.env.SECURETECH_SIMULATION_PROBE === '1';
   const phoneSession = process.env.SECURETECH_SESSION_LAN === '1' &&
     !bindIP?.startsWith('127.') && !allowedIP?.startsWith('127.') &&
     bindIP !== allowedIP && (accountEnabled || /^mobile-lab-[0-9a-f]{12}@example\.test$/.test(loginEmail ?? ''));
@@ -306,7 +340,7 @@ if (import.meta.main) {
     const relay = createSessionRelay({
       key: readFileSync(join(tlsDir, 'server.key')),
       cert: readFileSync(join(tlsDir, 'server.pem')),
-      allowedIP, origin, sessionEnabled, accountEnabled, purchaseEnabled, loginEmail,
+      allowedIP, origin, sessionEnabled, accountEnabled, purchaseEnabled, simulationEnabled, loginEmail,
     });
     relay.on('error', () => {
       console.error('Impossible de démarrer le relais HTTPS.');

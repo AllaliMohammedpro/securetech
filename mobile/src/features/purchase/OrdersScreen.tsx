@@ -1,9 +1,10 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef, useState, useSyncExternalStore } from 'react';
 import { Link, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Text, View } from 'react-native';
 import { ActionButton } from '../../components/ActionButton';
 import { Feedback } from '../catalog/catalog-ui';
 import { useResource } from '../catalog/use-catalog';
+import { PaymentPanel } from './PaymentPanel';
 import { usePurchase } from './PurchaseProvider';
 import { type Order, purchaseError } from './purchase-api';
 import { Alert, formatMinor, orderLabels, PurchaseGuest, PurchasePage, styles } from './purchase-ui';
@@ -47,7 +48,8 @@ export function OrderDetailScreen() {
 }
 
 function OrderDetail({ id }: { id: string }) {
-  const { order, cancel } = usePurchase();
+  const { order, cancel, payments } = usePurchase();
+  const blocked = useSyncExternalStore(payments.subscribe, () => payments.blocksCancellation(id));
   const load = useCallback(() => order(id), [id, order]);
   const resource = useResource(load, purchaseError);
   const [updated, setUpdated] = useState<Order | null>(null);
@@ -99,13 +101,14 @@ function OrderDetail({ id }: { id: string }) {
                 {result.shippingAddress.line2 ? '\n' + result.shippingAddress.line2 : ''}{'\n'}
                 {result.shippingAddress.postalCode} {result.shippingAddress.city} · {result.shippingAddress.countryCode}</Text>
             </View>
-            {result.status === 'AWAITING_PAYMENT' && (confirm ? (
+            <PaymentPanel order={result} payments={payments} onOrder={setUpdated} />
+            {result.status === 'AWAITING_PAYMENT' && (confirm && !blocked ? (
               <View style={styles.card}>
                 <Text style={styles.heading}>Annuler cette commande ?</Text>
                 <ActionButton label="Confirmer l’annulation" disabled={busy} onPress={cancelOrder} />
                 <ActionButton label="Conserver la commande" disabled={busy} onPress={() => setConfirm(false)} />
               </View>
-            ) : <ActionButton label="Annuler la commande" disabled={busy} onPress={() => setConfirm(true)} />)}
+            ) : <ActionButton label="Annuler la commande" disabled={busy || blocked} onPress={() => setConfirm(true)} />)}
           </>
         )}
     </PurchasePage>

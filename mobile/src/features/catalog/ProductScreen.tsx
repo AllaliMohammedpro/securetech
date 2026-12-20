@@ -9,6 +9,7 @@ import type { Product } from './contracts';
 import { colors, spacing } from '../../theme/theme';
 import { getProduct, getReviews } from './catalog-api';
 import { Feedback, SectionTitle, formatPrice } from './catalog-ui';
+import { OwnReview } from './OwnReview';
 import { ProductImage } from './ProductImage';
 import { useResource } from './use-catalog';
 
@@ -29,6 +30,12 @@ export function ProductScreen() {
   const loadReviews = useCallback((signal: AbortSignal) => getReviews(productId, signal), [productId]);
   const product = useResource(loadProduct);
   const reviews = useResource(loadReviews);
+  const reloadProduct = product.reload;
+  const reloadReviews = reviews.reload;
+  const refreshRatings = useCallback(() => {
+    reloadProduct();
+    reloadReviews();
+  }, [reloadProduct, reloadReviews]);
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={styles.shell}>
@@ -61,6 +68,7 @@ export function ProductScreen() {
             </View>
             <View style={styles.reviews}>
               <SectionTitle title="Avis clients" />
+              <OwnReview productId={productId} onChanged={refreshRatings} />
               {reviews.loading ? <Feedback title="Chargement des avis" loading /> :
                 reviews.error ? <Feedback title="Avis indisponibles" detail={reviews.error} onRetry={reviews.reload} /> :
                 reviews.data?.reviews.length ? (

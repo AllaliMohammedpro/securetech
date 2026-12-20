@@ -13,6 +13,7 @@ jest.mock('expo-router', () => ({
 }));
 jest.mock('../src/features/purchase/PurchaseProvider', () => ({ usePurchase: jest.fn() }));
 
+const idlePayment = { busy: false, uncertain: false };
 const line = { productId: product.id, quantity: 1, product };
 const address = { recipient: 'Client Test', line1: 'Adresse fictive', city: 'Rabat', postalCode: '10000', countryCode: 'MA' };
 const order = { id: 'b'.repeat(64), status: 'AWAITING_PAYMENT', totalMinor: 4200,
@@ -32,6 +33,7 @@ function mockPurchase(signedIn = true) {
   };
   jest.mocked(usePurchase).mockReturnValue({
     signedIn, revision: 1, data: { lines: [line], loaded: true, busy: false, confirmed: null, attempt: null },
+    payments: { subscribe: () => () => undefined, state: () => idlePayment, blocksCancellation: () => false },
     store: { place: methods.place, snapshot: () => ({ busy: false }) }, order: methods.order, cancel: methods.cancel,
   } as unknown as Purchase);
   return methods;

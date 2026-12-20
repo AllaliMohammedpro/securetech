@@ -1,0 +1,7 @@
+Source : confirmation de Mohammed BELEFQIH après recette sur iPhone avec Expo Go.
+Données : deux comptes fictifs.
+OK constaté | Paiement simulé refusé et réussi.
+OK constaté | Actualisation du statut de la commande.
+OK constaté | Publication, affichage et suppression des avis.
+OK constaté | Isolation des commandes et des données des deux comptes.
+Hors périmètre de cette recette | Garantie d’atomicité entre appareils lors d’appels concurrents.
