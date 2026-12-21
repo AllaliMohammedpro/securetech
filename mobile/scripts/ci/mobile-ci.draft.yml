@@ -1,0 +1,49 @@
+# Review only. Move into .github/workflows after team approval and pin each action to an approved full SHA.
+name: SecureTech Mobile CI
+
+on:
+  workflow_call:
+    inputs:
+      audit_registry:
+        description: Team-approved HTTPS registry origin accessible without PR secrets
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  mobile-quality:
+    name: Mobile / Quality and SCA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        # Replace this review placeholder with the approved checkout v7 commit SHA before activation.
+        uses: actions/checkout@CHECKOUT_V7_SHA_TO_APPROVE
+        with:
+          persist-credentials: false
+
+      - name: Use Node.js 24
+        # Replace this review placeholder with the approved setup-node v6 commit SHA before activation.
+        uses: actions/setup-node@SETUP_NODE_V6_SHA_TO_APPROVE
+        with:
+          node-version: '24.24.0'
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Run reproducible mobile checks
+        env:
+          MOBILE_CI_AUDIT_REGISTRY: ${{ inputs.audit_registry }}
+        run: bash mobile/scripts/ci/run-checks.sh "$RUNNER_TEMP/securetech-mobile"
+
+      - name: Publish the expurgated verdict in the job summary
+        if: always()
+        run: |
+          report="$RUNNER_TEMP/securetech-mobile/gate-summary.md"
+          if [[ -f "$report" ]]; then
+            cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Mobile CI did not produce a verdict.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi

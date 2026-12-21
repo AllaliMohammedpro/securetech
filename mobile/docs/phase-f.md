@@ -1,6 +1,6 @@
 # SecureTech Mobile — Phase F
 
-Plan général validé sur `feature/mobile`. La Phase F1 est validée sur l’émulateur Android. L’APK de la Phase F2 est validé manuellement sur Medium_Phone. La Phase F3 est clôturée après le second audit et la validation manuelle de SecureTech Audit F3. La proposition F4 attend une validation avant implémentation.
+Plan général validé sur `feature/mobile`. La Phase F1 est validée sur l’émulateur Android. L’APK de la Phase F2 est validé manuellement sur Medium_Phone. La Phase F3 est clôturée après le second audit et la validation manuelle de SecureTech Audit F3. F4.1 a été vérifiée localement. La pipeline indépendante F4.2 a passé la recette locale avec le registre npm officiel. Le premier push attend une autorisation distincte.
 
 La recette iPhone de la Phase E est consignée dans le commit `4a5658c`. Gitleaks 8.30.1, issu de l’archive épinglée par la CI et vérifiée par SHA-256, a analysé l’index et n’a détecté aucune fuite. Le contrôle a porté sur 18 fichiers, avec exclusion des fichiers locaux et des clés. La concurrence de paiements entre appareils reste un risque côté serveur. [Rapport Phase E](phase-e.md) · [Validation iPhone](preuves/phase-e/validation-iphone.txt)
 
@@ -69,9 +69,9 @@ L’audit Phase E compte 22 paquets signalés, tous modérés, et cinq avis sour
 
 Le premier audit F comparera les rapports complets et `--omit=dev` pour le même lockfile, puis rapprochera les chaînes du graphe de modules Metro et de l’APK. Chaque décision conservera l’identifiant de l’avis, la version résolue, l’exposition, le propriétaire et l’action. Toute modification fera l’objet d’un contrôle de compatibilité Expo et d’une nouvelle recette. Les alertes de l’outillage restent pertinentes pour la CI. Aucune correction forcée n’est prévue.
 
-## F4 — Proposition à coordonner avec ALLALI Mohammed
+## F4 — Pipeline de sécurité mobile indépendante
 
-Le [plan F4](phase-f4-plan.md) détaille les onze pratiques Tier 1, l’intégration aux jobs existants, les critères de la Security Gate, le traitement des rapports et les décisions à prendre avec ALLALI. Le plan distingue les preuves locales F1 à F3 des exécutions CI à démontrer.
+L’accord avec ALLALI réserve la CI mobile aux pushes sur `feature/mobile`, avec une gate, des scans et des preuves propres. Aucun déploiement mobile n’est prévu. Le [plan F4](phase-f4-plan.md) conserve la correspondance Tier 1, les preuves de F4.1 et les résultats locaux de F4.2. La gate locale a réussi avec 22 alertes npm modérées dans le graphe complet et 20 dans le graphe filtré. Les deux rapports comportent zéro alerte élevée ou critique. L’exécution GitHub reste à démontrer après autorisation du premier push. Le build APK, MobSF et l’IA ne sont pas inclus dans F4.2.
 
 ## Actions manuelles et conditions de démarrage
 
@@ -79,7 +79,7 @@ Le [plan F4](phase-f4-plan.md) détaille les onze pratiques Tier 1, l’intégra
 2. Dans Android Studio, confirmer le chemin du SDK, ouvrir **SDK Manager**, accepter les licences SDK et valider l’installation des outils requis. Dans **Device Manager**, choisir l’AVD à réserver à SecureTech. Le groupe KVM est déjà présent sur Ubuntu.
 3. Confirmer avec l’équipe l’identifiant Android, les origines HTTPS autorisées pour le build d’audit et le responsable de la clé de signature. Confirmer un accès à un moteur local pour MobSF, de préférence rootless.
 4. Rejouer la grille F1 dans l’émulateur avec les deux comptes fictifs déjà prévus, puis valider les résultats réels avant de conclure la recette Android.
-5. Faire relire la proposition F4 et les seuils de gate par ALLALI avant toute modification des workflows.
+5. Obtenir l’autorisation finale avant de créer la branche distante F4.2. Le registre npm officiel est approuvé et la recette locale a réussi.
 
 ## Journal de réalisation F1
 

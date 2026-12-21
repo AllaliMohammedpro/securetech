@@ -1,0 +1,62 @@
+name: SecureTech Mobile Security
+
+on:
+  push:
+    branches:
+      - feature/mobile
+
+permissions:
+  contents: read
+
+jobs:
+  mobile-security:
+    name: Mobile Security Gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Install the shared, checksum-verified Gitleaks binary
+        run: |
+          python3 devops/security/download_tool.py gitleaks-linux "$RUNNER_TEMP/mobile-gitleaks.tar.gz"
+          mkdir "$RUNNER_TEMP/mobile-gitleaks"
+          tar -xzf "$RUNNER_TEMP/mobile-gitleaks.tar.gz" -C "$RUNNER_TEMP/mobile-gitleaks" gitleaks
+
+      - name: Execute mobile checks and apply the gate
+        env:
+          MOBILE_CI_AUDIT_REGISTRY: https://registry.npmjs.org/
+        run: |
+          export MOBILE_CI_GITLEAKS="$RUNNER_TEMP/mobile-gitleaks/gitleaks"
+          bash mobile/scripts/ci/run-checks.sh "$RUNNER_TEMP/securetech-mobile"
+
+      - name: Publish the expurgated gate summary
+        if: always()
+        run: |
+          report="$RUNNER_TEMP/securetech-mobile/gate-summary.md"
+          if [[ ! -f "$report" ]]; then
+            echo 'Mobile Security Gate did not produce a report.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retain the expurgated reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: securetech-mobile-security-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/securetech-mobile/gate-summary.md
+            ${{ runner.temp }}/securetech-mobile/gate-summary.json
+          if-no-files-found: error
+          retention-days: 7

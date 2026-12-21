@@ -1,0 +1,8 @@
+// ruleid: mobile-no-dynamic-code
+eval('1');
+// ruleid: mobile-preserve-tls-verification
+const insecureTls = { rejectUnauthorized: false };
+const network = { rejectUnauthorized: true };
+// ruleid: mobile-no-cleartext-fetch
+fetch('http://example.invalid/status');
+fetch('https://example.invalid/status');
