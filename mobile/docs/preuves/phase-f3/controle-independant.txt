@@ -1,0 +1,25 @@
+SecureTech Phase F3 — contrôles indépendants de l’audit initial
+Branche feature/mobile, code applicatif 4a5658ca2aacfbde63f87540d353dff0a420ee33.
+APK SecureTech-audit.apk préservé, 54 403 939 octets.
+SHA-256 : 66b2e84939176ad5490d7f6082909cf8a112f5f91bf2155ff62f26ff9245a776.
+Validation F2 : Mohammed BELEFQIH confirme le démarrage autonome sur Medium_Phone et l’indisponibilité attendue du catalogue et de la session.
+
+Réussi | apksigner v2/v3, signataire unique, zipalign, relecture du manifeste et des ressources compilées.
+Réussi | Mode debug absent, HTTP en clair bloqué, ancres système seulement, exclusions de sauvegarde et de transfert présentes.
+Constat | Trois permissions : INTERNET, VIBRATE et la permission interne de signature DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION.
+Constat | Composants exportés : MainActivity (lanceur et schéma local), ProfileInstallReceiver protégé par android.permission.DUMP. Fournisseurs privés.
+Réussi | Gitleaks 8.30.1. Aucune détection dans les chaînes Hermes et ressources textuelles sélectionnées, 2,36 MB.
+Réussi | 2 suites Jest de session et d’interface Compte, 13 tests.
+Constat | Analyse du client. Jeton d’accès en mémoire, cookie refresh confié au transport natif, attributs HttpOnly et SameSite=Strict côté serveur. L’attribut Secure dépend de la configuration serveur. F1 l’exigeait.
+Risque à confirmer en dynamique | En cas d’échec réseau de logout, l’interface repasse en invité et le serveur n’a pas confirmé la révocation. Aucun état durable d’interdiction de restauration n’est enregistré.
+Non exécuté | Tests de stockage et de session sur la release F2, qui ne contient aucune origine API.
+
+SCA | 22 entrées modérées dans la preuve npm Phase E, cinq avis de glob et minimatch.
+Lockfile, occurrences par version correspondant aux plages des avis publics :
+GHSA-3g3m-2fjr-6pw4 | glob 10.5.0 ×7
+GHSA-c6wh-w8c3-cv3g | glob 7.2.3 ×1, 10.5.0 ×7, 13.0.7 ×3
+GHSA-qxr8-q827-836c | glob 13.0.7 ×3
+GHSA-c859-jr93-m5j4 | minimatch 9.0.9 ×7, 10.2.6 ×8
+GHSA-g3hv-75wg-m249 | minimatch 9.0.9 ×7, 10.2.6 ×8
+Bundle | Carte Metro release, 1 159 sources. 462 sources React Native et 402 Expo Router. Aucune source issue de glob, minimatch, Jest, @react-native/jest-preset, jest-expo, @expo/fingerprint ou @testing-library/react-native.
+Limite | La carte concerne le bundle JavaScript. La SCA des bibliothèques natives reste un contrôle distinct.

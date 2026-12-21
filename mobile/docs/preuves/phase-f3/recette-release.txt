@@ -1,0 +1,22 @@
+Phase F3 — recette release Android.
+Seuil académique API 34 confirmé par Mohammed BELEFQIH. Exclusion d’Android 13 et antérieurs pour ce profil.
+Relais HTTPS et CA F1 autorisés pour le seul paquet de recette. F2 conservé intact.
+Gradle, projet release recette : minSdk 34. Expo 58.1.4, React Native 0.88.2, Expo FileSystem 58.0.18.
+HTTPS de boucle locale : réponse 200 avec la CA attendue, refus avec le magasin de confiance Ubuntu seul.
+Sonde Android non débogable avec le XML réseau de la recette : cleartext-permitted=false, http=policy-refused.
+Le résultat HTTP de la sonde est distinct des contrôles exécutés dans SecureTech Recette F3.
+
+Medium_Phone : Android 16, API 36, x86_64. Niveau de correctif déclaré 2025-09-05 pour l’image de test.
+Paquet du laboratoire F3, version 0.1.0, code 1, minSdk 34, targetSdk 36, non débogable.
+Au premier passage, la saisie ADB avait tronqué une adresse fictive. La connexion de contrôle HTTPS renvoyait 200. La saisie espacée a confirmé la recette sur l’app.
+OK | Déconnexion locale et révocation confirmée dans Firestore Emulator.
+OK | Déconnexion hors réseau non confirmée. Au redémarrage après rétablissement du réseau, état invité et compteurs de session inchangés.
+OK | Connexion explicite B, profil B et historique vide. Aucun profil A visible.
+OK | Refus du transport : certificat inconnu.
+OK | Refus du transport : service HTTP en clair.
+OK | Aucun mot de passe fictif, JWT ou cookie de forme attendue dans les journaux ciblés.
+
+La persistance du marqueur est observée indirectement par le comportement après arrêt complet et l’absence de renouvellement dans les compteurs de l’émulateur. Aucun cookie ni jeton n’a été extrait du sandbox Android.
+Lecture ou écriture du marqueur indisponible, renouvellements concurrents et réponses tardives : tests Jest réussis, indépendants de la recette native. Aucun défaut de stockage Android n’a été injecté dans la release.
+
+Validation utilisateur | Mohammed BELEFQIH a validé les résultats de la recette dynamique sur Medium_Phone. Les contrôles réussis ont été conservés pour le second audit.

@@ -1,0 +1,42 @@
+SecureTech Phase F1 — vérifications locales du 20 décembre 2026
+Branche feature/mobile, révision applicative 4a5658c.
+Station Ubuntu, AVD Medium_Phone, Android 16 API 36 x86_64, émulateur 37.2.12, ADB 37.0.1, sys.boot_completed=1.
+Node 24.24.0 et Java 17.0.21.1 dans le terminal F1.
+Expo 58.1.4, React Native 0.88.2, modèle Expo 58.0.40, wrapper généré Gradle 9.4.1.
+
+Réussi | Android HttpsURLConnection, sonde debug avec CA de test, GET /api/status.
+Relais de session | HTTP 200
+Relais de catalogue | HTTP 200
+Relais web | HTTP 200
+Port de contrôle inutilisé | NETWORK_ERROR ConnectException
+Réussi | Android HttpsURLConnection, sonde avec confiance système seule, GET /api/status.
+Relais de session | TLS_REFUSED
+Relais de catalogue | TLS_REFUSED
+Relais web | TLS_REFUSED
+Port de contrôle inutilisé | NETWORK_ERROR ConnectException
+Les sondes sont distinctes de SecureTech et vérifient le transport Android. Elles ne constituent pas une preuve de fonctionnement de la session native Expo.
+
+Réussi | Client HTTPS Ubuntu. Trois statuts 200. Une méthode non autorisée a renvoyé 405 et une route d’administration 404 sur le relais de session et le proxy web. Une connexion avec un nom absent du certificat a été refusée.
+Réussi | Bundle de développement Android servi par Metro sur boucle locale, HTTP 200.
+Réussi | TypeScript, ESLint, Jest. 12 suites, 85 tests.
+Réussi | API locale. Inscription 201 sans session, connexion avant confirmation 403, message reçu dans Mailpit et confirmation 200.
+Réussi | API locale. Connexion et profil 200, options Secure et HttpOnly, refresh 200 avec nouveau cookie, ancien cookie refusé 401, logout 204, renouvellement refusé 401.
+Réussi | API locale. Rejeu de commande équivalente 201, divergente 409, déduplication et retrait unique du stock, isolation entre comptes.
+Réussi | API locale. Montant serveur, accès tiers 404, simulation refusée puis réussie, PAID et annulation après paiement refusée.
+Réussi | API locale. Avis réservé à un compte éligible, bornes, doublon, visibilité, suppression et isolation.
+Réussi | Recherche des valeurs du scénario de session dans les journaux applicatifs du laboratoire relancé. Aucune correspondance.
+Réussi | API locale. Réinitialisation du mot de passe via Mailpit et pages HTTPS, réponse 200. Valeurs recherchées absentes des journaux.
+Constat | Les limites d’inscription et de connexion ont renvoyé 429 lors de répétitions. Le scénario de session a utilisé un compte fictif confirmé. Le scénario additionnel de modification de profil a été arrêté sur cette limite et reste à rejouer.
+Constat | Le premier démarrage a affiché un mot de passe de secours généré par Spring. Ce processus a été remplacé et le message du composant a été filtré dans le seul lanceur F1. La preuve versionnée omet la valeur.
+Constats de compilation | Android 37.0, Build-Tools 37.0.0 et NDK 27.1.12297006 présents. Le téléchargement du plugin officiel a réussi après une première erreur DNS. Le verrou détenu par l’extension Java de VS Code a ensuite empêché un build dans le dossier initial. Reprise dans une copie temporaire isolée.
+Validation manuelle | Mohammed BELEFQIH confirme que la recette Android proposée sur l’AVD Medium_Phone s’est bien déroulée. Confirmation globale de l’utilisateur.
+
+Reprise après installation du SDK
+Réussi | Gradle 9.4.1, :app:assembleDebug, BUILD SUCCESSFUL en 14 min 32 s, copie temporaire avec deux workers.
+Réussi | CMake 3.22.1 installé par Gradle après confirmation de la licence Android SDK déjà présente.
+Réussi | APK du laboratoire F1, x86_64, compileSdk 37, targetSdk 36. Signature debug vérifiée et installation ADB réussie.
+Constat | Le manifeste fusionné déclare debuggable=true, usesCleartextTraffic=false et le fichier de politique réseau debug. La CA publique de laboratoire est dans les ressources debug.
+Constat | Premier lancement : la politique réseau a rejeté le serveur Metro HTTP par défaut. Le réglage de développement propre à l’APK utilise désormais la boucle locale avec adb reverse.
+Réussi | Application Android installée. Accueil et catalogue ouverts. Diagnostic de SecureTech connecté en HTTPS après redirection de Metro sur la boucle locale.
+Réussi | Diagnostic de session natif avec compte fictif distinct. Connexion 200, profil 200, refresh 200, force-stop et restauration sans identifiants 200, logout 204 puis refresh 401.
+Réussi | Recherche ciblée dans les journaux Android ReactNativeJS et ReactNative. Aucune correspondance pour les mots de passe fictifs du scénario, la forme JWT recherchée et le motif de cookie refresh.

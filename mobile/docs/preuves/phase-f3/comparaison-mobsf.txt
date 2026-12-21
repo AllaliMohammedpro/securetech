@@ -1,0 +1,28 @@
+SecureTech — comparaison MobSF F3, rapports initiaux et après remédiation.
+Conteneur MobSF identique et sans réseau. sha256:76298df5a4fbd78e24a098e083249b92b90866ed4612941fa34cd3a830188b9c
+APK SHA-256 avant   : 66b2e84939176ad5490d7f6082909cf8a112f5f91bf2155ff62f26ff9245a776
+APK SHA-256 après   : 29d230af1df8b2bee16b98df9b4cd3bf327a16af47c1664df6dc21f1e82e0436
+MinSdk avant / après : 24 34
+Score avant / après  : 52 55
+Note PDF avant / après : B B
+high 1 0
+warning 14 15
+info 1 1
+secure 3 3
+hotspot 0 0
+Règles absentes du second rapport : manifest:vulnerable_os_version
+Règles nouvelles : code_analysis:android_md5
+Règles communes : code_analysis:android_hardcoded, code_analysis:android_insecure_random, code_analysis:android_ip_disclosure, code_analysis:android_logging, code_analysis:android_read_write_external, code_analysis:android_sha1, code_analysis:android_ssl_pinning, code_analysis:android_temp_file, code_analysis:android_webview, code_analysis:android_webview_allow_file_from_url, js_analysis:js_cleartext_http_traffic, js_analysis:js_deeplink_open_url, js_analysis:js_dynamic_code_execution, manifest:exported_protected_permission_not_defined, manifest:has_network_security
+com.securetech.audit candidats secrets 1083 traceurs 0 ELF 48
+com.securetech.audit.f3 candidats secrets 1084 traceurs 0 ELF 48
+ELF stack_canary avant {'info': 46, 'high': 2} après {'info': 46, 'high': 2}
+ELF fortify avant {'info': 30, 'warning': 18} après {'info': 30, 'warning': 18}
+Rapport après mobsf-initial.json 027ee33a6972db52133740e24e395ef2892465abdea988aa218949ef1cedcd42
+Rapport après mobsf-initial.pdf d03cff0d5bd3e678d8b96c6065f3dea8b1d65452d0c2172ea2d907bf26d1a186
+
+L’APK F3 a démarré sur Medium_Phone sans Metro, Expo Go ni redirection ADB Metro.
+Rapports PDF et JSON récupérés dans le conteneur local déjà démarré. Même image MobSF v4.7.1, même digest et NetworkMode=none.
+Nouvelle règle android_md5 : FileSystemFile.java, classe Expo Asset et classe RN SoLoader via mapping R8. FileSystemFile expose le digest en métadonnée facultative. Expo Asset l’utilise pour la clé de cache et la comparaison de la copie locale. La correspondance NativeLoader vient du mapping R8, avec un usage exact à confirmer. Le marqueur appelle list/create/delete et ne calcule pas de digest.
+Gitleaks 8.30.1 sur les 1 084 chaînes candidates après remédiation, 71 106 octets, aucune détection.
+APKID : Resources Confusion, DexGuard et marqueurs appareil persistent. Après remédiation, APKID reconnaît le DEX mais le module YARA ne le reconnaît pas. Compilateur déclaré inconnu. Les journaux Gradle attestent minifyReleaseWithR8 et optimizeReleaseResources.
+Validation visuelle de SecureTech Audit F3 sur Medium_Phone confirmée par Mohammed BELEFQIH. Artefacts et rapports initiaux et finaux conservés, empreintes revérifiées à la clôture.

@@ -1,0 +1,20 @@
+Phase F3 — remédiation mobile et classification, feature/mobile.
+
+Avant correction | Jest, transport fictif, nouveau gestionnaire après déconnexion réseau non confirmée.
+Attendu : 0 appel au refresh. Observé : 1 appel. Test échoué.
+Aucun compte, cookie réel ou backend utilisé pour ce contrôle unitaire.
+
+Après correction | TypeScript et ESLint réussis. Jest 12 suites, 91 tests réussis.
+Scénarios : marqueur persistant simulé, restaurations au redémarrage bloquées, inscription sans session, nouvelle connexion explicite, réponse tardive, indisponibilité du stockage, message utilisateur de révocation non confirmée.
+Export Hermes Android et iOS réussi sur la configuration locale sans origine.
+Les tests automatisés ne valident pas le stockage natif après force-stop dans une nouvelle release. Cette étape est prévue dans la recette connectée.
+Expo FileSystem 58.0.18 était déjà résolu. Déclaré directement sans autre changement de version.
+
+APKID initial | R8, Resources Confusion, DexGuard, Build.FINGERPRINT, Build.MANUFACTURER et possible Build.SERIAL.
+Preuves croisées | Gradle minifyReleaseWithR8 et optimizeReleaseResources. Sources Android Expo/RN pour la détection d’appareil. Medium_Phone démarre l’APK F2.
+Exports | AAPT2 MainActivity et ProfileInstallReceiver. DUMP exigée sur le récepteur. Fournisseurs privés.
+Origine libc++_shared.so | Build ID extrait de l’APK et du NDK 27.1.12297006 identique pour chaque ABI.
+ARM64 : 6783a7f3a0d9c67c55a74cadc441ed55aaa493da.
+x86_64 : 734ab2eaa203afbb89147d313e46146617bd1a2c.
+
+APK F2 et rapports MobSF initiaux préservés. Nouvelle baseline signée et second scan en attente de validation.

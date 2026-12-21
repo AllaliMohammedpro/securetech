@@ -1,0 +1,23 @@
+SecureTech Mobile — MobSF, audit initial local F3
+MobSF v4.7.1, image officielle linux/amd64 épinglée.
+Digest de l’image : sha256:76298df5a4fbd78e24a098e083249b92b90866ed4612941fa34cd3a830188b9c
+Trace du conteneur : NetworkMode=none.
+APK com.securetech.audit 0.1.0, versionCode 1.
+SHA-256 confirmé par MobSF : 66b2e84939176ad5490d7f6082909cf8a112f5f91bf2155ff62f26ff9245a776.
+
+Rapports initiaux conservés dans le dossier privé de l’audit initial.
+mobsf-initial.json — 3 379 363 octets
+SHA-256 : a8fba7052988519cbaade4fa624002e099d1c6e4bef4b61559a5e86ef6e4dc35
+mobsf-initial.pdf — 319 690 octets
+SHA-256 : caf6135ea620d88aaa2d2aa54d57a5f5ddb718b25dd807fa44a4c8ae33ad82f3
+
+Tableau de bord : 52/100, 1 alerte haute, 14 avertissements, 1 information, 3 contrôles réussis.
+MinSdk 24 confirmé dans le manifeste. Cible 36.
+Traceurs : 0 détecté sur 432 signatures.
+Hermes 99, bundle décompilé par MobSF. 3 règles JavaScript, 0 haute.
+Analyse native : 48 ELF. 2 alertes de canari dans libc++_shared.so, 18 alertes FORTIFY.
+Contre-vérification readelf : __stack_chk_fail absent de libc++_shared.so sur les deux ABI. Canari et symbole *_chk observés sur libappmodules.so.
+Inventaire : 53 entrées avec version et 14 entrées de paquets dans les sections du SBOM MobSF.
+Corrélation Gradle releaseRuntimeClasspath : Okio demandé en 2.9.0, sélectionné en 3.16.0. OkHttp résolu en 4.9.2.
+Secrets : 1 083 chaînes candidates MobSF, contrôlées par Gitleaks 8.30.1 (71 069 octets), aucune correspondance. Aucune valeur de candidat conservée dans cette preuve.
+Pas d’analyse dynamique release connectée ni de changement apporté à l’APK initial.

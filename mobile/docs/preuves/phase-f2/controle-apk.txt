@@ -1,0 +1,50 @@
+SecureTech Mobile — Phase F2 — APK d’audit sur feature/mobile
+Code applicatif 4a5658ca2aacfbde63f87540d353dff0a420ee33.
+Phase F1 validée manuellement sur Medium_Phone. TypeScript, ESLint, 85 tests Jest et 16 tests de relais réussis.
+
+La première compilation release a été annulée à la déconnexion du client Gradle.
+Avant la reprise, aucun processus du projet d’audit ni APK release n’a été trouvé.
+Reprise dans le même répertoire Gradle, sans clean ni changement de dépendances.
+BUILD SUCCESSFUL en 3 min 22 s. Gradle indique 507 tâches, dont 171 à jour.
+R8 et lintVitalRelease ont été exécutés. APK aligné et signé localement après Gradle.
+Les noms des ressources XML ont été renommés par l’optimisation Android. Contrôle des XML compilés via la table des ressources de l’APK.
+
+Identifiant com.securetech.audit. Mode debug désactivé.
+Signature et alignement valides. Signataire d’audit unique.
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+V3.0 Signer: certificate SHA-256 digest: 9492147d27f5cf8af2128f86f457cfb404c1e33735d7d54e258c0bacdfbc12e4
+Permissions du manifeste fusionné :
+  android.permission.INTERNET
+  android.permission.VIBRATE
+  com.securetech.audit.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+Composants exportés du manifeste fusionné :
+  activity com.securetech.audit.MainActivity
+  receiver androidx.profileinstaller.ProfileInstallReceiver (permission : android.permission.DUMP)
+HTTPS uniquement, magasin système, aucune ancre utilisateur ou de test.
+Sauvegarde Android désactivée et exclusions de sauvegarde/transfert présentes.
+Bundle Hermes présent. Marqueurs de laboratoire ciblés absents.
+Architectures natives : arm64-v8a, x86_64
+Taille : 54403939 octets
+SHA-256 APK : 66b2e84939176ad5490d7f6082909cf8a112f5f91bf2155ff62f26ff9245a776
+
+SCA et MobSF restent hors du périmètre F2. Gitleaks 8.30.1, archive vérifiée, n’a détecté aucun secret dans les chaînes du bundle Hermes et les ressources textuelles sélectionnées de l’APK (2,36 MB analysés). La recherche de fichiers et marqueurs de laboratoire ne remplace pas un audit complet.
+Les origines API et web sont absentes de cette variante d’audit. La recette réseau fonctionnelle en release n’a pas été exécutée.
+
+Réussi | ADB, installation de com.securetech.audit sur Medium_Phone sans effacement du profil ni désinstallation de F1.
+Réussi | Accueil, onglet Catalogue et onglet Compte affichés. Catalogue indisponible et Session indisponible en l’absence de configuration d’origine.
+Réussi | Pas d’Expo Go installé dans l’AVD au moment du test. Aucun serveur Metro sur les ports de développement vérifiés et aucun tunnel ADB Metro.
+
+Revalidation après signalement manuel
+Constat ADB | Avant la correction, le paquet du laboratoire F1 était au premier plan. Version 0.1.0, versionCode 1, débogable. com.securetech.audit était absent.
+SHA-256 F1 installée, identique avant et après l’installation F2 : f61d5dc841b1b86e8d809ff966b40e33a593150e02262a49f38467bb40481bfb
+SHA-256 du base.apk F2 lu via ADB après installation : 66b2e84939176ad5490d7f6082909cf8a112f5f91bf2155ff62f26ff9245a776
+Réussi | Identique à l’APK signé de référence. F2 version 0.1.0, versionCode 1, sans drapeau DEBUGGABLE.
+Réussi | assets/index.android.bundle présent, 2 163 608 octets. Accueil natif puis Catalogue et Compte affichés après am force-stop et lancement explicite de com.securetech.audit/.MainActivity.
+Réussi | Expo Go absent, ports de Metro vérifiés fermés, aucun tunnel Metro. F2 au premier plan à la fin du contrôle.
+
+Validation manuelle finale | Mohammed BELEFQIH confirme le démarrage autonome de SecureTech Audit sur Medium_Phone sans Expo Go ni Metro. Les deux états d’indisponibilité sont conformes à l’absence d’origine de serveur dans cet APK.

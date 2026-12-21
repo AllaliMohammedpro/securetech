@@ -1,0 +1,37 @@
+Phase F3 — nouvel APK d’audit
+Build repris après déconnexion Gradle, même dossier, aucune étape de nettoyage.
+BUILD SUCCESSFUL in 3m 9s
+507 actionable tasks: 59 executed, 448 up-to-date
+Identifiant com.securetech.audit.f3. Mode debug désactivé.
+Signature et alignement valides. Signataire d’audit unique.
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+V3.0 Signer: certificate SHA-256 digest: 9492147d27f5cf8af2128f86f457cfb404c1e33735d7d54e258c0bacdfbc12e4
+Permissions du manifeste fusionné :
+  android.permission.INTERNET
+  android.permission.VIBRATE
+  com.securetech.audit.f3.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+Composants exportés du manifeste fusionné :
+  activity com.securetech.audit.f3.MainActivity
+  receiver androidx.profileinstaller.ProfileInstallReceiver (permission : android.permission.DUMP)
+HTTPS uniquement, magasin système, aucune ancre utilisateur ou de test.
+Sauvegarde Android désactivée et exclusions de sauvegarde/transfert présentes.
+Bundle Hermes présent. Marqueurs de laboratoire ciblés absents.
+Architectures natives : arm64-v8a, x86_64
+Taille : 57274899 octets
+SHA-256 APK : 29d230af1df8b2bee16b98df9b4cd3bf327a16af47c1664df6dc21f1e82e0436
+10:31PM INF scanned ~2409953 bytes (2.41 MB) in 621ms
+10:31PM INF no leaks found
+Validation utilisateur : les contrôles dynamiques précédents sur SecureTech Recette F3 sont validés et repris en l’état.
+
+Vérification du lancement autonome
+Aucune redirection ADB Metro.
+OK | Accueil natif SecureTech Audit F3 affiché.
+OK | Catalogue navigable. L'absence d'origine API produit l'état d'indisponibilité attendu.
+OK | Onglet Compte accessible, session indisponible sans origine API.
+ADB : installation com.securetech.audit.f3 réussie. SHA-256 de base.apk identique au nouvel artefact.
+Expo Go absent et aucun serveur sur les ports Metro 8081, 8089 et 8090.
