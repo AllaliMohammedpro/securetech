@@ -6,7 +6,19 @@ type State =
 
 const denied = (error: unknown) => error instanceof AuthFailure && (error.status === 401 || error.status === 403);
 
-export function createSessionManager(api: AuthApi) {
+export type SessionRestoreGuard = {
+  isBlocked(): boolean;
+  block(): void;
+  unblock(): void;
+};
+
+export class LogoutFailure extends AuthFailure {
+  constructor(readonly restoreBlocked: boolean) {
+    super();
+  }
+}
+
+export function createSessionManager(api: AuthApi, restoreGuard: SessionRestoreGuard) {
   let state: State = { kind: 'idle' };
   let access: string | null = null;
   let revision = 0;
@@ -72,6 +84,15 @@ export function createSessionManager(api: AuthApi) {
 
   async function restore() {
     if (state.kind !== 'idle' && state.kind !== 'unavailable') return;
+    try {
+      if (restoreGuard.isBlocked()) {
+        clear({ kind: 'guest' });
+        return;
+      }
+    } catch {
+      clear({ kind: 'guest' });
+      return;
+    }
     publish({ kind: 'restoring' });
     try {
       await refresh();
@@ -86,6 +107,11 @@ export function createSessionManager(api: AuthApi) {
     authenticating = operation().then(next => {
       if (revision !== expected) throw new AuthFailure(401);
       if (next) {
+        try {
+          restoreGuard.unblock();
+        } catch {
+          // Explicit sign-in can work even if automatic restoration stays blocked.
+        }
         revision++;
         access = next.accessToken;
         publish({ kind: 'signedIn', user: next.user });
@@ -97,10 +123,18 @@ export function createSessionManager(api: AuthApi) {
 
   function logout() {
     if (closing) return closing;
+    let restoreBlocked = true;
+    try {
+      restoreGuard.block();
+    } catch {
+      restoreBlocked = false;
+    }
     clear({ kind: 'closing' });
     closing = Promise.allSettled([renewing, authenticating])
       .then(() => api.logout())
-      .catch(error => { if (!(error instanceof AuthFailure) || error.status !== 401) throw error; })
+      .catch(error => {
+        if (!(error instanceof AuthFailure) || error.status !== 401) throw new LogoutFailure(restoreBlocked);
+      })
       .finally(() => {
         closing = null;
         publish({ kind: 'guest' });

@@ -3,12 +3,16 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AccountScreen } from '../src/features/account/AccountScreen';
 import { AuthProvider } from '../src/features/account/AuthProvider';
 import { AuthFailure, createAuthApi, type AuthApi, authWebUrl } from '../src/features/account/auth-api';
+import { sessionRestoreGuard } from '../src/features/account/session-restore-guard';
 
 jest.mock('expo-router', () => ({ useRouter: () => ({ push: jest.fn() }) }));
 jest.mock('expo/fetch', () => ({ fetch: jest.fn() }));
 jest.mock('../src/features/account/auth-api', () => ({
   ...jest.requireActual('../src/features/account/auth-api'),
   createAuthApi: jest.fn(),
+}));
+jest.mock('../src/features/account/session-restore-guard', () => ({
+  sessionRestoreGuard: { isBlocked: jest.fn(), block: jest.fn(), unblock: jest.fn() },
 }));
 
 const user = { id: 'fixture', email: 'mobile@example.test', firstName: 'Test', lastName: 'Mobile',
@@ -111,6 +115,18 @@ it('charge le profil, valide le téléphone, enregistre les modifications puis f
   await press('Se déconnecter');
   expect(await screen.findByText('Tu es déconnecté.')).toBeOnTheScreen();
   expect(screen.queryByText('Nouveau Mobile')).toBeNull();
+});
+
+it('signale une révocation non confirmée et remet l’écran de connexion à disposition', async () => {
+  api.refresh.mockResolvedValueOnce({ accessToken: 'fixture.jwt.test', user });
+  api.profile.mockResolvedValue(user);
+  api.logout.mockRejectedValueOnce(new AuthFailure());
+  await open();
+  expect(await screen.findByText('Adresse e-mail confirmée')).toBeOnTheScreen();
+  await press('Se déconnecter');
+  expect(await screen.findByText(/Le serveur n’a pas confirmé la révocation/)).toBeOnTheScreen();
+  expect(screen.getByRole('button', { name: 'Se connecter' })).toBeOnTheScreen();
+  expect(sessionRestoreGuard.block).toHaveBeenCalledTimes(1);
 });
 
 it('n’ouvre que des chemins connus sur une origine web HTTPS configurée', () => {

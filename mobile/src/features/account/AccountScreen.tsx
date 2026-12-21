@@ -8,6 +8,7 @@ import { CatalogShell, Feedback } from '../catalog/catalog-ui';
 import { colors, spacing } from '../../theme/theme';
 import { AuthFailure, authWebUrl } from './auth-api';
 import { useAccountSession } from './AuthProvider';
+import { LogoutFailure } from './session';
 
 type Screen = 'login' | 'register' | 'confirmation' | 'forgot' | 'edit';
 const emailValid = (email: string) => email.length <= 120 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -199,8 +200,10 @@ export function AccountScreen() {
                       try {
                         await manager.logout();
                         setNotice('Tu es déconnecté.');
-                      } catch {
-                        setError('Session fermée sur cet appareil. Le serveur n’a pas confirmé la déconnexion.');
+                      } catch (error) {
+                        setError(error instanceof LogoutFailure && !error.restoreBlocked
+                          ? 'Session effacée en mémoire. Le serveur n’a pas confirmé la déconnexion et le blocage après redémarrage n’a pas pu être enregistré.'
+                          : 'Déconnecté sur cet appareil. Le serveur n’a pas confirmé la révocation. Reconnecte-toi pour ouvrir une nouvelle session.');
                       }
                     })} />
                   </>

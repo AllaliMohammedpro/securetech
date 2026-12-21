@@ -1,5 +1,5 @@
 import { AuthFailure, type AuthApi, type Session } from '../src/features/account/auth-api';
-import { createSessionManager } from '../src/features/account/session';
+import { createSessionManager, type SessionRestoreGuard } from '../src/features/account/session';
 
 jest.mock('expo/fetch', () => ({ fetch: jest.fn() }));
 
@@ -8,7 +8,16 @@ const user = { id: '1', email: 'fixture@example.test', firstName: 'Test', lastNa
 const initial = { accessToken: 'old.fixture.jwt', user };
 const rotated = { accessToken: 'new.fixture.jwt', user };
 
-function setup() {
+function createRestoreGuard(): SessionRestoreGuard {
+  let blocked = false;
+  return {
+    isBlocked: () => blocked,
+    block: () => { blocked = true; },
+    unblock: () => { blocked = false; },
+  };
+}
+
+function setup(guard = createRestoreGuard()) {
   const api = {
     login: jest.fn<ReturnType<AuthApi['login']>, Parameters<AuthApi['login']>>().mockResolvedValue(initial),
     register: jest.fn<ReturnType<AuthApi['register']>, Parameters<AuthApi['register']>>().mockResolvedValue(null),
@@ -18,7 +27,7 @@ function setup() {
     profile: jest.fn<ReturnType<AuthApi['profile']>, Parameters<AuthApi['profile']>>().mockResolvedValue(user),
     updateProfile: jest.fn<ReturnType<AuthApi['updateProfile']>, Parameters<AuthApi['updateProfile']>>().mockResolvedValue(user),
   };
-  return { api, manager: createSessionManager(api) };
+  return { api, manager: createSessionManager(api, guard) };
 }
 
 function deferred<T>() {
@@ -101,5 +110,70 @@ it('efface la session locale quand le serveur ne peut pas confirmer le logout', 
   await manager.restore();
   api.logout.mockRejectedValueOnce(new AuthFailure());
   await expect(manager.logout()).rejects.toBeInstanceOf(AuthFailure);
+  expect(manager.state().kind).toBe('guest');
+});
+
+it('ne tente pas de renouvellement automatique après une déconnexion non confirmée et un redémarrage', async () => {
+  const guard = createRestoreGuard();
+  const before = setup(guard);
+  await before.manager.restore();
+  before.api.logout.mockRejectedValueOnce(new AuthFailure());
+  await expect(before.manager.logout()).rejects.toBeInstanceOf(AuthFailure);
+
+  const restarted = setup(guard);
+  restarted.api.refresh.mockRejectedValueOnce(new AuthFailure(401));
+  await restarted.manager.restore();
+
+  expect(restarted.api.refresh).not.toHaveBeenCalled();
+  expect(restarted.manager.state().kind).toBe('guest');
+});
+
+it('maintient le blocage après un refus de connexion et le lève après une connexion explicite réussie', async () => {
+  const guard = createRestoreGuard();
+  guard.block();
+  const { api, manager } = setup(guard);
+  const credentials = { email: user.email, password: 'Only-Fixture1!' };
+  await manager.restore();
+  api.login.mockRejectedValueOnce(new AuthFailure(401));
+  await expect(manager.login(credentials)).rejects.toBeInstanceOf(AuthFailure);
+  await expect(manager.register({ ...user, ...credentials })).resolves.toBeNull();
+  expect(guard.isBlocked()).toBe(true);
+  await expect(manager.login(credentials)).resolves.toBe(initial);
+  expect(guard.isBlocked()).toBe(false);
+  const restarted = setup(guard);
+  await restarted.manager.restore();
+  expect(restarted.api.refresh).toHaveBeenCalledTimes(1);
+});
+
+it('enregistre le blocage immédiatement et ignore une connexion arrivée après le logout', async () => {
+  const guard = createRestoreGuard();
+  const { api, manager } = setup(guard);
+  const pending = deferred<Session>();
+  api.login.mockReturnValueOnce(pending.promise);
+  const login = manager.login({ email: user.email, password: 'Only-Fixture1!' });
+  const logout = manager.logout();
+  expect(guard.isBlocked()).toBe(true);
+  expect(api.logout).not.toHaveBeenCalled();
+  pending.resolve(rotated);
+  await expect(login).rejects.toMatchObject({ status: 401 });
+  await logout;
+  expect(guard.isBlocked()).toBe(true);
+  expect(manager.state().kind).toBe('guest');
+});
+
+it('évite une restauration automatique quand le marqueur local ne peut pas être lu', async () => {
+  const guard = createRestoreGuard();
+  const { api, manager } = setup({ ...guard, isBlocked: () => { throw new Error('stockage indisponible'); } });
+  await manager.restore();
+  expect(api.refresh).not.toHaveBeenCalled();
+  expect(manager.state().kind).toBe('guest');
+});
+
+it('signale un échec de persistance si le serveur ne confirme pas non plus la déconnexion', async () => {
+  const guard = createRestoreGuard();
+  const { api, manager } = setup({ ...guard, block: () => { throw new Error('stockage indisponible'); } });
+  await manager.restore();
+  api.logout.mockRejectedValueOnce(new AuthFailure());
+  await expect(manager.logout()).rejects.toMatchObject({ restoreBlocked: false });
   expect(manager.state().kind).toBe('guest');
 });
