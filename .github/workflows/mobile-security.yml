@@ -9,38 +9,162 @@ permissions:
   contents: read
 
 jobs:
-  mobile-security:
-    name: Mobile Security Gate
+  code-quality:
+    name: Mobile — Qualité du code et tests
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
 
-      - name: Set up Node.js
+      - name: Installer Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24.24.0'
           cache: npm
           cache-dependency-path: mobile/package-lock.json
 
-      - name: Install the shared, checksum-verified Gitleaks binary
+      - name: Installer et vérifier le code, la couverture et les relais
+        run: bash mobile/scripts/ci/run-checks.sh "$RUNNER_TEMP/mobile-job" code-quality
+
+      - name: Conserver les preuves expurgées
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mobile-evidence-${{ github.run_id }}-${{ github.run_attempt }}-code-quality
+          path: |
+            ${{ runner.temp }}/mobile-job/artifact/evidence.json
+            ${{ runner.temp }}/mobile-job/artifact/gate-summary.md
+          if-no-files-found: error
+          retention-days: 7
+
+  gitleaks:
+    name: Gitleaks — Détection des secrets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout de l’historique
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Installer le binaire Gitleaks vérifié par empreinte
         run: |
           python3 devops/security/download_tool.py gitleaks-linux "$RUNNER_TEMP/mobile-gitleaks.tar.gz"
           mkdir "$RUNNER_TEMP/mobile-gitleaks"
           tar -xzf "$RUNNER_TEMP/mobile-gitleaks.tar.gz" -C "$RUNNER_TEMP/mobile-gitleaks" gitleaks
 
-      - name: Execute mobile checks and apply the gate
-        env:
-          MOBILE_CI_AUDIT_REGISTRY: https://registry.npmjs.org/
+      - name: Analyser l’historique du périmètre mobile
         run: |
           export MOBILE_CI_GITLEAKS="$RUNNER_TEMP/mobile-gitleaks/gitleaks"
-          bash mobile/scripts/ci/run-checks.sh "$RUNNER_TEMP/securetech-mobile"
+          bash mobile/scripts/ci/run-checks.sh "$RUNNER_TEMP/mobile-job" gitleaks
 
-      - name: Publish the expurgated gate summary
+      - name: Conserver les preuves expurgées
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mobile-evidence-${{ github.run_id }}-${{ github.run_attempt }}-gitleaks
+          path: |
+            ${{ runner.temp }}/mobile-job/artifact/evidence.json
+            ${{ runner.temp }}/mobile-job/artifact/gate-summary.md
+          if-no-files-found: error
+          retention-days: 7
+
+  semgrep:
+    name: Semgrep — SAST
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Appliquer les règles Semgrep locales
+        run: bash mobile/scripts/ci/run-checks.sh "$RUNNER_TEMP/mobile-job" semgrep
+
+      - name: Conserver les preuves expurgées
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mobile-evidence-${{ github.run_id }}-${{ github.run_attempt }}-semgrep
+          path: |
+            ${{ runner.temp }}/mobile-job/artifact/evidence.json
+            ${{ runner.temp }}/mobile-job/artifact/gate-summary.md
+          if-no-files-found: error
+          retention-days: 7
+
+  sca:
+    name: npm audit — SCA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Installer Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+
+      - name: Vérifier le lockfile et auditer les deux graphes
+        env:
+          MOBILE_CI_AUDIT_REGISTRY: https://registry.npmjs.org/
+        run: bash mobile/scripts/ci/run-checks.sh "$RUNNER_TEMP/mobile-job" sca
+
+      - name: Conserver les rapports des deux périmètres
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mobile-evidence-${{ github.run_id }}-${{ github.run_attempt }}-sca
+          path: |
+            ${{ runner.temp }}/mobile-job/artifact/evidence.json
+            ${{ runner.temp }}/mobile-job/artifact/gate-summary.md
+          if-no-files-found: error
+          retention-days: 7
+
+  mobile-security:
+    name: Mobile Security Gate
+    needs: [code-quality, gitleaks, semgrep, sca]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Tester la politique de la gate
+        id: gate-tests
+        run: python3 -m unittest discover -s mobile/scripts/ci -p 'test_*.py'
+
+      - name: Récupérer les preuves de cette tentative
+        id: evidence
+        if: always()
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: mobile-evidence-${{ github.run_id }}-${{ github.run_attempt }}-*
+          path: ${{ runner.temp }}/mobile-evidence
+          merge-multiple: false
+
+      - name: Vérifier les preuves et décider du verdict
+        if: always()
+        env:
+          MOBILE_CI_NEEDS: ${{ toJSON(needs) }}
+          MOBILE_CI_DOWNLOAD: ${{ steps.evidence.outcome }}
+          MOBILE_CI_GATE_TESTS: ${{ steps.gate-tests.outcome }}
+        run: >-
+          python3 mobile/scripts/ci/quality_gate.py gate
+          "$RUNNER_TEMP/mobile-evidence" "$RUNNER_TEMP/securetech-mobile"
+          --download "$MOBILE_CI_DOWNLOAD" --tests "$MOBILE_CI_GATE_TESTS"
+
+      - name: Publier le résumé expurgé
         if: always()
         run: |
           report="$RUNNER_TEMP/securetech-mobile/gate-summary.md"
@@ -50,7 +174,7 @@ jobs:
           fi
           cat "$report" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Retain the expurgated reports
+      - name: Conserver le verdict et les rapports expurgés
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

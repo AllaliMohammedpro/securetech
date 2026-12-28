@@ -162,3 +162,28 @@ Le diff a confirmé que `ci-v2.yml`, `devops/security/security_gate.py`, `sonar-
 | Verdict | **PASS** de la Security Gate mobile avec les deux vrais rapports. `actionlint` 1.7.12 réussi. Artefacts locaux des rapports hors Git. | Moins d’une seconde pour actionlint |
 
 La lecture directe d’`origin` a confirmé l’absence de `refs/heads/feature/mobile`. Le premier push créerait la branche. D’après le checkout à publier, il déclencherait **SecureTech Mobile Security** et la **CI V3 commune** par le filtre `feature/**`. La CI V3 pourrait lancer son staging Compose éphémère après ses propres contrôles. Son job de publication GHCR est limité à `refs/heads/develop`. Aucun job de déploiement n’est déclenché sur la branche mobile par les workflows versionnés de ce checkout. Une intégration externe hors dépôt reste en dehors de ce contrôle.
+
+## F4.2 — Séparation des jobs et suivi SCA de fin décembre
+
+La référence est le commit `8b82c04`, qui a réussi la première exécution distante. Le workflow réorganisé déclenche quatre producteurs indépendants sur `feature/mobile`. Chaque producteur dépose une preuve expurgée. La gate finale vérifie les statuts GitHub, les formats, les seuils et la concordance entre producteur, SHA, exécution et tentative. Un rapport manquant ou provenant d’une autre tentative bloque la gate. Pour rejouer une exécution, utiliser **Re-run all jobs** afin de produire les quatre preuves dans une même tentative. La CI commune et ses déclencheurs sont inchangés.
+
+### Une alerte source et trois propagations
+
+L’audit intégral recense **21 entrées modérées, 4 élevées et 0 critique**. Le graphe filtré par `--omit=dev` compte **21 modérées, 0 élevée et 0 critique**. Les quatre entrées élevées convergent vers un même avis sur `parse5`, **CVE-2026-133245**. Le risque est un déni de service dans le processus qui analyse du HTML. L’avis fixe la première version corrigée à **8.1.1**. La vérification du lockfile rattache les quatre paquets au seul graphe de développement mobile. [Advisory parse5](https://github.com/advisories/GHSA-wp8c-jm64-5g84)
+
+| Paquet verrouillé | Origine et utilisation |
+|---|---|
+| `jest-environment-jsdom@30.5.2` | Transitive de la dépendance directe de développement `jest-expo@58.0.17`. Fournit l’environnement DOM des tests Web Expo. |
+| `jsdom@26.1.0` | Transitive de l’environnement DOM, aussi référencée par `@jest/environment-jsdom-abstract`. Implémente le DOM simulé et utilise `parse5` pour analyser le HTML. |
+| `@types/jsdom@21.1.7` | Transitive du même environnement Jest. Fournit les déclarations TypeScript et dépend aussi de `parse5`, ce qui propage l’alerte dans l’inventaire. |
+| `parse5@7.3.0` | Version transitivement partagée par `jsdom` et `@types/jsdom`. Le constat source vise ce parseur. |
+
+La configuration effective de Jest sélectionne `jest-expo/src/preset/nativeEnvironment.js`, fondé sur `jest-environment-node`. Aucun import de ces bibliothèques n’a été trouvé dans `app/`, `src/` ou `tests/`. Le risque résiduel concerne surtout un futur test Web qui chargerait JSDOM et analyserait du HTML non fiable. Ce scénario pourrait ralentir ou bloquer le job de test. Aucune entrée élevée n’atteint le graphe d’exécution mobile recensé.
+
+### Compatibilité et décision
+
+`jest-expo@58.0.18` entre dans la plage déclarée `~58.0.17`, mais son manifeste conserve `jest-environment-jsdom@^30.0.0`. La version publique résolue de cet environnement est `30.5.2`, qui fixe les plages `jsdom@^26.1.0` et `@types/jsdom@^21.1.7`. Ces deux versions réclament `parse5@^7` et ne peuvent donc pas recevoir `8.1.1` par une mise à jour compatible du lockfile. Les manifestes publics de `jsdom@27.1.0` et `@types/jsdom@30.0.0` montrent des chaînes capables d’accepter `parse5@8.1.1`. Ces versions sortent des plages déclarées par l’environnement Jest actuel. Attendre une chaîne compatible publiée par Jest/Expo, puis vérifier Node 24, le preset natif, Jest, la couverture et les deux audits. [Versions de Jest Expo](https://www.npmjs.com/package/jest-expo?activeTab=versions) · [Manifeste de l’environnement Jest](https://registry.npmjs.org/jest-environment-jsdom/30.5.2) · [Manifeste de jsdom](https://registry.npmjs.org/jsdom/27.1.0)
+
+Le verdict reste **PASS** selon la politique existante. Les quatre entrées élevées du graphe complet restent visibles et à suivre par le responsable mobile, en particulier avant d’ajouter des tests DOM ou des fixtures HTML externes. Aucune mise à jour forcée, aucun changement de seuil et aucun changement des manifestes ou du lockfile n’accompagnent cette réorganisation.
+
+Le traçage V8 du processus Jest n’a observé le chargement d’aucun des quatre paquets. Cette exécution instrumentée a toutefois rencontré deux délais d’attente dans la suite Compte. La gate a rendu **FAIL** et conservé les autres preuves valides. La recette standard sans ce traçage a ensuite rendu **PASS** avec **91 tests Jest**, **16 tests de relais**, **19 tests de gate**, zéro constat Gitleaks et Semgrep, et les résultats SCA ci-dessus. Aucun délai ni test n’a été modifié. La syntaxe du workflow a été vérifiée avec actionlint.
