@@ -184,3 +184,156 @@ jobs:
             ${{ runner.temp }}/securetech-mobile/gate-summary.json
           if-no-files-found: error
           retention-days: 7
+
+  android-audit:
+    name: Android — Build, signature et audit MobSF
+    needs: mobile-security
+    if: needs.mobile-security.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Installer Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+
+      - name: Préparer l’environnement Android et Expo
+        run: |
+          export JAVA_HOME="${JAVA_HOME_17_X64:?Java 17 absent de l’image Ubuntu}"
+          export GRADLE_USER_HOME="$RUNNER_TEMP/mobile-audit-gradle"
+          export npm_config_cache="$RUNNER_TEMP/mobile-audit-npm"
+          printf 'JAVA_HOME=%s\nGRADLE_USER_HOME=%s\nnpm_config_cache=%s\n' \
+            "$JAVA_HOME" "$GRADLE_USER_HOME" "$npm_config_cache" >> "$GITHUB_ENV"
+          "$JAVA_HOME/bin/java" -version
+          mkdir -m 700 "$RUNNER_TEMP/mobile-audit-evidence" "$RUNNER_TEMP/mobile-gitleaks"
+          df -h "$RUNNER_TEMP"
+          docker version --format '{{.Server.Version}}'
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$sdkmanager" --version
+          "$sdkmanager" --install 'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;27.1.12297006' 'cmake;3.22.1'
+          python3 devops/security/download_tool.py gitleaks-linux "$RUNNER_TEMP/mobile-gitleaks.tar.gz"
+          tar -xzf "$RUNNER_TEMP/mobile-gitleaks.tar.gz" -C "$RUNNER_TEMP/mobile-gitleaks" gitleaks
+          if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install --yes --no-install-recommends poppler-utils
+          fi
+          bash mobile/scripts/ci/build-audit-apk.sh prepare "$RUNNER_TEMP/mobile-audit-private"
+
+      - name: Compiler l’APK release d’audit
+        run: bash mobile/scripts/ci/build-audit-apk.sh compile "$RUNNER_TEMP/mobile-audit-private"
+
+      - name: Signer avec une clé d’audit éphémère
+        run: bash mobile/scripts/ci/build-audit-apk.sh sign "$RUNNER_TEMP/mobile-audit-private"
+
+      - name: Vérifier le manifeste, la signature et le SHA-256
+        run: |
+          private="$RUNNER_TEMP/mobile-audit-private"
+          bash mobile/scripts/ci/build-audit-apk.sh verify "$private" "$RUNNER_TEMP/mobile-gitleaks/gitleaks"
+          python3 mobile/scripts/ci/release_gate.py build-evidence "$private/apk-policy.json" \
+            "$private/SecureTech-audit.apk" "$RUNNER_TEMP/mobile-audit-evidence/build-evidence.json"
+
+      - name: Analyser le même APK avec MobSF hors réseau
+        run: |
+          private="$RUNNER_TEMP/mobile-audit-private"
+          proof="$RUNNER_TEMP/mobile-audit-evidence/build-evidence.json"
+          # Reclaim this job's build space before pulling and starting MobSF.
+          rm -rf -- "$private/project" "$private/expo-template.tgz" "$GRADLE_USER_HOME" "$npm_config_cache"
+          df -h "$RUNNER_TEMP"
+          expected=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["apk"]["sha256"])' "$proof")
+          bash mobile/scripts/ci/run-mobsf-audit.sh "$private/SecureTech-audit.apk" "$expected" "$private/raw"
+
+      - name: Comparer les constats à la référence F3 et expurger les rapports
+        run: |
+          private="$RUNNER_TEMP/mobile-audit-private"
+          evidence="$RUNNER_TEMP/mobile-audit-evidence"
+          python3 mobile/scripts/ci/release_gate.py scan-evidence "$evidence/build-evidence.json" \
+            "$private/SecureTech-audit.apk" "$private/raw" "$evidence/scan-evidence.json"
+          python3 mobile/scripts/ci/release_gate.py compare-f3 "$evidence/build-evidence.json" \
+            "$evidence/scan-evidence.json" "$evidence/comparison.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Publier uniquement les preuves expurgées
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mobile-android-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/mobile-audit-evidence/build-evidence.json
+            ${{ runner.temp }}/mobile-audit-evidence/scan-evidence.json
+            ${{ runner.temp }}/mobile-audit-evidence/comparison.json
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Nettoyer les fichiers temporaires et les clés privées
+        if: always()
+        run: |
+          rm -rf -- "$RUNNER_TEMP/mobile-audit-private" "$RUNNER_TEMP/mobile-audit-evidence" \
+            "$RUNNER_TEMP/mobile-audit-gradle" "$RUNNER_TEMP/mobile-audit-npm" \
+            "$RUNNER_TEMP/mobile-gitleaks" "$RUNNER_TEMP/mobile-gitleaks.tar.gz"
+
+  release-security:
+    name: Release Security Gate
+    needs: [mobile-security, android-audit]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Récupérer le verdict de la Mobile Security Gate
+        id: mobile
+        if: always() && needs.mobile-security.result == 'success'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: securetech-mobile-security-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release-mobile-proof
+
+      - name: Récupérer les preuves Android et MobSF de cette tentative
+        id: android
+        if: always() && needs.android-audit.result == 'success'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: mobile-android-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release-android-proof
+
+      - name: Tester la politique de la gate release
+        id: release-tests
+        if: always()
+        run: PYTHONPATH=mobile/scripts/ci python3 -m unittest discover -s mobile/scripts/ci/release-tests
+
+      - name: Calculer le verdict release
+        if: always()
+        env:
+          MOBILE_RELEASE_NEEDS: ${{ toJSON(needs) }}
+          MOBILE_RELEASE_GATE_TESTS: ${{ steps.release-tests.outcome }}
+          MOBILE_RELEASE_DOWNLOADS: ${{ steps.mobile.outcome }} ${{ steps.android.outcome }}
+        run: |
+          proof="$RUNNER_TEMP/release-android-proof"
+          python3 mobile/scripts/ci/release_gate.py gate \
+            "$RUNNER_TEMP/release-mobile-proof/gate-summary.json" "$proof/build-evidence.json" \
+            "$proof/scan-evidence.json" "$proof/comparison.json" "$RUNNER_TEMP/mobile-release"
+
+      - name: Afficher le résumé release
+        if: always()
+        run: cat "$RUNNER_TEMP/mobile-release/release-summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Conserver le verdict expurgé
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mobile-audit-release-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/mobile-release/release-summary.md
+            ${{ runner.temp }}/mobile-release/release-summary.json
+          if-no-files-found: error
+          retention-days: 7

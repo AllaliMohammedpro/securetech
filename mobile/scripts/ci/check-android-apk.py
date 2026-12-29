@@ -19,8 +19,9 @@ BACKUP_DOMAINS = {
 }
 BUNDLE = "assets/index.android.bundle"
 LAB_MARKERS = re.compile(
-    rb"EXPO_PUBLIC_HTTPS_PROBE_URL|SecureTech-CA-test|"
-    rb"https?://(?:localhost|127\.0\.0\.1|10\.0\.2\.2):[0-9]+",
+    rb"EXPO_PUBLIC_(?:HTTPS_PROBE_URL|API_URL|AUTH_API_ORIGIN|AUTH_WEB_ORIGIN)|SecureTech-CA-test|"
+    rb"https?://(?:localhost:[0-9]+|(?:127|10)\.[0-9.]+|192\.168\.[0-9.]+|"
+    rb"172\.(?:1[6-9]|2[0-9]|3[01])\.[0-9.]+|169\.254\.[0-9.]+|\[::1\])(?::[0-9]+)?",
     re.IGNORECASE,
 )
 
@@ -163,7 +164,12 @@ def check_apk(args):
 
     with args.apk.open("rb") as source:
         return {"result": "pass", "sha256": file_digest(source, "sha256").hexdigest(),
-                "bytes": args.apk.stat().st_size, "minSdk": args.min_sdk, "targetSdk": args.target_sdk,
+                "bytes": args.apk.stat().st_size, "package": args.package,
+                "minSdk": args.min_sdk, "targetSdk": args.target_sdk,
+                "signature": "verified-v3-or-newer", "debuggable": False, "cleartext": False,
+                "backup": False, "trustAnchors": "system-only", "bundle": "hermes-embedded",
+                "permissions": "allowlist-verified", "exports": "allowlist-verified",
+                "bundleSecrets": "gitleaks-pass", "laboratoryMarkers": "verified",
                 "knownExpoRouterLoopbackLiteral": router_fallback in markers}
 
 
